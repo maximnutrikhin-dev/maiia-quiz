@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Майя — Мировая Викторина 🌟</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0a0015;font-family:'Nunito',sans-serif;min-height:100vh;overflow-x:hidden}
+  button{cursor:pointer;font-family:'Fredoka One',cursive}
+  button:focus{outline:2px solid rgba(255,255,255,0.4);outline-offset:2px}
+  @keyframes fadeInUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes popIn{from{opacity:0;transform:scale(0.7)}to{opacity:1;transform:scale(1)}}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+  @keyframes pulse{0%,100%{box-shadow:0 4px 16px rgba(247,127,0,0.4)}50%{box-shadow:0 4px 28px rgba(247,127,0,0.8)}}
+  @keyframes twinkle{from{opacity:0.2;transform:scale(0.8)}to{opacity:0.9;transform:scale(1.2)}}
+  @keyframes floatUp{from{transform:translateY(0) scale(1);opacity:0.15}to{transform:translateY(-100vh) scale(0.3);opacity:0}}
+  @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+  .star{position:fixed;border-radius:50%;background:white;pointer-events:none;animation:twinkle var(--dur) var(--delay) infinite alternate}
+  .particle{position:fixed;border-radius:50%;pointer-events:none;animation:floatUp var(--dur) var(--delay) infinite linear}
+  #app{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px 16px;position:relative}
+  .screen{width:100%;max-width:560px;position:relative;z-index:1;animation:fadeInUp 0.5s ease}
+  /* Admin */
+  #adminBtn{position:fixed;bottom:16px;right:16px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:50%;width:40px;height:40px;color:white;font-size:18px;z-index:50;transition:all 0.2s}
+  #adminBtn:hover{background:rgba(255,255,255,0.18)}
+  #adminPanel{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:200;overflow-y:auto;padding:20px}
+  .admin-box{max-width:520px;margin:0 auto;background:#1a0533;border:1px solid #6a0dad;border-radius:20px;padding:24px}
+  .admin-title{font-family:'Fredoka One',cursive;color:#ce93d8;font-size:20px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
+  .admin-section{margin-bottom:16px;padding:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px}
+  .admin-label{color:#aaa;font-size:12px;margin-bottom:6px}
+  .admin-input{width:100%;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);border-radius:8px;padding:8px 12px;color:white;font-family:'Nunito',sans-serif;font-size:14px;margin-bottom:8px}
+  .admin-input:focus{outline:none;border-color:#ce93d8}
+  .admin-btn{background:linear-gradient(135deg,#6a0dad,#ce93d8);border:none;border-radius:20px;padding:8px 18px;color:white;font-family:'Fredoka One',cursive;font-size:13px;margin-right:6px;margin-bottom:6px;transition:all 0.2s}
+  .admin-btn:hover{transform:scale(1.04)}
+  .admin-btn.danger{background:linear-gradient(135deg,#c62828,#e57373)}
+  .admin-log{background:#000;border-radius:8px;padding:10px;font-size:11px;color:#52b788;font-family:monospace;max-height:120px;overflow-y:auto;margin-top:8px;white-space:pre-wrap}
+  select.admin-input{appearance:none}
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+<button id="adminBtn" title="Admin Panel">⚙️</button>
+<div id="adminPanel">
+  <div class="admin-box">
+    <div class="admin-title">
+      ⚙️ Панель управления
+      <button id="adminClose" style="background:none;border:none;color:#aaa;font-size:20px;cursor:pointer">✕</button>
+    </div>
+
+    <div class="admin-section">
+      <div class="admin-label">🔑 API Ключ (только для этой сессии — не сохраняется)</div>
+      <input class="admin-input" type="password" id="apiKeyInput" placeholder="sk-ant-..."/>
+      <button class="admin-btn" id="saveKeyBtn">Сохранить ключ</button>
+      <span id="keyStatus" style="font-size:12px;color:#aaa;margin-left:8px"></span>
+    </div>
+
+    <div class="admin-section">
+      <div class="admin-label">🔄 Обновить вопросы мира (AI заменит все вопросы)</div>
+      <select class="admin-input" id="refreshWorldSelect"></select>
+      <select class="admin-input" id="refreshDiffSelect">
+        <option value="easy+medium">Лёгкие + средние</option>
+        <option value="easy">Только лёгкие</option>
+        <option value="medium">Только средние</option>
+        <option value="all">Все уровни</option>
+      </select>
+      <button class="admin-btn" id="refreshQBtn">🔄 Обновить вопросы</button>
+      <div class="admin-log" id="refreshLog" style="display:none"></div>
+    </div>
+
+    <div class="admin-section">
+      <div class="admin-label">➕ Добавить 5 вопросов к миру</div>
+      <select class="admin-input" id="addWorldSelect"></select>
+      <button class="admin-btn" id="addQBtn">➕ Добавить вопросы</button>
+      <div class="admin-log" id="addLog" style="display:none"></div>
+    </div>
+
+    <div class="admin-section">
+      <div class="admin-label">🌍 Создать новый мир</div>
+      <input class="admin-input" id="newWorldName" placeholder="Название мира (по-русски)"/>
+      <input class="admin-input" id="newWorldNameEn" placeholder="World name (English)"/>
+      <input class="admin-input" id="newWorldEmoji" placeholder="Эмодзи 🦄"/>
+      <input class="admin-input" id="newWorldTopic" placeholder="Тема для AI (например: динозавры, Disney принцессы...)"/>
+      <button class="admin-btn" id="newWorldBtn">✨ Создать мир</button>
+      <div class="admin-log" id="newWorldLog" style="display:none"></div>
+    </div>
+
+    <div class="admin-section">
+      <div class="admin-label">✏️ Редактировать вопрос</div>
+      <select class="admin-input" id="editWorldSelect"></select>
+      <select class="admin-input" id="editQSelect"></select>
+      <div id="editQForm" style="display:none">
+        <input class="admin-input" id="editQRu" placeholder="Вопрос (по-русски)"/>
+        <input class="admin-input" id="editQEn" placeholder="Question (English)"/>
+        <div id="editAnswers"></div>
+        <button class="admin-btn" id="saveQBtn">💾 Сохранить вопрос</button>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:8px">
+      <button class="admin-btn danger" id="resetStarsBtn">⚠️ Сбросить звёзды</button>
+      <button class="admin-btn danger" id="resetWardrobeBtn">⚠️ Сбросить гардероб</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   SECTION 1: DATA — WORLDS & QUESTIONS
+   Edit questions here freely. Never touch Section 3.
+   ============================================================ */
+
+const WORLDS = [
+  {
+    id: "animals",
+    name: "Animal Kingdom",
+    nameRu: "Мир Животных",
+    emoji: "🐾",
+    gradient: "linear-gradient(135deg,#2d6a4f 0%,#52b788 50%,#95d5b2 100%)",
+    accent: "#52b788",
+    questions: [
+      // ── EASY ──────────────────────────────────────────────
+      { id:"a1", difficulty:"easy",
+        ru:"Какое животное самое быстрое на суше?", en:"Which animal is the fastest on land?",
+        answers:[{ru:"Гепард 🐆",en:"Cheetah 🐆",correct:true},{ru:"Лев 🦁",en:"Lion 🦁",correct:false},{ru:"Лошадь 🐴",en:"Horse 🐴",correct:false},{ru:"Орёл 🦅",en:"Eagle 🦅",correct:false}],
+        cardName:"Гепард", cardEmoji:"🐆", cardRarity:"common",
+        imagePrompt:"A magnificent cheetah sprinting at full speed across the African savanna, golden sunset sky, dust flying, vibrant children illustration style" },
+      { id:"a2", difficulty:"easy",
+        ru:"Как называется детёныш кошки?", en:"What do you call a baby cat?",
+        answers:[{ru:"Детёныш",en:"Cub",correct:false},{ru:"Щенок 🐶",en:"Puppy 🐶",correct:false},{ru:"Котёнок 🐱",en:"Kitten 🐱",correct:true},{ru:"Жеребёнок 🐴",en:"Foal 🐴",correct:false}],
+        cardName:"Котёнок", cardEmoji:"🐱", cardRarity:"common",
+        imagePrompt:"An adorable fluffy kitten with big sparkling eyes playing with a ball of yarn, soft pastel background, magical glowing light, cute children illustration" },
+      { id:"a3", difficulty:"easy",
+        ru:"У какого животного очень длинная шея?", en:"Which animal has a very long neck?",
+        answers:[{ru:"Слон 🐘",en:"Elephant 🐘",correct:false},{ru:"Жираф 🦒",en:"Giraffe 🦒",correct:true},{ru:"Зебра 🦓",en:"Zebra 🦓",correct:false},{ru:"Бегемот 🦛",en:"Hippo 🦛",correct:false}],
+        cardName:"Жираф", cardEmoji:"🦒", cardRarity:"common",
+        imagePrompt:"A tall majestic giraffe stretching its long neck to eat leaves from a treetop at golden hour, African savanna landscape, beautiful illustration for children" },
+      { id:"a4", difficulty:"easy",
+        ru:"Какое животное известно как Царь зверей?", en:"Which animal is known as the King of the Jungle?",
+        answers:[{ru:"Тигр 🐯",en:"Tiger 🐯",correct:false},{ru:"Медведь 🐻",en:"Bear 🐻",correct:false},{ru:"Лев 🦁",en:"Lion 🦁",correct:true},{ru:"Леопард 🐆",en:"Leopard 🐆",correct:false}],
+        cardName:"Лев", cardEmoji:"🦁", cardRarity:"common",
+        imagePrompt:"A proud majestic lion with a glorious golden mane standing on a rock at sunset, savanna behind him, warm orange and gold light, regal children illustration" },
+      { id:"a5", difficulty:"easy",
+        ru:"Какое животное является самым большим на Земле?", en:"What is the largest animal on Earth?",
+        answers:[{ru:"Африканский слон 🐘",en:"African Elephant 🐘",correct:false},{ru:"Синий кит 🐋",en:"Blue Whale 🐋",correct:true},{ru:"Гигантский кальмар 🦑",en:"Giant Squid 🦑",correct:false},{ru:"Жираф 🦒",en:"Giraffe 🦒",correct:false}],
+        cardName:"Синий кит", cardEmoji:"🐋", cardRarity:"rare",
+        imagePrompt:"A gigantic magnificent blue whale gliding gracefully through the deep sparkling ocean, rays of sunlight filtering down from above, magical underwater illustration for children" },
+      // ── MEDIUM ────────────────────────────────────────────
+      { id:"a6", difficulty:"medium",
+        ru:"Сколько сердец у осьминога?", en:"How many hearts does an octopus have?",
+        answers:[{ru:"1",en:"1",correct:false},{ru:"2",en:"2",correct:false},{ru:"3",en:"3",correct:true},{ru:"4",en:"4",correct:false}],
+        cardName:"Осьминог", cardEmoji:"🐙", cardRarity:"rare",
+        imagePrompt:"A friendly glowing octopus underwater with three glowing hearts visible inside its body, magical bioluminescent coral reef, colorful cute illustration for children" },
+      { id:"a7", difficulty:"medium",
+        ru:"Какая птица не умеет летать?", en:"Which bird cannot fly?",
+        answers:[{ru:"Попугай 🦜",en:"Parrot 🦜",correct:false},{ru:"Пингвин 🐧",en:"Penguin 🐧",correct:true},{ru:"Сова 🦉",en:"Owl 🦉",correct:false},{ru:"Фламинго 🦩",en:"Flamingo 🦩",correct:false}],
+        cardName:"Пингвин", cardEmoji:"🐧", cardRarity:"common",
+        imagePrompt:"A cute penguin family sliding happily on ice in Antarctica, aurora borealis glowing purple in the sky above, magical sparkling snow, charming illustration for children" },
+      { id:"a8", difficulty:"medium",
+        ru:"Сколько длится беременность у собаки?", en:"How long is a dog pregnant before having puppies?",
+        answers:[{ru:"Около 2 месяцев",en:"About 2 months",correct:true},{ru:"Около 6 месяцев",en:"About 6 months",correct:false},{ru:"Около 9 месяцев",en:"About 9 months",correct:false},{ru:"Около 1 месяца",en:"About 1 month",correct:false}],
+        cardName:"Щенок", cardEmoji:"🐶", cardRarity:"common",
+        imagePrompt:"A fluffy mama dog surrounded by a pile of adorable tiny puppies in a cozy basket, warm golden light, sparkles of love, sweet children illustration" },
+      { id:"a9", difficulty:"medium",
+        ru:"Какое единственное млекопитающее умеет по-настоящему летать?", en:"What is the only mammal that can truly fly?",
+        answers:[{ru:"Белка-летяга",en:"Flying Squirrel",correct:false},{ru:"Летучая мышь 🦇",en:"Bat 🦇",correct:true},{ru:"Сумчатая летяга",en:"Sugar Glider",correct:false},{ru:"Летучая рыба 🐟",en:"Flying Fish 🐟",correct:false}],
+        cardName:"Летучая мышь", cardEmoji:"🦇", cardRarity:"rare",
+        imagePrompt:"A friendly bat with big bright eyes flying under a magical full moon night sky with glowing stars, swooping gracefully, cute whimsical illustration for children" },
+      { id:"a10", difficulty:"medium",
+        ru:"Какое животное спит до 22 часов в сутки?", en:"Which animal sleeps up to 22 hours a day?",
+        answers:[{ru:"Ленивец 🦥",en:"Sloth 🦥",correct:false},{ru:"Лев 🦁",en:"Lion 🦁",correct:false},{ru:"Коала 🐨",en:"Koala 🐨",correct:true},{ru:"Кошка 🐱",en:"Cat 🐱",correct:false}],
+        cardName:"Коала", cardEmoji:"🐨", cardRarity:"rare",
+        imagePrompt:"An adorable koala bear hugging a eucalyptus branch fast asleep with a dreamy smile, soft misty Australian forest background, magical pastel illustration for children" },
+      { id:"a11", difficulty:"medium",
+        ru:"Как называется группа фламинго?", en:"What is a group of flamingos called?",
+        answers:[{ru:"Стая",en:"A flock",correct:false},{ru:"Фламбоянс",en:"A flamboyance",correct:true},{ru:"Колония",en:"A colony",correct:false},{ru:"Прайд",en:"A pride",correct:false}],
+        cardName:"Фламинго", cardEmoji:"🦩", cardRarity:"legendary",
+        imagePrompt:"A flamboyance of elegant pink flamingos in a sparkling turquoise lake at sunrise, magical dreamy reflections, beautiful illustration for children" },
+      { id:"a12", difficulty:"medium",
+        ru:"Как долго может спать улитка?", en:"A snail can sleep for how long?",
+        answers:[{ru:"1 неделю",en:"1 week",correct:false},{ru:"6 месяцев",en:"6 months",correct:false},{ru:"3 года",en:"3 years",correct:true},{ru:"1 день",en:"1 day",correct:false}],
+        cardName:"Улитка", cardEmoji:"🐌", cardRarity:"legendary",
+        imagePrompt:"A magical snail with a swirling glowing shell sleeping in an enchanted moonlit garden, tiny sparkling raindrops, whimsical dreamlike illustration for children" },
+      { id:"a13", difficulty:"medium",
+        ru:"У какого животного отпечатки пальцев почти идентичны человеческим?", en:"Which animal has fingerprints almost identical to humans?",
+        answers:[{ru:"Горилла 🦍",en:"Gorilla 🦍",correct:false},{ru:"Шимпанзе 🐒",en:"Chimpanzee 🐒",correct:false},{ru:"Коала 🐨",en:"Koala 🐨",correct:true},{ru:"Енот 🦝",en:"Raccoon 🦝",correct:false}],
+        cardName:"Коала (отпечатки)", cardEmoji:"🐾", cardRarity:"legendary",
+        imagePrompt:"A koala holding up its tiny paw showing a glowing magical fingerprint surrounded by golden sparkles and stars, surprised detectives in background, magical illustration for children" },
+      { id:"a14", difficulty:"medium",
+        ru:"Сколько носов у слизня?", en:"How many noses does a slug have?",
+        answers:[{ru:"1",en:"1",correct:false},{ru:"2",en:"2",correct:false},{ru:"4",en:"4",correct:true},{ru:"0",en:"0",correct:false}],
+        cardName:"Слизень", cardEmoji:"🐛", cardRarity:"rare",
+        imagePrompt:"A friendly cartoon slug in a magical garden with four tiny glowing noses highlighted, colorful flowers around it, sparkly magical light, fun illustration for children" },
+      { id:"a15", difficulty:"medium",
+        ru:"Какого цвета кожа белого медведя под белым мехом?", en:"What colour is a polar bear skin under its white fur?",
+        answers:[{ru:"Белая",en:"White",correct:false},{ru:"Розовая",en:"Pink",correct:false},{ru:"Чёрная",en:"Black",correct:true},{ru:"Серая",en:"Grey",correct:false}],
+        cardName:"Белый медведь", cardEmoji:"🐻‍❄️", cardRarity:"legendary",
+        imagePrompt:"A majestic polar bear on a sparkling Arctic ice floe under dancing northern lights, aurora borealis in green and purple above, magical winter illustration for children" },
+    ]
+  },
+  {
+    id: "hogwarts",
+    name: "Hogwarts Express",
+    nameRu: "Хогвартс Экспресс",
+    emoji: "⚡",
+    gradient: "linear-gradient(135deg,#1a1a2e 0%,#4a1942 50%,#c9a84c 100%)",
+    accent: "#c9a84c",
+    questions: [
+      // ── EASY ──────────────────────────────────────────────
+      { id:"h1", difficulty:"easy",
+        ru:"В какой факультет попадает Гарри Поттер?", en:"What house is Harry Potter sorted into?",
+        answers:[{ru:"Слизерин 🐍",en:"Slytherin 🐍",correct:false},{ru:"Пуффендуй 🦡",en:"Hufflepuff 🦡",correct:false},{ru:"Когтевран 🦅",en:"Ravenclaw 🦅",correct:false},{ru:"Гриффиндор 🦁",en:"Gryffindor 🦁",correct:true}],
+        cardName:"Гарри Поттер", cardEmoji:"⚡", cardRarity:"legendary",
+        imagePrompt:"Harry Potter wearing Gryffindor scarlet and gold robes, lightning bolt scar on forehead, magical Hogwarts Great Hall behind him, warm candlelight, vibrant children illustration" },
+      { id:"h2", difficulty:"easy",
+        ru:"Как зовут сову Гарри?", en:"What is the name of Harry's owl?",
+        answers:[{ru:"Эррол",en:"Errol",correct:false},{ru:"Букля",en:"Hedwig",correct:true},{ru:"Пигвин",en:"Pigwidgeon",correct:false},{ru:"Короста",en:"Scabbers",correct:false}],
+        cardName:"Букля", cardEmoji:"🦉", cardRarity:"rare",
+        imagePrompt:"Hedwig the beautiful snowy white owl with bright amber eyes soaring through a starry Hogwarts night sky, magical moonlight, sparkles trailing her wings, illustration for children" },
+      { id:"h3", difficulty:"easy",
+        ru:"Каким видом спорта на мётлах занимаются в Хогвартсе?", en:"What sport do students play on broomsticks at Hogwarts?",
+        answers:[{ru:"Брумбол",en:"Broomball",correct:false},{ru:"Квиддич",en:"Quidditch",correct:true},{ru:"Гонки на мётлах",en:"Broom Racing",correct:false},{ru:"Небесный хоккей",en:"Sky Hockey",correct:false}],
+        cardName:"Квиддич", cardEmoji:"🧹", cardRarity:"rare",
+        imagePrompt:"An exciting Quidditch match in the sky above Hogwarts, players on broomsticks chasing a golden snitch, colourful robes flying, crowd cheering, magical illustration for children" },
+      { id:"h4", difficulty:"easy",
+        ru:"Где живёт Гарри до поступления в Хогвартс?", en:"Where does Harry live before going to Hogwarts?",
+        answers:[{ru:"В детском доме",en:"An orphanage",correct:false},{ru:"С бабушкой и дедушкой",en:"With his grandparents",correct:false},{ru:"Тисовая улица, 4",en:"4 Privet Drive",correct:true},{ru:"В волшебном домике",en:"A magic cottage",correct:false}],
+        cardName:"Тисовая улица", cardEmoji:"🏠", cardRarity:"common",
+        imagePrompt:"A small ordinary house on Privet Drive with neat garden, a tiny cupboard under the stairs visible, warm suburban street, slightly magical whimsical illustration for children" },
+      { id:"h5", difficulty:"easy",
+        ru:"Как зовут рыжеволосого лучшего друга Гарри?", en:"What is the name of Harry's best friend with red hair?",
+        answers:[{ru:"Невилл",en:"Neville",correct:false},{ru:"Рон Уизли",en:"Ron Weasley",correct:true},{ru:"Драко",en:"Draco",correct:false},{ru:"Дин",en:"Dean",correct:false}],
+        cardName:"Рон Уизли", cardEmoji:"🦊", cardRarity:"rare",
+        imagePrompt:"Ron Weasley with bright red hair and Gryffindor robes grinning widely, holding a chess piece, Hogwarts castle in background, warm golden light, fun illustration for children" },
+      // ── MEDIUM ────────────────────────────────────────────
+      { id:"h6", difficulty:"medium",
+        ru:"Какое первое заклинание Гарри изучает на уроке?", en:"What is the first spell Harry learns in class?",
+        answers:[{ru:"Экспеллиармус",en:"Expelliarmus",correct:false},{ru:"Люмос",en:"Lumos",correct:false},{ru:"Вингардиум Левиоса",en:"Wingardium Leviosa",correct:true},{ru:"Алохомора",en:"Alohomora",correct:false}],
+        cardName:"Заклинание", cardEmoji:"✨", cardRarity:"rare",
+        imagePrompt:"A feather floating magically in the air surrounded by golden sparkles inside a Hogwarts classroom, wands pointing at it, Professor Flitwick watching, magical illustration for children" },
+      { id:"h7", difficulty:"medium",
+        ru:"Что спрятано в хранилище 713 Гринготтса в начале истории?", en:"What is hidden in Gringotts vault 713 at the start of the story?",
+        answers:[{ru:"Распределяющая шляпа",en:"The Sorting Hat",correct:false},{ru:"Яйцо дракона",en:"A dragon egg",correct:false},{ru:"Философский камень",en:"The Philosopher Stone",correct:true},{ru:"Палочка Гарри",en:"Harry's wand",correct:false}],
+        cardName:"Философский камень", cardEmoji:"💎", cardRarity:"legendary",
+        imagePrompt:"A glowing red Philosopher's Stone on a velvet cushion inside a dark mysterious Gringotts bank vault, golden magical light radiating from it, dramatic illustration for children" },
+      { id:"h8", difficulty:"medium",
+        ru:"Какой учитель тайно пытается украсть Философский камень?", en:"Which teacher is secretly trying to steal the Philosopher's Stone?",
+        answers:[{ru:"Профессор Снейп",en:"Professor Snape",correct:false},{ru:"Профессор Квиррелл",en:"Professor Quirrell",correct:true},{ru:"Профессор МакГонагалл",en:"Professor McGonagall",correct:false},{ru:"Профессор Флитвик",en:"Professor Flitwick",correct:false}],
+        cardName:"Квиррелл", cardEmoji:"🎓", cardRarity:"rare",
+        imagePrompt:"Professor Quirrell with his purple turban looking suspicious in a dark Hogwarts corridor, shadowy figure visible on the back of his head, mysterious illustration for children" },
+      { id:"h9", difficulty:"medium",
+        ru:"Какое существо охраняет Философский камень в подземелье?", en:"What creature guards the Philosopher's Stone in the dungeon?",
+        answers:[{ru:"Дракон 🐉",en:"A dragon 🐉",correct:false},{ru:"Василиск 🐍",en:"A basilisk 🐍",correct:false},{ru:"Трёхголовый пёс",en:"A three-headed dog",correct:true},{ru:"Тролль 👹",en:"A troll 👹",correct:false}],
+        cardName:"Пушок", cardEmoji:"🐶", cardRarity:"legendary",
+        imagePrompt:"Fluffy the enormous three-headed dog guarding a trapdoor in a dark dungeon, three sets of gleaming eyes and sharp teeth, magical torchlight, dramatic children illustration" },
+      { id:"h10", difficulty:"medium",
+        ru:"Что показывает Зеркало Еиналеж?", en:"What does the Mirror of Erised show you?",
+        answers:[{ru:"Твоё будущее",en:"Your future",correct:false},{ru:"Твоё самое заветное желание",en:"Your deepest desire",correct:true},{ru:"Твой самый большой страх",en:"Your greatest fear",correct:false},{ru:"Правду",en:"The truth",correct:false}],
+        cardName:"Зеркало Еиналеж", cardEmoji:"🪞", cardRarity:"legendary",
+        imagePrompt:"The magnificent Mirror of Erised with golden ornate frame standing in a dusty moonlit room, magical swirling reflections showing a dream family scene inside it, illustration for children" },
+      { id:"h11", difficulty:"medium",
+        ru:"Как называется волшебный банк в мире Гарри Поттера?", en:"What is the name of the wizarding bank in Harry Potter?",
+        answers:[{ru:"Банк Косого Переулка",en:"Diagon Bank",correct:false},{ru:"Гринготтс",en:"Gringotts",correct:true},{ru:"Хранилище и Палочка",en:"Vault and Wand",correct:false},{ru:"Галлеон Траст",en:"Galleon Trust",correct:false}],
+        cardName:"Гринготтс", cardEmoji:"🏦", cardRarity:"rare",
+        imagePrompt:"The grand Gringotts wizarding bank with marble columns, goblin tellers behind counters, torchlit vaults deep below, gold coins glittering, magical illustration for children" },
+      { id:"h12", difficulty:"medium",
+        ru:"Какой формы шрам на лбу у Гарри?", en:"What shape is the scar on Harry's forehead?",
+        answers:[{ru:"Звезда ⭐",en:"A star ⭐",correct:false},{ru:"Молния ⚡",en:"A lightning bolt ⚡",correct:true},{ru:"Полумесяц 🌙",en:"A crescent 🌙",correct:false},{ru:"Круг ⭕",en:"A circle ⭕",correct:false}],
+        cardName:"Шрам-молния", cardEmoji:"⚡", cardRarity:"rare",
+        imagePrompt:"A close-up of Harry Potter's forehead showing a glowing golden lightning bolt scar, magical energy sparkling around it, stars and light in background, illustration for children" },
+      { id:"h13", difficulty:"medium",
+        ru:"Из какого дерева сделана палочка Гарри?", en:"What wood is Harry's wand made from?",
+        answers:[{ru:"Дуб",en:"Oak",correct:false},{ru:"Ива",en:"Willow",correct:false},{ru:"Падуб",en:"Holly",correct:true},{ru:"Бузина",en:"Elder",correct:false}],
+        cardName:"Палочка Гарри", cardEmoji:"🪄", cardRarity:"legendary",
+        imagePrompt:"Harry's holly wood wand with phoenix feather core glowing with golden magic sparks, dramatic dark background, magical light swirling around it, beautiful illustration for children" },
+      { id:"h14", difficulty:"medium",
+        ru:"Кто дарит Гарри его первую метлу?", en:"Who gives Harry his first broomstick?",
+        answers:[{ru:"Дамблдор",en:"Dumbledore",correct:false},{ru:"Хагрид",en:"Hagrid",correct:false},{ru:"Профессор МакГонагалл",en:"Professor McGonagall",correct:true},{ru:"Рон Уизли",en:"Ron Weasley",correct:false}],
+        cardName:"Нимбус 2000", cardEmoji:"🧹", cardRarity:"legendary",
+        imagePrompt:"A gleaming Nimbus 2000 broomstick floating in golden magical light with the Hogwarts crest in background, perfectly crafted, swooshing sparkle trail, illustration for children" },
+      { id:"h15", difficulty:"medium",
+        ru:"Как зовут кота Гермионы?", en:"What is Hermione's cat called?",
+        answers:[{ru:"Полночь",en:"Midnight",correct:false},{ru:"Усики",en:"Whiskers",correct:false},{ru:"Живопырка",en:"Crookshanks",correct:true},{ru:"Клео",en:"Cleo",correct:false}],
+        cardName:"Живопырка", cardEmoji:"🐈", cardRarity:"common",
+        imagePrompt:"Crookshanks the fluffy ginger flat-faced cat with bright yellow eyes sitting regally in Hogwarts, magical light around him, illustration for children" },
+    ]
+  },
+  {
+    id: "huntrix",
+    name: "HUNTR/X World",
+    nameRu: "Мир HUNTR/X",
+    emoji: "🎤",
+    gradient: "linear-gradient(135deg,#0d0015 0%,#6b0f8c 50%,#ff2d78 100%)",
+    accent: "#ff2d78",
+    questions: [
+      // ── EASY ──────────────────────────────────────────────
+      { id:"k1", difficulty:"easy",
+        ru:"Как зовут трёх участниц HUNTR/X?", en:"What are the three members of HUNTR/X called?",
+        answers:[{ru:"Руми, Мира и Зои",en:"Rumi, Mira & Zoey",correct:true},{ru:"Руми, Сара и Мина",en:"Rumi, Sara & Mina",correct:false},{ru:"Мира, Юна и Зои",en:"Mira, Yuna & Zoey",correct:false},{ru:"Лена, Мира и Зои",en:"Lena, Mira & Zoey",correct:false}],
+        cardName:"HUNTR/X", cardEmoji:"🎤", cardRarity:"legendary",
+        imagePrompt:"Three stylish K-pop girl heroes Rumi Mira and Zoey in dazzling idol outfits, colorful stage lights and sparkles around them, vibrant pop art illustration for children" },
+      { id:"k2", difficulty:"easy",
+        ru:"Как называется К-поп группа девушек?", en:"What is the name of the K-pop group the girls are in?",
+        answers:[{ru:"STAR/X",en:"STAR/X",correct:false},{ru:"HUNTR/X",en:"HUNTR/X",correct:true},{ru:"DEMON/X",en:"DEMON/X",correct:false},{ru:"MOON/X",en:"MOON/X",correct:false}],
+        cardName:"Логотип HUNTR/X", cardEmoji:"🌟", cardRarity:"rare",
+        imagePrompt:"The glowing HUNTR/X logo in neon lights on a huge stage, crowds of fans cheering with light sticks in the dark, confetti raining, electric K-pop concert illustration for children" },
+      { id:"k3", difficulty:"easy",
+        ru:"Какая тайная работа есть у девушек помимо карьеры поп-звёзд?", en:"What secret job do the girls have besides being pop stars?",
+        answers:[{ru:"Секретные агенты",en:"Spy agents",correct:false},{ru:"Охотники на демонов",en:"Demon hunters",correct:true},{ru:"Путешественницы во времени",en:"Time travellers",correct:false},{ru:"Искательницы сокровищ",en:"Treasure hunters",correct:false}],
+        cardName:"Охотники на демонов", cardEmoji:"⚔️", cardRarity:"rare",
+        imagePrompt:"Three K-pop girls in action poses with glowing magical weapons ready to fight demons, neon city at night behind them, powerful dramatic illustration for children" },
+      { id:"k4", difficulty:"easy",
+        ru:"В каком городе происходит история?", en:"What city does the story take place in?",
+        answers:[{ru:"Токио",en:"Tokyo",correct:false},{ru:"Сеул",en:"Seoul",correct:true},{ru:"Гонконг",en:"Hong Kong",correct:false},{ru:"Бангкок",en:"Bangkok",correct:false}],
+        cardName:"Сеул", cardEmoji:"🏙️", cardRarity:"common",
+        imagePrompt:"Beautiful neon-lit Seoul skyline at night with K-pop posters everywhere, magical glow in the sky, colourful vibrant illustration for children" },
+      { id:"k5", difficulty:"easy",
+        ru:"Как называется группа демонов-злодеев?", en:"What is the name of the villain demon boy band?",
+        answers:[{ru:"Тёмные парни",en:"Dark Boys",correct:false},{ru:"Короли теней",en:"Shadow Kings",correct:false},{ru:"Ребята Саджа",en:"Saja Boys",correct:true},{ru:"Злая шестёрка",en:"Evil Six",correct:false}],
+        cardName:"Ребята Саджа", cardEmoji:"😈", cardRarity:"legendary",
+        imagePrompt:"The sinister Saja Boys demon band performing on a dark stage with eerie shadows and smoke, magenta flames flickering, dramatic and cool illustration for children" },
+      { id:"k6", difficulty:"easy",
+        ru:"Какого цвета пламя демона-лорда Гви-Ма?", en:"What colour are Gwi-Ma the demon lord's flames?",
+        answers:[{ru:"Красный 🔴",en:"Red 🔴",correct:false},{ru:"Синий 🔵",en:"Blue 🔵",correct:false},{ru:"Маджента 💜",en:"Magenta 💜",correct:true},{ru:"Чёрный ⚫",en:"Black ⚫",correct:false}],
+        cardName:"Гви-Ма", cardEmoji:"👿", cardRarity:"legendary",
+        imagePrompt:"The powerful demon lord Gwi-Ma surrounded by swirling vivid magenta flames in a dark underworld, dramatic and spectacular illustration for children" },
+      { id:"k7", difficulty:"easy",
+        ru:"Что девушки используют для защиты мира от демонов?", en:"What do the girls use to protect the world from demons?",
+        answers:[{ru:"Музыку 🎵",en:"Their music 🎵",correct:true},{ru:"Волшебные мечи ⚔️",en:"Magic swords ⚔️",correct:false},{ru:"Зелья 🧪",en:"Potions 🧪",correct:false},{ru:"Технологии 🤖",en:"Technology 🤖",correct:false}],
+        cardName:"Сила музыки", cardEmoji:"🎵", cardRarity:"rare",
+        imagePrompt:"Rumi Mira and Zoey performing on stage, their music creating a glowing magical barrier of light and energy that repels dark shadows, spectacular illustration for children" },
+      { id:"k8", difficulty:"easy",
+        ru:"Как называется магический барьер, который защищают девушки?", en:"What is the magical barrier the girls protect called?",
+        answers:[{ru:"Лунная стена",en:"The Moonwall",correct:false},{ru:"Хонмун",en:"The Honmoon",correct:true},{ru:"Звёздные врата",en:"The Stargate",correct:false},{ru:"Щит душ",en:"The Soulshield",correct:false}],
+        cardName:"Хонмун", cardEmoji:"🌙", cardRarity:"rare",
+        imagePrompt:"A giant glowing magical moon barrier shimmering over a neon-lit Seoul, protecting the city from dark demon shadows, purple and gold light, magical K-pop anime illustration for children" },
+      // ── MEDIUM ────────────────────────────────────────────
+      { id:"k9", difficulty:"medium",
+        ru:"Какую участницу HUNTR/X описывают как харизматичную красавицу с острым языком?", en:"Which HUNTR/X member is described as the sharp-tongued charismatic beauty?",
+        answers:[{ru:"Зои",en:"Zoey",correct:false},{ru:"Руми",en:"Rumi",correct:false},{ru:"Мира",en:"Mira",correct:true},{ru:"Все три",en:"All three",correct:false}],
+        cardName:"Мира", cardEmoji:"💅", cardRarity:"legendary",
+        imagePrompt:"Mira from HUNTR/X in a stunning couture outfit with fierce confident expression, stage lights and sparkles around her, glamorous K-pop illustration for children" },
+      { id:"k10", difficulty:"medium",
+        ru:"Что делают Ребята Саджа с толпой во время уличного выступления?", en:"What do the Saja Boys do to the crowd in their street performance?",
+        answers:[{ru:"Заставляют их смеяться",en:"Make them laugh",correct:false},{ru:"Накладывают на них чары",en:"Cast a spell on them",correct:true},{ru:"Дарят им подарки",en:"Give them gifts",correct:false},{ru:"Учат их танцевать",en:"Teach them to dance",correct:false}],
+        cardName:"Чары Саджа", cardEmoji:"🌀", cardRarity:"rare",
+        imagePrompt:"The Saja Boys casting a hypnotic magenta spell over a crowd in the street at night, people frozen in a trance, eerie beautiful magical illustration for children" },
+      { id:"k11", difficulty:"medium",
+        ru:"Какой цвет заполняет экран, когда Гви-Ма набирает силу?", en:"What colour takes over the screen when Gwi-Ma is feeling powerful?",
+        answers:[{ru:"Красный",en:"Red",correct:false},{ru:"Маджента",en:"Magenta",correct:true},{ru:"Зелёный",en:"Green",correct:false},{ru:"Фиолетовый",en:"Purple",correct:false}],
+        cardName:"Захват маджентой", cardEmoji:"🌸", cardRarity:"rare",
+        imagePrompt:"Seoul city streets bathed in an eerie beautiful magenta glow as demon power rises, normal bright colours fading, dramatic atmospheric K-pop illustration for children" },
+      { id:"k12", difficulty:"medium",
+        ru:"Сколько смен костюма у Руми в фильме?", en:"How many costume changes does Rumi have in the film?",
+        answers:[{ru:"5",en:"5",correct:false},{ru:"10",en:"10",correct:false},{ru:"23",en:"23",correct:true},{ru:"50",en:"50",correct:false}],
+        cardName:"Гардероб Руми", cardEmoji:"👗", cardRarity:"rare",
+        imagePrompt:"A magical closet overflowing with 23 incredible dazzling K-pop outfits in every colour, sparkling accessories and shoes, fashion dream illustration for children" },
+      { id:"k13", difficulty:"medium",
+        ru:"Какие награды получил фильм на Оскаре?", en:"What awards did KPop Demon Hunters win at the Oscars?",
+        answers:[{ru:"Лучший режиссёр",en:"Best Director",correct:false},{ru:"Лучший анимационный фильм и Лучшая оригинальная песня",en:"Best Animated Feature and Best Original Song",correct:true},{ru:"Лучший фильм",en:"Best Picture",correct:false},{ru:"Лучший саундтрек",en:"Best Music Score",correct:false}],
+        cardName:"Оскар", cardEmoji:"🏆", cardRarity:"legendary",
+        imagePrompt:"Two golden Oscar statuettes on a glowing awards stage, confetti and fireworks exploding, crowd cheering, magical celebratory illustration for children" },
+      { id:"k14", difficulty:"medium",
+        ru:"Как называется хит Ребят Саджа, который они исполняют для наложения чар?", en:"What is the title of the Saja Boys hit song they perform to cast their spell?",
+        answers:[{ru:"Тёмная магия",en:"Dark Magic",correct:false},{ru:"Содовая",en:"Soda Pop",correct:true},{ru:"Танец теней",en:"Shadow Dance",correct:false},{ru:"Ночные чары",en:"Night Spell",correct:false}],
+        cardName:"Soda Pop", cardEmoji:"🥤", cardRarity:"rare",
+        imagePrompt:"The Saja Boys performing their hit song Soda Pop on a glowing stage, magenta sparks flying, crowd mesmerised, cool and creepy K-pop illustration for children" },
+      { id:"k15", difficulty:"medium",
+        ru:"Кто снял фильм К-поп охотники на демонов?", en:"Who directed KPop Demon Hunters?",
+        answers:[{ru:"Только Мэгги Кан",en:"Only Maggie Kang",correct:false},{ru:"Только Крис Аппелханс",en:"Only Chris Appelhans",correct:false},{ru:"Мэгги Кан и Крис Аппелханс",en:"Maggie Kang and Chris Appelhans",correct:true},{ru:"Команда Sony Pictures",en:"Sony Pictures team",correct:false}],
+        cardName:"Режиссёры", cardEmoji:"🎬", cardRarity:"legendary",
+        imagePrompt:"Two creative directors behind a glowing animation screen full of colourful K-pop characters, magic and creativity sparkling around them, inspiring illustration for children" },
+    ]
+  }
+];
+
+/* ============================================================
+   SECTION 2: CONFIGURATION
+   Tweak values here safely.
+   ============================================================ */
+
+const CONFIG = {
+  points: { easy: 5, medium: 10, hard: 15 },
+  rarity: {
+    common:    { label:"Обычная",      color:"#aaa",    glow:"#aaa" },
+    rare:      { label:"Редкая",       color:"#4fc3f7", glow:"#4fc3f7" },
+    legendary: { label:"Легендарная!", color:"#ffd700", glow:"#ffd700" },
+  },
+  diffLabels: { easy:"Легко / Easy", medium:"Средне / Medium", hard:"Сложно / Hard" },
+  diffColors: { easy:"#52b788", medium:"#f4a261", hard:"#e63946" },
+  categoryLabels: {
+    hair:      { ru:"Волосы",    en:"Hair" },
+    clothes:   { ru:"Одежда",   en:"Clothes" },
+    accessory: { ru:"Аксессуары", en:"Accessories" },
+  },
+};
+
+const SHOP_ITEMS = [
+  { id:"hair_twin",    category:"hair",      cost:10, nameRu:"Хвостики",         name:"Twin Tails",      emoji:"🎀", color:"#ff9de2" },
+  { id:"hair_crown",   category:"hair",      cost:20, nameRu:"Корона",           name:"Princess Crown",  emoji:"👑", color:"#ffd700" },
+  { id:"hair_flowers", category:"hair",      cost:15, nameRu:"Цветы в волосах", name:"Flower Hair",     emoji:"🌸", color:"#f48fb1" },
+  { id:"dress_pink",   category:"clothes",   cost:15, nameRu:"Розовое платье",  name:"Pink Dress",      emoji:"👗", color:"#f48fb1" },
+  { id:"dress_magic",  category:"clothes",   cost:25, nameRu:"Магическое платье",name:"Magic Gown",     emoji:"✨", color:"#ce93d8" },
+  { id:"dress_kpop",   category:"clothes",   cost:20, nameRu:"К-поп образ",     name:"K-pop Outfit",    emoji:"🎤", color:"#80deea" },
+  { id:"acc_wand",     category:"accessory", cost:10, nameRu:"Волшебная палочка",name:"Magic Wand",     emoji:"🪄", color:"#fff176" },
+  { id:"acc_wings",    category:"accessory", cost:30, nameRu:"Крылья феи",      name:"Fairy Wings",     emoji:"🦋", color:"#b3e5fc" },
+];
+
+/* ============================================================
+   SECTION 3: GAME ENGINE
+   Do not edit below this line for content changes.
+   ============================================================ */
+
+// ── Storage ──────────────────────────────────────────────────
+const S = {
+  get(k){ try{const v=localStorage.getItem(k);return v?JSON.parse(v):null}catch{return null} },
+  set(k,v){ try{localStorage.setItem(k,JSON.stringify(v))}catch{} },
+};
+const KEYS = { cards:"mq-cards", stars:"mq-stars", wardrobe:"mq-wardrobe", equipped:"mq-equipped" };
+
+// ── State ─────────────────────────────────────────────────────
+const state = {
+  screen:"welcome",
+  worldId:null,
+  qIndex:0,
+  score:0,
+  lifelineUsed:false,
+  earnedCards:[],
+  feedbackQ:null,
+  lastCorrect:false,
+  lastPts:0,
+  allCards: S.get(KEYS.cards)||[],
+  stars: S.get(KEYS.stars)||0,
+  wardrobe: S.get(KEYS.wardrobe)||[],
+  equipped: S.get(KEYS.equipped)||{hair:null,clothes:null,accessory:null},
+  dressCat:"hair",
+  shuffledAnswers:[],
+  showFeedback:false,
+  showAskDad:false,
+};
+
+function saveState(){
+  S.set(KEYS.cards,state.allCards);
+  S.set(KEYS.stars,state.stars);
+  S.set(KEYS.wardrobe,state.wardrobe);
+  S.set(KEYS.equipped,state.equipped);
+}
+
+// ── API ───────────────────────────────────────────────────────
+let SESSION_KEY = "";
+
+async function callClaude(prompt, maxTokens=200){
+  if(!SESSION_KEY) throw new Error("API ключ не введён");
+  const r = await fetch("https://api.anthropic.com/v1/messages",{
+    method:"POST",
+    headers:{"Content-Type":"application/json","x-api-key":SESSION_KEY,"anthropic-version":"2023-06-01"},
+    body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:maxTokens,messages:[{role:"user",content:prompt}]})
+  });
+  const d = await r.json();
+  if(d.error) throw new Error(d.error.message);
+  return d.content[0].text.trim();
+}
+
+async function genCardDesc(cardName, worldId){
+  try{
+    const wn={animals:"Мир животных",hogwarts:"Хогвартс",huntrix:"K-Pop охотники на демонов"};
+    return await callClaude(`Напиши одно предложение для коллекционной карточки "${cardName}" из мира "${wn[worldId]||worldId}". Для девочки 8 лет, весело и волшебно. До 20 слов. Без кавычек.`,120);
+  }catch{return "Волшебная коллекционная карточка!";}
+}
+
+async function genAnswerImage(prompt){
+  try{
+    const text = await callClaude(`Ребёнок только что правильно ответил на вопрос викторины. Опиши волшебную красочную иллюстрацию: "${prompt}". Верни ТОЛЬКО JSON (без markdown): {"scene":"2-3 предложения описания картинки","emoji":"3-5 тематических эмодзи","funFact":"интересный факт до 15 слов","funFactEn":"same fact in English under 15 words"}`,500);
+    return JSON.parse(text.replace(/```json|```/g,"").trim());
+  }catch{return{scene:"",emoji:"✨🌟💫",funFact:"Удивительно!",funFactEn:"Amazing!"};}
+}
+
+// ── SVG Puppet ────────────────────────────────────────────────
+function puppetSVG(equipped, size=200){
+  const e = equipped||{};
+  const hairSVG = {
+    hair_twin:`<ellipse cx="160" cy="82" rx="52" ry="48" fill="#e91e8c"/><rect x="108" y="100" width="24" height="80" rx="12" fill="#e91e8c"/><rect x="168" y="100" width="24" height="80" rx="12" fill="#e91e8c"/><circle cx="112" cy="100" r="8" fill="#ff69b4"/><circle cx="188" cy="100" r="8" fill="#ff69b4"/>`,
+    hair_crown:`<ellipse cx="160" cy="82" rx="52" ry="48" fill="#c2185b"/><polygon points="120,72 130,50 145,68 160,44 175,68 190,50 200,72" fill="#ffd700" stroke="#ff8c00" stroke-width="1.5"/><circle cx="145" cy="58" r="4" fill="#ff4081"/><circle cx="160" cy="50" r="4" fill="#00e5ff"/><circle cx="175" cy="58" r="4" fill="#ff4081"/>`,
+    hair_flowers:`<ellipse cx="160" cy="85" rx="52" ry="50" fill="#7b1fa2"/><circle cx="118" cy="78" r="10" fill="#ff80ab"/><circle cx="114" cy="72" r="6" fill="#ffeb3b"/><circle cx="202" cy="78" r="10" fill="#ff80ab"/><circle cx="206" cy="72" r="6" fill="#ffeb3b"/><circle cx="132" cy="68" r="8" fill="#f48fb1"/><circle cx="188" cy="68" r="8" fill="#f48fb1"/>`,
+  };
+  const clothesSVG = {
+    dress_pink:`<polygon points="135,178 125,260 160,270 195,260 185,178 170,190 150,190" fill="#f48fb1"/><polygon points="125,260 110,310 160,320 210,310 195,260 160,270" fill="#f8bbd0"/><rect x="137" y="175" width="14" height="20" rx="4" fill="#f06292"/><rect x="169" y="175" width="14" height="20" rx="4" fill="#f06292"/>`,
+    dress_magic:`<polygon points="135,178 120,265 160,278 200,265 185,178 170,192 150,192" fill="#7b1fa2"/><polygon points="120,265 105,315 160,328 215,315 200,265 160,278" fill="#4a148c"/><circle cx="148" cy="200" r="3" fill="#ffd700"/><circle cx="163" cy="210" r="3" fill="#00e5ff"/><circle cx="172" cy="198" r="3" fill="#ff4081"/><circle cx="155" cy="222" r="3" fill="#ffd700"/><rect x="137" y="175" width="14" height="20" rx="4" fill="#6a1b9a"/><rect x="169" y="175" width="14" height="20" rx="4" fill="#6a1b9a"/>`,
+    dress_kpop:`<rect x="132" y="175" width="56" height="65" rx="8" fill="#00bcd4"/><rect x="132" y="175" width="56" height="65" rx="8" fill="none" stroke="#ff4081" stroke-width="3"/><rect x="150" y="178" width="20" height="4" rx="2" fill="#ff4081"/><polygon points="135,240 120,305 160,315 200,305 185,240" fill="#0097a7"/><rect x="137" y="175" width="14" height="20" rx="4" fill="#006064"/><rect x="169" y="175" width="14" height="20" rx="4" fill="#006064"/>`,
+  };
+  const accSVGBehind = {
+    acc_wings:`<ellipse cx="108" cy="195" rx="38" ry="22" fill="#b3e5fc" opacity="0.7" transform="rotate(-30 108 195)"/><ellipse cx="212" cy="195" rx="38" ry="22" fill="#b3e5fc" opacity="0.7" transform="rotate(30 212 195)"/><ellipse cx="104" cy="215" rx="22" ry="14" fill="#e1f5fe" opacity="0.6" transform="rotate(-20 104 215)"/><ellipse cx="216" cy="215" rx="22" ry="14" fill="#e1f5fe" opacity="0.6" transform="rotate(20 216 215)"/><ellipse cx="108" cy="195" rx="38" ry="22" fill="none" stroke="#4fc3f7" stroke-width="1.5" transform="rotate(-30 108 195)"/><ellipse cx="212" cy="195" rx="38" ry="22" fill="none" stroke="#4fc3f7" stroke-width="1.5" transform="rotate(30 212 195)"/>`,
+  };
+  const accSVGFront = {
+    acc_wand:`<line x1="215" y1="200" x2="235" y2="270" stroke="#5d4037" stroke-width="5" stroke-linecap="round"/><polygon points="215,200 207,188 220,185 228,196" fill="#ffd700"/><circle cx="215" cy="198" r="6" fill="#fff9c4" opacity="0.9"/>`,
+  };
+  const defaultHair = `<ellipse cx="160" cy="85" rx="52" ry="50" fill="#3d1a78"/><ellipse cx="160" cy="72" rx="40" ry="20" fill="#4a1f8c"/>`;
+
+  return `<svg width="${size}" height="${size}" viewBox="0 0 320 320" style="overflow:visible;filter:drop-shadow(0 8px 24px rgba(255,150,220,0.3))">
+  <defs>
+    <radialGradient id="sg" cx="40%" cy="35%" r="60%"><stop offset="0%" stop-color="#ffe0c8"/><stop offset="100%" stop-color="#ffcba4"/></radialGradient>
+  </defs>
+  ${e.accessory==='acc_wings'?accSVGBehind.acc_wings:''}
+  ${clothesSVG[e.clothes]||''}
+  <rect x="150" y="155" width="20" height="30" rx="8" fill="url(#sg)"/>
+  ${!e.clothes?'<rect x="132" y="175" width="56" height="80" rx="12" fill="#ffd6b8"/>':""}
+  <rect x="108" y="178" width="22" height="60" rx="11" fill="url(#sg)"/>
+  <rect x="190" y="178" width="22" height="60" rx="11" fill="url(#sg)"/>
+  <circle cx="119" cy="242" r="10" fill="url(#sg)"/>
+  <circle cx="201" cy="242" r="10" fill="url(#sg)"/>
+  <rect x="138" y="255" width="22" height="55" rx="11" fill="#c2a2e8"/>
+  <rect x="160" y="255" width="22" height="55" rx="11" fill="#b090d8"/>
+  <ellipse cx="149" cy="312" rx="14" ry="7" fill="#e91e8c"/>
+  <ellipse cx="171" cy="312" rx="14" ry="7" fill="#e91e8c"/>
+  ${hairSVG[e.hair]||defaultHair}
+  <ellipse cx="160" cy="118" rx="44" ry="48" fill="url(#sg)"/>
+  <ellipse cx="144" cy="112" rx="9" ry="11" fill="#1a0a3d"/>
+  <ellipse cx="176" cy="112" rx="9" ry="11" fill="#1a0a3d"/>
+  <ellipse cx="144" cy="110" rx="6" ry="8" fill="#7c4dff"/>
+  <ellipse cx="176" cy="110" rx="6" ry="8" fill="#7c4dff"/>
+  <circle cx="147" cy="108" r="2.5" fill="white"/>
+  <circle cx="179" cy="108" r="2.5" fill="white"/>
+  <path d="M135 104 Q137 100 139 103" stroke="#1a0a3d" stroke-width="1.5" fill="none"/>
+  <path d="M167 104 Q169 100 171 103" stroke="#1a0a3d" stroke-width="1.5" fill="none"/>
+  <path d="M136 100 Q144 95 152 99" stroke="#3d1a78" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M168 99 Q176 95 184 100" stroke="#3d1a78" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M158 122 Q160 126 162 122" stroke="#e8a882" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <path d="M150 134 Q160 142 170 134" stroke="#e91e8c" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <ellipse cx="138" cy="128" rx="10" ry="6" fill="#ffb3c6" opacity="0.5"/>
+  <ellipse cx="182" cy="128" rx="10" ry="6" fill="#ffb3c6" opacity="0.5"/>
+  <ellipse cx="116" cy="120" rx="7" ry="9" fill="url(#sg)"/>
+  <ellipse cx="204" cy="120" rx="7" ry="9" fill="url(#sg)"/>
+  ${accSVGFront[e.accessory]||''}
+</svg>`;
+}
+
+// ── Helpers ───────────────────────────────────────────────────
+function shuffle(arr){ return [...arr].sort(()=>Math.random()-0.5); }
+function qs(sel){ return document.querySelector(sel); }
+
+function cardHTML(card){
+  const w=WORLDS.find(x=>x.id===card.worldId)||WORLDS[0];
+  const r=CONFIG.rarity[card.rarity];
+  return `<div style="width:80px;height:110px;border-radius:10px;background:${w.gradient};border:2px solid ${r.color};box-shadow:0 0 8px ${r.glow}55;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px;flex-shrink:0">
+    <div style="font-size:26px">${card.emoji}</div>
+    <div style="font-family:'Fredoka One',cursive;font-size:9px;color:white;text-align:center;line-height:1.2">${card.name}</div>
+    <div style="font-size:7px;color:${r.color};font-family:'Fredoka One',cursive;text-transform:uppercase;letter-spacing:1px">${r.label}</div>
+  </div>`;
+}
+
+function makeStars(){
+  document.querySelectorAll('.star,.particle').forEach(e=>e.remove());
+  for(let i=0;i<55;i++){
+    const s=document.createElement('div');
+    s.className='star';
+    const dur=(Math.random()*3+2).toFixed(1)+'s';
+    const delay=(Math.random()*4).toFixed(1)+'s';
+    s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${(Math.random()*2+0.5).toFixed(1)}px;height:${(Math.random()*2+0.5).toFixed(1)}px;--dur:${dur};--delay:${delay}`;
+    document.body.appendChild(s);
+  }
+}
+function makeParticles(color){
+  document.querySelectorAll('.particle').forEach(e=>e.remove());
+  for(let i=0;i<10;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    const dur=(Math.random()*4+3).toFixed(1)+'s';
+    const delay=(Math.random()*3).toFixed(1)+'s';
+    const size=(Math.random()*8+4).toFixed(0)+'px';
+    p.style.cssText=`left:${Math.random()*100}%;bottom:-20px;width:${size};height:${size};background:${color};--dur:${dur};--delay:${delay}`;
+    document.body.appendChild(p);
+  }
+}
+
+// ── Render helpers ────────────────────────────────────────────
+function setBg(accent){
+  document.getElementById('app').style.background = accent
+    ? `radial-gradient(ellipse at top,${accent}22 0%,#0a0015 60%)`
+    : `radial-gradient(ellipse at top,#3d1a78 0%,#0a0015 60%)`;
+}
+
+// ── SCREENS ───────────────────────────────────────────────────
+
+function renderWelcome(){
+  state.screen='welcome';
+  setBg(null); makeStars(); makeParticles('#9c27b0');
+  const world = WORLDS.find(w=>w.id===state.worldId);
+  if(world) makeParticles(world.accent);
+
+  const recentCards = state.allCards.slice(-6);
+
+  document.getElementById('app').innerHTML = `
+  <div class="screen" style="text-align:center">
+    <div style="font-size:60px;margin-bottom:8px;animation:bounce 2s infinite">🌟</div>
+    <h1 style="font-family:'Fredoka One',cursive;font-size:clamp(24px,5vw,42px);color:white;margin:0 0 2px;text-shadow:0 0 30px #ff9de2,0 2px 4px rgba(0,0,0,0.5)">World Quiz Adventure</h1>
+    <div style="font-family:'Fredoka One',cursive;color:#e0c3fc;font-size:15px;font-weight:bold;margin-bottom:2px">Приключение — Мировая Викторина</div>
+    <div style="color:#fff;font-size:12px;opacity:0.7;margin-bottom:10px">Совместная игра 🤝 Co-op mode</div>
+
+    <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,215,0,0.12);border:1px solid rgba(255,215,0,0.4);border-radius:24px;padding:6px 18px;margin-bottom:18px">
+      <span style="font-size:20px">⭐</span>
+      <span style="font-family:'Fredoka One',cursive;color:#ffd700;font-size:18px;font-weight:bold">${state.stars}</span>
+      <span style="color:#ffe066;font-size:12px">звёзд • stars</span>
+    </div>
+
+    <div style="display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:22px">
+      <div id="puppetBtn" style="cursor:pointer">${puppetSVG(state.equipped,110)}</div>
+      <button id="dressBtn" style="background:linear-gradient(135deg,#e91e8c,#9c27b0);border:none;border-radius:20px;padding:14px 18px;color:white;font-size:14px;box-shadow:0 4px 20px rgba(233,30,140,0.4);display:flex;flex-direction:column;align-items:center;gap:4px;transition:all 0.2s">
+        <span style="font-size:28px">👗</span>
+        <span style="font-weight:bold">Примерочная</span>
+        <span style="font-size:11px;opacity:0.8;font-family:'Nunito',sans-serif;font-style:italic">Dressing Room</span>
+      </button>
+    </div>
+
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:24px" id="worldBtns"></div>
+
+    ${recentCards.length ? `
+    <div style="font-family:'Fredoka One',cursive;color:#ffd700;font-size:13px;margin-bottom:10px">✨ <strong>Твоя коллекция</strong> • Your Collection (${state.allCards.length})</div>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${recentCards.map(c=>cardHTML(c)).join('')}</div>
+    ` : ''}
+  </div>`;
+
+  // World buttons
+  const wb = document.getElementById('worldBtns');
+  WORLDS.forEach((w,i)=>{
+    const btn = document.createElement('button');
+    btn.style.cssText=`background:${w.gradient};border:2px solid ${w.accent};border-radius:20px;padding:16px 18px;color:white;font-family:'Fredoka One',cursive;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:110px;box-shadow:0 4px 20px ${w.accent}44;transition:all 0.2s;animation:fadeInUp 0.5s ${i*0.1}s both`;
+    btn.innerHTML=`<span style="font-size:32px">${w.emoji}</span><span style="font-weight:bold">${w.nameRu}</span><span style="font-size:10px;opacity:0.85;font-family:'Nunito',sans-serif">${w.name}</span>`;
+    btn.addEventListener('mouseenter',()=>{btn.style.transform='translateY(-6px) scale(1.04)';btn.style.boxShadow=`0 8px 30px ${w.accent}88`});
+    btn.addEventListener('mouseleave',()=>{btn.style.transform='';btn.style.boxShadow=`0 4px 20px ${w.accent}44`});
+    btn.addEventListener('click',()=>startQuiz(w.id));
+    wb.appendChild(btn);
+  });
+
+  document.getElementById('dressBtn').addEventListener('click',renderDressing);
+  document.getElementById('puppetBtn').addEventListener('click',renderDressing);
+  document.getElementById('dressBtn').addEventListener('mouseenter',e=>e.currentTarget.style.transform='scale(1.05)');
+  document.getElementById('dressBtn').addEventListener('mouseleave',e=>e.currentTarget.style.transform='');
+}
+
+function startQuiz(worldId){
+  state.worldId=worldId; state.qIndex=0; state.score=0;
+  state.lifelineUsed=false; state.earnedCards=[];
+  state.showFeedback=false; state.screen='quiz';
+  const world=WORLDS.find(w=>w.id===worldId);
+  setBg(world.accent); makeParticles(world.accent);
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const world=WORLDS.find(w=>w.id===state.worldId);
+  const q=world.questions[state.qIndex];
+  state.shuffledAnswers=shuffle(q.answers);
+
+  document.getElementById('app').innerHTML=`
+  <div style="position:fixed;top:0;left:0;right:0;padding:10px 20px;background:linear-gradient(90deg,${world.accent}33,transparent);border-bottom:1px solid ${world.accent}33;display:flex;align-items:center;gap:8px;z-index:10;backdrop-filter:blur(10px)">
+    <span style="font-size:20px">${world.emoji}</span>
+    <span style="font-family:'Fredoka One',cursive;color:white;font-size:14px"><strong>${world.nameRu}</strong> • ${world.name}</span>
+    <button id="homeBtn" style="margin-left:auto;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:4px 12px;color:white;font-family:'Fredoka One',cursive;font-size:12px">🏠 Home</button>
+  </div>
+  <div class="screen" style="margin-top:52px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px">
+      <div style="font-family:'Fredoka One',cursive;color:${world.accent};font-size:14px;background:${world.accent}22;padding:4px 12px;border-radius:20px;border:1px solid ${world.accent}44">${state.qIndex+1} / ${world.questions.length}</div>
+      <div style="font-family:'Fredoka One',cursive;color:${CONFIG.diffColors[q.difficulty]};font-size:13px;background:${CONFIG.diffColors[q.difficulty]}22;padding:4px 12px;border-radius:20px;border:1px solid ${CONFIG.diffColors[q.difficulty]}44">${CONFIG.diffLabels[q.difficulty]}</div>
+      <div style="font-family:'Fredoka One',cursive;color:#ffd700;font-size:14px">⭐ ${state.stars}</div>
+    </div>
+    <div style="background:rgba(255,255,255,0.07);border-radius:20px;padding:20px 24px;margin-bottom:16px;border:1px solid rgba(255,255,255,0.12);backdrop-filter:blur(10px)">
+      <div style="font-family:'Fredoka One',cursive;font-size:clamp(16px,3vw,22px);color:white;line-height:1.4;margin-bottom:8px;font-weight:bold">${q.ru}</div>
+      <div style="font-family:'Nunito',sans-serif;font-size:clamp(11px,2vw,14px);color:#c9b8f0;line-height:1.4;font-style:italic">${q.en}</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px" id="answerGrid"></div>
+    <div id="lifelineArea" style="text-align:center"></div>
+  </div>`;
+
+  document.getElementById('homeBtn').addEventListener('click',renderWelcome);
+
+  const grid=document.getElementById('answerGrid');
+  state.shuffledAnswers.forEach((ans,i)=>{
+    const btn=document.createElement('button');
+    btn.style.cssText=`background:rgba(255,255,255,0.08);border:2px solid rgba(255,255,255,0.15);border-radius:14px;padding:14px 10px;color:white;font-family:'Fredoka One',cursive;font-size:clamp(13px,2.5vw,16px);text-align:center;line-height:1.3;transition:all 0.25s;backdrop-filter:blur(6px);display:flex;flex-direction:column;gap:3px;animation:fadeInUp 0.3s ${i*0.07}s both;width:100%`;
+    btn.innerHTML=`<span style="font-weight:bold">${ans.ru}</span><span style="font-size:0.78em;opacity:0.75;font-family:'Nunito',sans-serif;font-style:italic">${ans.en}</span>`;
+    btn.addEventListener('mouseenter',()=>{ if(!btn.dataset.revealed) btn.style.background='rgba(255,255,255,0.16)'; });
+    btn.addEventListener('mouseleave',()=>{ if(!btn.dataset.revealed) btn.style.background='rgba(255,255,255,0.08)'; });
+    btn.addEventListener('click',()=>handleAnswer(ans,btn));
+    grid.appendChild(btn);
+  });
+
+  const la=document.getElementById('lifelineArea');
+  if(!state.lifelineUsed){
+    const lb=document.createElement('button');
+    lb.style.cssText='background:linear-gradient(135deg,#f77f00,#d62828);border:none;border-radius:30px;padding:10px 24px;color:white;font-family:\'Fredoka One\',cursive;font-size:14px;box-shadow:0 4px 16px rgba(247,127,0,0.4);animation:pulse 2s infinite';
+    lb.innerHTML='🧔 <strong>Спроси Папу!</strong> • Ask Dad!';
+    lb.addEventListener('mouseenter',()=>lb.style.transform='scale(1.06)');
+    lb.addEventListener('mouseleave',()=>lb.style.transform='');
+    lb.addEventListener('click',()=>{ state.lifelineUsed=true; showAskDad(); });
+    la.appendChild(lb);
+  } else {
+    la.innerHTML='<span style="color:#aaa;font-size:13px"><strong>Подсказка использована</strong> • Lifeline used 🙈</span>';
+  }
+}
+
+function handleAnswer(ans, btn){
+  const world=WORLDS.find(w=>w.id===state.worldId);
+  const q=world.questions[state.qIndex];
+  // Disable all buttons
+  document.querySelectorAll('#answerGrid button').forEach(b=>{
+    b.dataset.revealed='1'; b.style.cursor='default';
+    const a=state.shuffledAnswers[Array.from(b.parentNode.children).indexOf(b)];
+    if(a&&a.correct){ b.style.background='rgba(82,183,136,0.35)'; b.style.borderColor='#52b788'; }
+    else if(b===btn&&!ans.correct){ b.style.background='rgba(230,57,70,0.35)'; b.style.borderColor='#e63946'; }
+  });
+  setTimeout(()=>showFeedback(ans.correct,q),1200);
+}
+
+async function showFeedback(correct, q){
+  let pts=0;
+  if(correct){
+    pts=CONFIG.points[q.difficulty]||5;
+    state.score+=pts; state.stars+=pts; state.lastPts=pts;
+    saveState();
+    // earn card
+    const desc=await genCardDesc(q.cardName,state.worldId);
+    const card={id:`${state.worldId}-${q.id}-${Date.now()}`,name:q.cardName,emoji:q.cardEmoji,rarity:q.cardRarity,worldId:state.worldId,description:desc,earnedAt:new Date().toISOString()};
+    state.earnedCards.push(card);
+    state.allCards.push(card);
+    S.set(KEYS.cards,state.allCards);
+  }
+
+  const overlay=document.createElement('div');
+  overlay.style.cssText='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:100;backdrop-filter:blur(12px);animation:fadeIn 0.3s ease;overflow-y:auto;padding:20px 16px';
+  overlay.style.background=correct?'rgba(0,60,30,0.82)':'rgba(80,0,0,0.78)';
+  overlay.innerHTML=`
+  <div style="text-align:center;animation:popIn 0.4s cubic-bezier(0.175,0.885,0.32,1.275);max-width:420px;width:100%">
+    <div style="font-size:64px;margin-bottom:4px;animation:${correct?'bounce 0.6s 3':'shake 0.4s 2'}">${correct?'🎉':'💫'}</div>
+    <div style="font-family:'Fredoka One',cursive;font-size:28px;color:${correct?'#52b788':'#e63946'};margin-bottom:8px">
+      <strong>${correct?'Правильно!':'Упс!'}</strong>${correct?' • Correct!':" • Oops!"}
+    </div>
+    ${correct?`<div style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,215,0,0.15);border:1px solid #ffd700;border-radius:20px;padding:5px 16px;margin-bottom:12px">
+      <span style="font-size:18px">⭐</span><span style="font-family:'Fredoka One',cursive;color:#ffd700;font-size:16px;font-weight:bold">+${pts} звёзд • stars</span>
+    </div>`:''}
+    ${!correct?`<div style="background:rgba(82,183,136,0.2);border:1px solid #52b78866;border-radius:14px;padding:10px 18px;margin-bottom:16px">
+      <div style="font-family:'Fredoka One',cursive;color:#52b788;font-size:16px;font-weight:bold">✅ ${q.answers.find(a=>a.correct).ru}</div>
+      <div style="font-family:'Nunito',sans-serif;color:#95d5b2;font-size:13px;font-style:italic">${q.answers.find(a=>a.correct).en}</div>
+    </div>`:''}
+    ${correct?`<div id="imgBox" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:20px;padding:20px;margin-bottom:14px;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
+      <div style="font-size:36px;animation:bounce 1s infinite">✨</div>
+      <div style="font-family:'Nunito',sans-serif;color:#c9b8f0;font-size:13px"><strong>Рисуем картинку...</strong> • Creating your picture...</div>
+    </div>`:''}
+    ${correct?`<div style="font-family:'Nunito',sans-serif;color:#ffd700;font-size:13px;margin-bottom:14px">
+      <strong>✨ Ты получила карточку ${q.cardName} ${q.cardEmoji}!</strong><br>
+      <span style="opacity:0.8;font-size:11px">You earned the ${q.cardName} card!</span>
+    </div>`:''}
+    <button id="nextBtn" style="background:linear-gradient(135deg,#6a0dad,#ff2d78);border:none;border-radius:30px;padding:13px 36px;color:white;font-family:'Fredoka One',cursive;font-size:17px;box-shadow:0 4px 20px rgba(255,45,120,0.5)">
+      ${correct?'Дальше ▶ • Next':'Следующий • Try Next'}
+    </button>
+  </div>`;
+  document.body.appendChild(overlay);
+
+  document.getElementById('nextBtn').addEventListener('click',()=>{
+    overlay.remove();
+    const world=WORLDS.find(w=>w.id===state.worldId);
+    if(state.qIndex+1>=world.questions.length) renderResults();
+    else{ state.qIndex++; renderQuestion(); }
+  });
+
+  if(correct && q.imagePrompt){
+    genAnswerImage(q.imagePrompt).then(data=>{
+      const box=document.getElementById('imgBox');
+      if(!box) return;
+      box.innerHTML=`
+        <div style="font-size:52px;letter-spacing:4px;animation:popIn 0.5s ease">${data.emoji||'✨'}</div>
+        <div style="font-family:'Nunito',sans-serif;color:white;font-size:14px;line-height:1.6;text-align:center">${data.scene||''}</div>
+        ${data.funFact?`<div style="background:rgba(255,215,0,0.12);border:1px solid rgba(255,215,0,0.3);border-radius:12px;padding:8px 14px">
+          <div style="font-family:'Fredoka One',cursive;color:#ffd700;font-size:13px">💡 <strong>${data.funFact}</strong></div>
+          <div style="font-family:'Nunito',sans-serif;color:#ffe066;font-size:11px;font-style:italic;margin-top:2px">${data.funFactEn||''}</div>
+        </div>`:''}`;
+    });
+  }
+}
+
+function showAskDad(){
+  const overlay=document.createElement('div');
+  overlay.style.cssText='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:100;background:rgba(0,0,0,0.75);backdrop-filter:blur(8px);animation:fadeIn 0.3s ease';
+  overlay.innerHTML=`
+  <div style="background:linear-gradient(135deg,#1a0533,#2d0b5e);border:2px solid #f77f00;border-radius:24px;padding:32px;text-align:center;max-width:320px;animation:popIn 0.4s cubic-bezier(0.175,0.885,0.32,1.275);box-shadow:0 0 40px rgba(247,127,0,0.4)">
+    <div style="font-size:60px;margin-bottom:8px">🧔💬</div>
+    <div style="font-family:'Fredoka One',cursive;color:#f77f00;font-size:22px;margin-bottom:8px">Спроси Папу!</div>
+    <div style="font-family:'Nunito',sans-serif;color:white;font-size:15px;margin-bottom:6px;line-height:1.5"><strong>Время спросить папу подсказку!</strong> 🌟</div>
+    <div style="font-family:'Nunito',sans-serif;color:#c9b8f0;font-size:13px;margin-bottom:20px;font-style:italic">Time to ask your dad for a hint!</div>
+    <button id="dadClose" style="background:linear-gradient(135deg,#f77f00,#d62828);border:none;border-radius:30px;padding:10px 28px;color:white;font-family:'Fredoka One',cursive;font-size:15px"><strong>Понятно!</strong> • Got it!</button>
+  </div>`;
+  document.body.appendChild(overlay);
+  document.getElementById('dadClose').addEventListener('click',()=>overlay.remove());
+}
+
+function renderResults(){
+  const world=WORLDS.find(w=>w.id===state.worldId);
+  const total=world.questions.length;
+  const maxPts=world.questions.reduce((s,q)=>s+CONFIG.points[q.difficulty],0);
+  const pct=Math.round((state.score/maxPts)*100)||0;
+  const stars=pct>=80?3:pct>=50?2:1;
+  setBg(world.accent);
+
+  document.getElementById('app').innerHTML=`
+  <div class="screen" style="text-align:center">
+    <div style="font-size:60px;margin-bottom:8px;animation:bounce 1s 3">${'⭐'.repeat(stars)}</div>
+    <h2 style="font-family:'Fredoka One',cursive;font-size:28px;color:white;margin:0 0 4px;text-shadow:0 0 20px #ffd700">
+      <strong>${pct>=80?'Отлично!':pct>=50?'Хорошо!':'Продолжай!'}</strong>${pct>=80?' • Amazing!':pct>=50?' • Good job!':' • Keep going!'}
+    </h2>
+    <div style="font-family:'Nunito',sans-serif;color:#ffd700;font-size:20px;margin-bottom:8px">Score: ${state.score} pts • ${pct}%</div>
+    <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,215,0,0.12);border:1px solid rgba(255,215,0,0.4);border-radius:24px;padding:6px 20px;margin-bottom:20px">
+      <span style="font-size:20px">⭐</span>
+      <span style="font-family:'Fredoka One',cursive;color:#ffd700;font-size:16px;font-weight:bold">${state.stars} звёзд всего • total stars</span>
+    </div>
+    ${state.earnedCards.length?`
+    <div style="font-family:'Fredoka One',cursive;color:#e0c3fc;font-size:14px;margin-bottom:10px">🃏 <strong>Карточки получены</strong> • Cards Earned:</div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:20px">${state.earnedCards.map(c=>cardHTML(c)).join('')}</div>`:''}
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button id="dressBtnR" style="background:linear-gradient(135deg,#e91e8c,#9c27b0);border:none;border-radius:30px;padding:12px 22px;color:white;font-family:'Fredoka One',cursive;font-size:14px;box-shadow:0 4px 20px rgba(233,30,140,0.4)">👗 <strong>Примерочная</strong></button>
+      <button id="replayBtn" style="background:linear-gradient(135deg,#6a0dad,#ff2d78);border:none;border-radius:30px;padding:12px 22px;color:white;font-family:'Fredoka One',cursive;font-size:14px;box-shadow:0 4px 20px rgba(255,45,120,0.4)">🔄 <strong>Снова</strong> • Play Again</button>
+      <button id="homeBtn2" style="background:rgba(255,255,255,0.1);border:2px solid rgba(255,255,255,0.3);border-radius:30px;padding:12px 22px;color:white;font-family:'Fredoka One',cursive;font-size:14px">🏠 <strong>Домой</strong> • Home</button>
+    </div>
+  </div>`;
+
+  document.getElementById('dressBtnR').addEventListener('click',renderDressing);
+  document.getElementById('replayBtn').addEventListener('click',()=>startQuiz(state.worldId));
+  document.getElementById('homeBtn2').addEventListener('click',renderWelcome);
+}
+
+// ── DRESSING ROOM ─────────────────────────────────────────────
+function renderDressing(){
+  state.screen='dressing';
+  setBg('#e91e8c'); makeParticles('#e91e8c');
+
+  function renderInner(){
+    const cat=state.dressCat;
+    const items=SHOP_ITEMS.filter(i=>i.category===cat);
+
+    document.getElementById('app').innerHTML=`
+    <div class="screen" style="max-width:560px">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px">
+        <button id="backBtn" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:6px 14px;color:white;font-family:'Fredoka One',cursive;font-size:13px">← Назад</button>
+        <div style="flex:1;text-align:center">
+          <div style="font-family:'Fredoka One',cursive;font-size:22px;color:white;font-weight:bold">👗 Примерочная</div>
+          <div style="font-family:'Nunito',sans-serif;font-size:12px;color:#c9b8f0;font-style:italic">Dressing Room</div>
+        </div>
+        <div style="background:rgba(255,215,0,0.15);border:1px solid #ffd700;border-radius:20px;padding:6px 14px;display:flex;align-items:center;gap:5px">
+          <span style="font-size:16px">⭐</span>
+          <span style="font-family:'Fredoka One',cursive;color:#ffd700;font-size:16px;font-weight:bold">${state.stars}</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:16px;align-items:flex-start">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;flex-shrink:0">
+          <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:24px;padding:12px 8px">${puppetSVG(state.equipped,200)}</div>
+          <div style="display:flex;flex-direction:column;gap:4px;width:216px" id="equippedBadges"></div>
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;gap:6px;margin-bottom:12px" id="catTabs"></div>
+          <div style="display:flex;flex-direction:column;gap:8px" id="shopItems"></div>
+        </div>
+      </div>
+    </div>`;
+
+    document.getElementById('backBtn').addEventListener('click',renderWelcome);
+
+    // Equipped badges
+    const badges=document.getElementById('equippedBadges');
+    ['hair','clothes','accessory'].forEach(c=>{
+      const item=SHOP_ITEMS.find(i=>i.id===state.equipped[c]);
+      const div=document.createElement('div');
+      if(item){
+        div.style.cssText=`display:flex;align-items:center;justify-content:space-between;background:${item.color}22;border:1px solid ${item.color}66;border-radius:10px;padding:4px 10px`;
+        div.innerHTML=`<span style="font-size:13px;font-family:'Fredoka One',cursive;color:white">${item.emoji} <strong>${item.nameRu}</strong></span>`;
+        const x=document.createElement('button');
+        x.style.cssText='background:none;border:none;color:#aaa;font-size:14px;cursor:pointer;padding:0';
+        x.textContent='✕';
+        x.addEventListener('click',()=>{ state.equipped[c]=null; S.set(KEYS.equipped,state.equipped); renderInner(); });
+        div.appendChild(x);
+      } else {
+        div.style.cssText='background:rgba(255,255,255,0.04);border:1px dashed rgba(255,255,255,0.15);border-radius:10px;padding:4px 10px;text-align:center';
+        div.innerHTML=`<span style="font-size:11px;color:#666;font-family:'Nunito',sans-serif">${CONFIG.categoryLabels[c].ru} не выбрано</span>`;
+      }
+      badges.appendChild(div);
+    });
+
+    // Category tabs
+    const tabs=document.getElementById('catTabs');
+    Object.entries(CONFIG.categoryLabels).forEach(([c,labels])=>{
+      const btn=document.createElement('button');
+      const active=c===cat;
+      btn.style.cssText=`flex:1;background:${active?'rgba(255,157,226,0.25)':'rgba(255,255,255,0.06)'};border:1px solid ${active?'#ff9de2':'rgba(255,255,255,0.12)'};border-radius:12px;padding:7px 4px;color:${active?'#ff9de2':'#aaa'};font-family:'Fredoka One',cursive;font-size:11px;transition:all 0.2s`;
+      btn.innerHTML=`<div style="font-weight:bold">${labels.ru}</div><div style="font-size:9px;font-family:'Nunito',sans-serif;font-style:italic;opacity:0.7">${labels.en}</div>`;
+      btn.addEventListener('click',()=>{ state.dressCat=c; renderInner(); });
+      tabs.appendChild(btn);
+    });
+
+    // Shop items
+    const shop=document.getElementById('shopItems');
+    items.forEach(item=>{
+      const owned=state.wardrobe.includes(item.id);
+      const isEq=state.equipped[item.category]===item.id;
+      const canAfford=state.stars>=item.cost;
+      const row=document.createElement('div');
+      row.style.cssText=`background:${isEq?item.color+'22':'rgba(255,255,255,0.05)'};border:1.5px solid ${isEq?item.color:owned?item.color+'66':'rgba(255,255,255,0.1)'};border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px;transition:all 0.2s`;
+      row.innerHTML=`<div style="font-size:28px;width:40px;text-align:center;flex-shrink:0">${item.emoji}</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-family:'Fredoka One',cursive;color:white;font-size:13px;font-weight:bold">${item.nameRu}</div>
+          <div style="font-family:'Nunito',sans-serif;color:#aaa;font-size:10px;font-style:italic">${item.name}</div>
+        </div>`;
+      const actionBtn=document.createElement('button');
+      if(isEq){
+        actionBtn.style.cssText=`background:${item.color}33;border:1px solid ${item.color};border-radius:20px;padding:5px 12px;color:${item.color};font-family:'Fredoka One',cursive;font-size:11px`;
+        actionBtn.textContent='✓ Надето';
+        actionBtn.addEventListener('click',()=>{ state.equipped[item.category]=null; S.set(KEYS.equipped,state.equipped); renderInner(); });
+      } else if(owned){
+        actionBtn.style.cssText='background:rgba(255,157,226,0.2);border:1px solid #ff9de2;border-radius:20px;padding:5px 12px;color:#ff9de2;font-family:\'Fredoka One\',cursive;font-size:11px';
+        actionBtn.textContent='Надеть';
+        actionBtn.addEventListener('click',()=>{ state.equipped[item.category]=item.id; S.set(KEYS.equipped,state.equipped); renderInner(); });
+      } else {
+        actionBtn.style.cssText=`background:${canAfford?'linear-gradient(135deg,#ffd700,#ff8c00)':'rgba(255,255,255,0.08)'};border:none;border-radius:20px;padding:5px 12px;color:${canAfford?'#1a0a00':'#555'};font-family:'Fredoka One',cursive;font-size:11px;font-weight:bold;opacity:${canAfford?1:0.6};cursor:${canAfford?'pointer':'not-allowed'}`;
+        actionBtn.textContent=`⭐${item.cost}`;
+        if(canAfford) actionBtn.addEventListener('click',()=>{
+          state.stars-=item.cost;
+          state.wardrobe.push(item.id);
+          state.equipped[item.category]=item.id;
+          saveState();
+          renderInner();
+        });
+      }
+      row.appendChild(actionBtn);
+      shop.appendChild(row);
+    });
+  }
+
+  renderInner();
+}
+
+// ── ADMIN PANEL ───────────────────────────────────────────────
+function initAdmin(){
+  // populate selects
+  function populateWorldSelects(){
+    ['refreshWorldSelect','addWorldSelect','editWorldSelect'].forEach(id=>{
+      const sel=document.getElementById(id);
+      if(!sel) return;
+      sel.innerHTML='';
+      WORLDS.forEach(w=>{ const o=document.createElement('option'); o.value=w.id; o.textContent=`${w.emoji} ${w.nameRu}`; sel.appendChild(o); });
+    });
+  }
+  populateWorldSelects();
+
+  document.getElementById('adminBtn').addEventListener('click',()=>{
+    document.getElementById('adminPanel').style.display='block';
+    populateWorldSelects();
+    refreshEditSelect();
+  });
+  document.getElementById('adminClose').addEventListener('click',()=>{ document.getElementById('adminPanel').style.display='none'; });
+
+  document.getElementById('saveKeyBtn').addEventListener('click',()=>{
+    SESSION_KEY=document.getElementById('apiKeyInput').value.trim();
+    document.getElementById('keyStatus').textContent=SESSION_KEY?'✅ Ключ сохранён':'❌ Введите ключ';
+  });
+
+  // Refresh questions
+  document.getElementById('refreshQBtn').addEventListener('click',async()=>{
+    const worldId=document.getElementById('refreshWorldSelect').value;
+    const diff=document.getElementById('refreshDiffSelect').value;
+    const log=document.getElementById('refreshLog');
+    log.style.display='block'; log.textContent='⏳ Генерируем вопросы...\n';
+    const world=WORLDS.find(w=>w.id===worldId);
+    try{
+      const diffText = diff==='easy+medium'?'only easy and medium difficulty (no hard)'
+        :diff==='easy'?'only easy difficulty'
+        :diff==='medium'?'only medium difficulty'
+        :'easy, medium and hard difficulty levels';
+      const prompt=`Generate 15 quiz questions about "${world.nameRu} / ${world.name}" for an 8-year-old girl. Use ${diffText}. Each question must be bilingual Russian and English. Return ONLY a JSON array (no markdown) of objects with this exact shape:
+[{"id":"${worldId}1","difficulty":"easy","ru":"Russian question","en":"English question","answers":[{"ru":"Рус ответ","en":"Eng answer","correct":true},{"ru":"Рус","en":"Eng","correct":false},{"ru":"Рус","en":"Eng","correct":false},{"ru":"Рус","en":"Eng","correct":false}],"cardName":"Card Name","cardEmoji":"🌟","cardRarity":"common","imagePrompt":"vivid illustration description for children"}]
+Rarities: common for easy, rare for medium, legendary for hard. Exactly 4 answers per question, exactly 1 correct. Return only the JSON array.`;
+      log.textContent+='📡 Отправляем запрос в Claude...\n';
+      const text=await callClaude(prompt,4000);
+      const clean=text.replace(/```json|```/g,'').trim();
+      const qs=JSON.parse(clean);
+      const w=WORLDS.find(x=>x.id===worldId);
+      w.questions=qs;
+      log.textContent+=`✅ Готово! Загружено ${qs.length} вопросов для "${world.nameRu}"\n`;
+      log.textContent+='🔄 Перезагрузите страницу игры чтобы увидеть изменения.';
+    }catch(e){ log.textContent+=`❌ Ошибка: ${e.message}`; }
+  });
+
+  // Add 5 questions
+  document.getElementById('addQBtn').addEventListener('click',async()=>{
+    const worldId=document.getElementById('addWorldSelect').value;
+    const log=document.getElementById('addLog');
+    log.style.display='block'; log.textContent='⏳ Генерируем дополнительные вопросы...\n';
+    const world=WORLDS.find(w=>w.id===worldId);
+    const existing=world.questions.map(q=>q.ru).join('; ');
+    try{
+      const prompt=`Generate 5 NEW quiz questions about "${world.nameRu} / ${world.name}" for an 8-year-old girl. Easy or medium difficulty only. The following questions already exist (don't repeat them): ${existing}. Return ONLY a JSON array (no markdown) with this shape:
+[{"id":"${worldId}new1","difficulty":"easy","ru":"Russian question","en":"English question","answers":[{"ru":"Рус","en":"Eng","correct":true},{"ru":"Рус","en":"Eng","correct":false},{"ru":"Рус","en":"Eng","correct":false},{"ru":"Рус","en":"Eng","correct":false}],"cardName":"Name","cardEmoji":"🌟","cardRarity":"common","imagePrompt":"vivid children illustration description"}]`;
+      log.textContent+='📡 Запрос в Claude...\n';
+      const text=await callClaude(prompt,2000);
+      const newQs=JSON.parse(text.replace(/```json|```/g,'').trim());
+      world.questions.push(...newQs);
+      log.textContent+=`✅ Добавлено ${newQs.length} новых вопросов! Всего: ${world.questions.length}\n`;
+    }catch(e){ log.textContent+=`❌ Ошибка: ${e.message}`; }
+  });
+
+  // New world
+  document.getElementById('newWorldBtn').addEventListener('click',async()=>{
+    const nameRu=document.getElementById('newWorldName').value.trim();
+    const nameEn=document.getElementById('newWorldNameEn').value.trim();
+    const emoji=document.getElementById('newWorldEmoji').value.trim()||'🌍';
+    const topic=document.getElementById('newWorldTopic').value.trim();
+    const log=document.getElementById('newWorldLog');
+    if(!nameRu||!topic){ log.style.display='block'; log.textContent='❌ Заполните название и тему'; return; }
+    log.style.display='block'; log.textContent='⏳ Создаём новый мир...\n';
+    try{
+      const prompt=`Generate 15 quiz questions about "${topic}" for an 8-year-old girl named Maiia. Easy and medium difficulty only. Return ONLY a JSON object (no markdown):
+{"id":"${nameRu.toLowerCase().replace(/\s/g,'_')}","name":"${nameEn||nameRu}","nameRu":"${nameRu}","emoji":"${emoji}","gradient":"linear-gradient(135deg,#1a237e 0%,#283593 50%,#3949ab 100%)","accent":"#5c6bc0","questions":[...15 questions with shape: {"id":"q1","difficulty":"easy","ru":"Russian question","en":"English question","answers":[{"ru":"Рус","en":"Eng","correct":true},{"ru":"Рус","en":"Eng","correct":false},{"ru":"Рус","en":"Eng","correct":false},{"ru":"Рус","en":"Eng","correct":false}],"cardName":"Name","cardEmoji":"🌟","cardRarity":"common","imagePrompt":"vivid children illustration"}]}`;
+      log.textContent+='📡 Запрос в Claude...\n';
+      const text=await callClaude(prompt,5000);
+      const newWorld=JSON.parse(text.replace(/```json|```/g,'').trim());
+      WORLDS.push(newWorld);
+      log.textContent+=`✅ Мир "${nameRu}" создан с ${newWorld.questions?.length||0} вопросами!\n`;
+      log.textContent+='🔄 Закройте панель и выберите новый мир на главном экране.';
+      ['refreshWorldSelect','addWorldSelect','editWorldSelect'].forEach(id=>{
+        const sel=document.getElementById(id); if(!sel) return;
+        const o=document.createElement('option'); o.value=newWorld.id; o.textContent=`${newWorld.emoji} ${newWorld.nameRu}`; sel.appendChild(o);
+      });
+    }catch(e){ log.textContent+=`❌ Ошибка: ${e.message}`; }
+  });
+
+  // Edit question
+  function refreshEditSelect(){
+    const ws=document.getElementById('editWorldSelect');
+    const qs=document.getElementById('editQSelect');
+    if(!ws||!qs) return;
+    ws.addEventListener('change',updateQSelect);
+    updateQSelect();
+    function updateQSelect(){
+      const world=WORLDS.find(w=>w.id===ws.value);
+      qs.innerHTML='';
+      (world?.questions||[]).forEach((q,i)=>{ const o=document.createElement('option'); o.value=i; o.textContent=`${i+1}. ${q.ru.substring(0,50)}`; qs.appendChild(o); });
+      qs.addEventListener('change',loadEditForm);
+      loadEditForm();
+    }
+    function loadEditForm(){
+      const world=WORLDS.find(w=>w.id===ws.value);
+      const q=world?.questions[parseInt(qs.value)];
+      if(!q) return;
+      document.getElementById('editQForm').style.display='block';
+      document.getElementById('editQRu').value=q.ru;
+      document.getElementById('editQEn').value=q.en;
+      const ab=document.getElementById('editAnswers');
+      ab.innerHTML='';
+      q.answers.forEach((a,i)=>{
+        const row=document.createElement('div');
+        row.style.cssText='display:flex;gap:6px;align-items:center;margin-bottom:6px';
+        const inp=document.createElement('input'); inp.className='admin-input'; inp.value=a.ru; inp.style.marginBottom='0'; inp.dataset.idx=i;
+        const inpEn=document.createElement('input'); inpEn.className='admin-input'; inpEn.value=a.en; inpEn.style.marginBottom='0'; inpEn.dataset.idxen=i;
+        const chk=document.createElement('input'); chk.type='radio'; chk.name='correctAns'; chk.value=i; chk.checked=a.correct; chk.style='flex-shrink:0';
+        row.appendChild(chk); row.appendChild(inp); row.appendChild(inpEn);
+        ab.appendChild(row);
+      });
+      document.getElementById('saveQBtn').onclick=()=>{
+        const world2=WORLDS.find(w=>w.id===ws.value);
+        const q2=world2.questions[parseInt(qs.value)];
+        q2.ru=document.getElementById('editQRu').value;
+        q2.en=document.getElementById('editQEn').value;
+        const correctIdx=parseInt(document.querySelector('input[name="correctAns"]:checked')?.value??0);
+        document.querySelectorAll('#editAnswers input[data-idx]').forEach(inp=>{
+          const i=parseInt(inp.dataset.idx);
+          q2.answers[i].ru=inp.value;
+          q2.answers[i].correct=(i===correctIdx);
+        });
+        document.querySelectorAll('#editAnswers input[data-idxen]').forEach(inp=>{
+          const i=parseInt(inp.dataset.idxen);
+          q2.answers[i].en=inp.value;
+        });
+        alert(`✅ Вопрос ${parseInt(qs.value)+1} сохранён!`);
+      };
+    }
+  }
+  refreshEditSelect();
+
+  // Reset buttons
+  document.getElementById('resetStarsBtn').addEventListener('click',()=>{
+    if(confirm('Сбросить все звёзды?')){ state.stars=0; S.set(KEYS.stars,0); alert('✅ Звёзды сброшены'); }
+  });
+  document.getElementById('resetWardrobeBtn').addEventListener('click',()=>{
+    if(confirm('Сбросить весь гардероб?')){ state.wardrobe=[]; state.equipped={hair:null,clothes:null,accessory:null}; saveState(); alert('✅ Гардероб сброшен'); }
+  });
+}
+
+// ── BOOT ──────────────────────────────────────────────────────
+makeStars();
+renderWelcome();
+initAdmin();
+</script>
+</body>
+</html>
