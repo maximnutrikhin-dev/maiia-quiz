@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Майя — Мировая Викторина 🌟</title>
+<title>Викторина Майи ⚡🐶</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap');
   *{box-sizing:border-box;margin:0;padding:0}
@@ -52,20 +52,20 @@
     </div>
 
     <div class="admin-section">
-      <div class="admin-label">🔑 API Ключ (только для этой сессии — не сохраняется)</div>
+      <div class="admin-label">🔑 API ключ (сохраняется в этом браузере). Для Майи проще ссылкой: …/maiia-quiz.html#key=sk-ant-…</div>
       <input class="admin-input" type="password" id="apiKeyInput" placeholder="sk-ant-..."/>
-      <button class="admin-btn" id="saveKeyBtn">Сохранить ключ</button>
+      <button class="admin-btn" id="saveKeyBtn">Сохранить ключ</button><button class="admin-btn danger" id="clearKeyBtn">Удалить ключ</button>
       <span id="keyStatus" style="font-size:12px;color:#aaa;margin-left:8px"></span>
     </div>
 
     <div class="admin-section">
-      <div class="admin-label">🔄 Обновить вопросы мира (AI заменит все вопросы)</div>
+      <div class="admin-label">🔄 Обновить вопросы мира (AI заменит все вопросы — до перезагрузки страницы)</div>
       <select class="admin-input" id="refreshWorldSelect"></select>
       <select class="admin-input" id="refreshDiffSelect">
+        <option value="all">Все уровни (7 лёгких, 9 средних, 4 сложных)</option>
         <option value="easy+medium">Лёгкие + средние</option>
         <option value="easy">Только лёгкие</option>
         <option value="medium">Только средние</option>
-        <option value="all">Все уровни</option>
       </select>
       <button class="admin-btn" id="refreshQBtn">🔄 Обновить вопросы</button>
       <div class="admin-log" id="refreshLog" style="display:none"></div>
@@ -102,7 +102,7 @@
 
     <div style="text-align:center;margin-top:8px">
       <button class="admin-btn danger" id="resetStarsBtn">⚠️ Сбросить звёзды</button>
-      <button class="admin-btn danger" id="resetWardrobeBtn">⚠️ Сбросить гардероб</button>
+      <button class="admin-btn danger" id="resetWardrobeBtn">⚠️ Сбросить вещи собачки</button>
     </div>
   </div>
 </div>
@@ -111,6 +111,9 @@
 /* ============================================================
    SECTION 1: DATA — WORLDS & QUESTIONS
    Edit questions here freely. Never touch Section 3.
+   Формат вопроса: difficulty (easy/medium/hard), ru, en, 4 ответа (ровно один correct:true),
+   карточка (cardName, cardEmoji, cardRarity) и интересный факт (funFact / funFactEn).
+   В раунд случайно попадают вопросы по CONFIG.round — лёгкие идут первыми.
    ============================================================ */
 
 const WORLDS = [
@@ -121,260 +124,669 @@ const WORLDS = [
     emoji: "🐾",
     gradient: "linear-gradient(135deg,#2d6a4f 0%,#52b788 50%,#95d5b2 100%)",
     accent: "#52b788",
+    aiTopic: "animals of the world (real animal facts)",
     questions: [
-      // ── EASY ──────────────────────────────────────────────
+      // ── EASY ────────────────────────────────────────
       { id:"a1", difficulty:"easy",
         ru:"Какое животное самое быстрое на суше?", en:"Which animal is the fastest on land?",
-        answers:[{ru:"Гепард 🐆",en:"Cheetah 🐆",correct:true},{ru:"Лев 🦁",en:"Lion 🦁",correct:false},{ru:"Лошадь 🐴",en:"Horse 🐴",correct:false},{ru:"Орёл 🦅",en:"Eagle 🦅",correct:false}],
+        answers:[{ru:"Гепард 🐆",en:"Cheetah 🐆",correct:true},{ru:"Лев 🦁",en:"Lion 🦁",correct:false},{ru:"Лошадь 🐴",en:"Horse 🐴",correct:false},{ru:"Заяц 🐇",en:"Hare 🐇",correct:false}],
         cardName:"Гепард", cardEmoji:"🐆", cardRarity:"common",
-        imagePrompt:"A magnificent cheetah sprinting at full speed across the African savanna, golden sunset sky, dust flying, vibrant children illustration style" },
+        funFact:"Гепард разгоняется быстрее 100 км/ч — но только на короткий рывок!",
+        funFactEn:"A cheetah can run faster than 100 km/h — but only for a short sprint!" },
       { id:"a2", difficulty:"easy",
         ru:"Как называется детёныш кошки?", en:"What do you call a baby cat?",
-        answers:[{ru:"Детёныш",en:"Cub",correct:false},{ru:"Щенок 🐶",en:"Puppy 🐶",correct:false},{ru:"Котёнок 🐱",en:"Kitten 🐱",correct:true},{ru:"Жеребёнок 🐴",en:"Foal 🐴",correct:false}],
+        answers:[{ru:"Котёнок 🐱",en:"Kitten 🐱",correct:true},{ru:"Щенок 🐶",en:"Puppy 🐶",correct:false},{ru:"Жеребёнок 🐴",en:"Foal 🐴",correct:false},{ru:"Телёнок 🐮",en:"Calf 🐮",correct:false}],
         cardName:"Котёнок", cardEmoji:"🐱", cardRarity:"common",
-        imagePrompt:"An adorable fluffy kitten with big sparkling eyes playing with a ball of yarn, soft pastel background, magical glowing light, cute children illustration" },
+        funFact:"Котята рождаются с закрытыми глазками и открывают их примерно через неделю.",
+        funFactEn:"Kittens are born with their eyes closed and open them after about a week." },
       { id:"a3", difficulty:"easy",
-        ru:"У какого животного очень длинная шея?", en:"Which animal has a very long neck?",
-        answers:[{ru:"Слон 🐘",en:"Elephant 🐘",correct:false},{ru:"Жираф 🦒",en:"Giraffe 🦒",correct:true},{ru:"Зебра 🦓",en:"Zebra 🦓",correct:false},{ru:"Бегемот 🦛",en:"Hippo 🦛",correct:false}],
-        cardName:"Жираф", cardEmoji:"🦒", cardRarity:"common",
-        imagePrompt:"A tall majestic giraffe stretching its long neck to eat leaves from a treetop at golden hour, African savanna landscape, beautiful illustration for children" },
+        ru:"Какое животное самое большое на Земле?", en:"What is the biggest animal on Earth?",
+        answers:[{ru:"Синий кит 🐋",en:"Blue whale 🐋",correct:true},{ru:"Слон 🐘",en:"Elephant 🐘",correct:false},{ru:"Жираф 🦒",en:"Giraffe 🦒",correct:false},{ru:"Акула 🦈",en:"Shark 🦈",correct:false}],
+        cardName:"Синий кит", cardEmoji:"🐋", cardRarity:"common",
+        funFact:"Синий кит больше любого динозавра — он длиннее двух автобусов!",
+        funFactEn:"A blue whale is bigger than any dinosaur — longer than two buses!" },
       { id:"a4", difficulty:"easy",
-        ru:"Какое животное известно как Царь зверей?", en:"Which animal is known as the King of the Jungle?",
-        answers:[{ru:"Тигр 🐯",en:"Tiger 🐯",correct:false},{ru:"Медведь 🐻",en:"Bear 🐻",correct:false},{ru:"Лев 🦁",en:"Lion 🦁",correct:true},{ru:"Леопард 🐆",en:"Leopard 🐆",correct:false}],
-        cardName:"Лев", cardEmoji:"🦁", cardRarity:"common",
-        imagePrompt:"A proud majestic lion with a glorious golden mane standing on a rock at sunset, savanna behind him, warm orange and gold light, regal children illustration" },
+        ru:"У какого животного самая длинная шея?", en:"Which animal has the longest neck?",
+        answers:[{ru:"Жираф 🦒",en:"Giraffe 🦒",correct:true},{ru:"Верблюд 🐪",en:"Camel 🐪",correct:false},{ru:"Страус",en:"Ostrich",correct:false},{ru:"Лама 🦙",en:"Llama 🦙",correct:false}],
+        cardName:"Жираф", cardEmoji:"🦒", cardRarity:"common",
+        funFact:"В шее жирафа всего 7 позвонков — столько же, сколько у человека!",
+        funFactEn:"A giraffe's neck has only 7 bones — the same as a human's!" },
       { id:"a5", difficulty:"easy",
-        ru:"Какое животное является самым большим на Земле?", en:"What is the largest animal on Earth?",
-        answers:[{ru:"Африканский слон 🐘",en:"African Elephant 🐘",correct:false},{ru:"Синий кит 🐋",en:"Blue Whale 🐋",correct:true},{ru:"Гигантский кальмар 🦑",en:"Giant Squid 🦑",correct:false},{ru:"Жираф 🦒",en:"Giraffe 🦒",correct:false}],
-        cardName:"Синий кит", cardEmoji:"🐋", cardRarity:"rare",
-        imagePrompt:"A gigantic magnificent blue whale gliding gracefully through the deep sparkling ocean, rays of sunlight filtering down from above, magical underwater illustration for children" },
-      // ── MEDIUM ────────────────────────────────────────────
-      { id:"a6", difficulty:"medium",
-        ru:"Сколько сердец у осьминога?", en:"How many hearts does an octopus have?",
-        answers:[{ru:"1",en:"1",correct:false},{ru:"2",en:"2",correct:false},{ru:"3",en:"3",correct:true},{ru:"4",en:"4",correct:false}],
-        cardName:"Осьминог", cardEmoji:"🐙", cardRarity:"rare",
-        imagePrompt:"A friendly glowing octopus underwater with three glowing hearts visible inside its body, magical bioluminescent coral reef, colorful cute illustration for children" },
-      { id:"a7", difficulty:"medium",
         ru:"Какая птица не умеет летать?", en:"Which bird cannot fly?",
-        answers:[{ru:"Попугай 🦜",en:"Parrot 🦜",correct:false},{ru:"Пингвин 🐧",en:"Penguin 🐧",correct:true},{ru:"Сова 🦉",en:"Owl 🦉",correct:false},{ru:"Фламинго 🦩",en:"Flamingo 🦩",correct:false}],
+        answers:[{ru:"Пингвин 🐧",en:"Penguin 🐧",correct:true},{ru:"Воробей",en:"Sparrow",correct:false},{ru:"Орёл 🦅",en:"Eagle 🦅",correct:false},{ru:"Попугай 🦜",en:"Parrot 🦜",correct:false}],
         cardName:"Пингвин", cardEmoji:"🐧", cardRarity:"common",
-        imagePrompt:"A cute penguin family sliding happily on ice in Antarctica, aurora borealis glowing purple in the sky above, magical sparkling snow, charming illustration for children" },
+        funFact:"Пингвины «летают» под водой, работая крыльями как ластами.",
+        funFactEn:"Penguins 'fly' underwater, using their wings like flippers." },
+      { id:"a6", difficulty:"easy",
+        ru:"Что больше всего любит есть панда?", en:"What does a panda love to eat most?",
+        answers:[{ru:"Бамбук 🎋",en:"Bamboo 🎋",correct:true},{ru:"Рыбу 🐟",en:"Fish 🐟",correct:false},{ru:"Мёд 🍯",en:"Honey 🍯",correct:false},{ru:"Морковку 🥕",en:"Carrots 🥕",correct:false}],
+        cardName:"Панда", cardEmoji:"🐼", cardRarity:"common",
+        funFact:"Панда жуёт бамбук почти половину дня!",
+        funFactEn:"A panda munches bamboo for almost half the day!" },
+      { id:"a7", difficulty:"easy",
+        ru:"Сколько ног у паука?", en:"How many legs does a spider have?",
+        answers:[{ru:"8",en:"8",correct:true},{ru:"6",en:"6",correct:false},{ru:"10",en:"10",correct:false},{ru:"4",en:"4",correct:false}],
+        cardName:"Паучок", cardEmoji:"🕷️", cardRarity:"common",
+        funFact:"У насекомых 6 ног, поэтому паук — не насекомое!",
+        funFactEn:"Insects have 6 legs, so a spider is not an insect!" },
+      // ── MEDIUM ────────────────────────────────────────
       { id:"a8", difficulty:"medium",
-        ru:"Сколько длится беременность у собаки?", en:"How long is a dog pregnant before having puppies?",
-        answers:[{ru:"Около 2 месяцев",en:"About 2 months",correct:true},{ru:"Около 6 месяцев",en:"About 6 months",correct:false},{ru:"Около 9 месяцев",en:"About 9 months",correct:false},{ru:"Около 1 месяца",en:"About 1 month",correct:false}],
-        cardName:"Щенок", cardEmoji:"🐶", cardRarity:"common",
-        imagePrompt:"A fluffy mama dog surrounded by a pile of adorable tiny puppies in a cozy basket, warm golden light, sparkles of love, sweet children illustration" },
+        ru:"Сколько сердец у осьминога?", en:"How many hearts does an octopus have?",
+        answers:[{ru:"3",en:"3",correct:true},{ru:"1",en:"1",correct:false},{ru:"2",en:"2",correct:false},{ru:"8",en:"8",correct:false}],
+        cardName:"Осьминог", cardEmoji:"🐙", cardRarity:"rare",
+        funFact:"А ещё у осьминога голубая кровь!",
+        funFactEn:"An octopus also has blue blood!" },
       { id:"a9", difficulty:"medium",
-        ru:"Какое единственное млекопитающее умеет по-настоящему летать?", en:"What is the only mammal that can truly fly?",
-        answers:[{ru:"Белка-летяга",en:"Flying Squirrel",correct:false},{ru:"Летучая мышь 🦇",en:"Bat 🦇",correct:true},{ru:"Сумчатая летяга",en:"Sugar Glider",correct:false},{ru:"Летучая рыба 🐟",en:"Flying Fish 🐟",correct:false}],
+        ru:"Какое млекопитающее умеет по-настоящему летать?", en:"Which mammal can truly fly?",
+        answers:[{ru:"Летучая мышь 🦇",en:"Bat 🦇",correct:true},{ru:"Белка-летяга",en:"Flying squirrel",correct:false},{ru:"Колибри",en:"Hummingbird",correct:false},{ru:"Лемур",en:"Lemur",correct:false}],
         cardName:"Летучая мышь", cardEmoji:"🦇", cardRarity:"rare",
-        imagePrompt:"A friendly bat with big bright eyes flying under a magical full moon night sky with glowing stars, swooping gracefully, cute whimsical illustration for children" },
+        funFact:"Белка-летяга не летает, а только планирует. Колибри — птица, а не млекопитающее.",
+        funFactEn:"A flying squirrel only glides. A hummingbird is a bird, not a mammal." },
       { id:"a10", difficulty:"medium",
-        ru:"Какое животное спит до 22 часов в сутки?", en:"Which animal sleeps up to 22 hours a day?",
-        answers:[{ru:"Ленивец 🦥",en:"Sloth 🦥",correct:false},{ru:"Лев 🦁",en:"Lion 🦁",correct:false},{ru:"Коала 🐨",en:"Koala 🐨",correct:true},{ru:"Кошка 🐱",en:"Cat 🐱",correct:false}],
+        ru:"Кто из этих животных спит почти 20 часов в сутки?", en:"Which of these animals sleeps almost 20 hours a day?",
+        answers:[{ru:"Коала 🐨",en:"Koala 🐨",correct:true},{ru:"Собака 🐶",en:"Dog 🐶",correct:false},{ru:"Лошадь 🐴",en:"Horse 🐴",correct:false},{ru:"Дельфин 🐬",en:"Dolphin 🐬",correct:false}],
         cardName:"Коала", cardEmoji:"🐨", cardRarity:"rare",
-        imagePrompt:"An adorable koala bear hugging a eucalyptus branch fast asleep with a dreamy smile, soft misty Australian forest background, magical pastel illustration for children" },
+        funFact:"Листья эвкалипта дают мало сил, поэтому коала много спит.",
+        funFactEn:"Eucalyptus leaves give little energy, so koalas sleep a lot." },
       { id:"a11", difficulty:"medium",
-        ru:"Как называется группа фламинго?", en:"What is a group of flamingos called?",
-        answers:[{ru:"Стая",en:"A flock",correct:false},{ru:"Фламбоянс",en:"A flamboyance",correct:true},{ru:"Колония",en:"A colony",correct:false},{ru:"Прайд",en:"A pride",correct:false}],
-        cardName:"Фламинго", cardEmoji:"🦩", cardRarity:"legendary",
-        imagePrompt:"A flamboyance of elegant pink flamingos in a sparkling turquoise lake at sunrise, magical dreamy reflections, beautiful illustration for children" },
+        ru:"Какого цвета кожа у белого медведя под мехом?", en:"What colour is a polar bear's skin under its fur?",
+        answers:[{ru:"Чёрная",en:"Black",correct:true},{ru:"Белая",en:"White",correct:false},{ru:"Розовая",en:"Pink",correct:false},{ru:"Серая",en:"Grey",correct:false}],
+        cardName:"Белый медведь", cardEmoji:"🐻‍❄️", cardRarity:"rare",
+        funFact:"Чёрная кожа помогает греться на солнце.",
+        funFactEn:"Black skin helps the bear soak up the sun's warmth." },
       { id:"a12", difficulty:"medium",
-        ru:"Как долго может спать улитка?", en:"A snail can sleep for how long?",
-        answers:[{ru:"1 неделю",en:"1 week",correct:false},{ru:"6 месяцев",en:"6 months",correct:false},{ru:"3 года",en:"3 years",correct:true},{ru:"1 день",en:"1 day",correct:false}],
-        cardName:"Улитка", cardEmoji:"🐌", cardRarity:"legendary",
-        imagePrompt:"A magical snail with a swirling glowing shell sleeping in an enchanted moonlit garden, tiny sparkling raindrops, whimsical dreamlike illustration for children" },
+        ru:"Какое животное умеет менять цвет?", en:"Which animal can change its colour?",
+        answers:[{ru:"Хамелеон 🦎",en:"Chameleon 🦎",correct:true},{ru:"Черепаха 🐢",en:"Turtle 🐢",correct:false},{ru:"Ёжик 🦔",en:"Hedgehog 🦔",correct:false},{ru:"Кролик 🐰",en:"Rabbit 🐰",correct:false}],
+        cardName:"Хамелеон", cardEmoji:"🦎", cardRarity:"rare",
+        funFact:"Хамелеон может смотреть глазами в разные стороны одновременно!",
+        funFactEn:"A chameleon can look in two directions at once!" },
       { id:"a13", difficulty:"medium",
-        ru:"У какого животного отпечатки пальцев почти идентичны человеческим?", en:"Which animal has fingerprints almost identical to humans?",
-        answers:[{ru:"Горилла 🦍",en:"Gorilla 🦍",correct:false},{ru:"Шимпанзе 🐒",en:"Chimpanzee 🐒",correct:false},{ru:"Коала 🐨",en:"Koala 🐨",correct:true},{ru:"Енот 🦝",en:"Raccoon 🦝",correct:false}],
-        cardName:"Коала (отпечатки)", cardEmoji:"🐾", cardRarity:"legendary",
-        imagePrompt:"A koala holding up its tiny paw showing a glowing magical fingerprint surrounded by golden sparkles and stars, surprised detectives in background, magical illustration for children" },
+        ru:"Где кенгуру носит своего малыша?", en:"Where does a kangaroo carry its baby?",
+        answers:[{ru:"В сумке на животе",en:"In a pouch on its tummy",correct:true},{ru:"На спине",en:"On its back",correct:false},{ru:"В зубах",en:"In its mouth",correct:false},{ru:"В гнезде",en:"In a nest",correct:false}],
+        cardName:"Кенгуру", cardEmoji:"🦘", cardRarity:"rare",
+        funFact:"Новорождённый кенгурёнок размером всего с фасолину!",
+        funFactEn:"A newborn baby kangaroo is only the size of a bean!" },
       { id:"a14", difficulty:"medium",
-        ru:"Сколько носов у слизня?", en:"How many noses does a slug have?",
-        answers:[{ru:"1",en:"1",correct:false},{ru:"2",en:"2",correct:false},{ru:"4",en:"4",correct:true},{ru:"0",en:"0",correct:false}],
-        cardName:"Слизень", cardEmoji:"🐛", cardRarity:"rare",
-        imagePrompt:"A friendly cartoon slug in a magical garden with four tiny glowing noses highlighted, colorful flowers around it, sparkly magical light, fun illustration for children" },
+        ru:"Какая кошка самая большая в мире?", en:"Which is the biggest cat in the world?",
+        answers:[{ru:"Тигр 🐅",en:"Tiger 🐅",correct:true},{ru:"Лев 🦁",en:"Lion 🦁",correct:false},{ru:"Леопард 🐆",en:"Leopard 🐆",correct:false},{ru:"Рысь",en:"Lynx",correct:false}],
+        cardName:"Тигр", cardEmoji:"🐅", cardRarity:"rare",
+        funFact:"Полоски у каждого тигра свои — как отпечатки пальцев у людей.",
+        funFactEn:"Every tiger has its own stripes — like human fingerprints." },
       { id:"a15", difficulty:"medium",
-        ru:"Какого цвета кожа белого медведя под белым мехом?", en:"What colour is a polar bear skin under its white fur?",
-        answers:[{ru:"Белая",en:"White",correct:false},{ru:"Розовая",en:"Pink",correct:false},{ru:"Чёрная",en:"Black",correct:true},{ru:"Серая",en:"Grey",correct:false}],
-        cardName:"Белый медведь", cardEmoji:"🐻‍❄️", cardRarity:"legendary",
-        imagePrompt:"A majestic polar bear on a sparkling Arctic ice floe under dancing northern lights, aurora borealis in green and purple above, magical winter illustration for children" },
+        ru:"Что верблюд хранит в горбе?", en:"What does a camel store in its hump?",
+        answers:[{ru:"Жир",en:"Fat",correct:true},{ru:"Воду 💧",en:"Water 💧",correct:false},{ru:"Молоко 🥛",en:"Milk 🥛",correct:false},{ru:"Воздух",en:"Air",correct:false}],
+        cardName:"Верблюд", cardEmoji:"🐪", cardRarity:"rare",
+        funFact:"Жир в горбе помогает верблюду долго обходиться без еды.",
+        funFactEn:"The fat in its hump helps a camel go a long time without food." },
+      { id:"a16", difficulty:"medium",
+        ru:"Кто такой дельфин?", en:"What kind of animal is a dolphin?",
+        answers:[{ru:"Млекопитающее",en:"A mammal",correct:true},{ru:"Рыба 🐟",en:"A fish 🐟",correct:false},{ru:"Птица",en:"A bird",correct:false},{ru:"Лягушка",en:"A frog",correct:false}],
+        cardName:"Дельфин", cardEmoji:"🐬", cardRarity:"rare",
+        funFact:"Дельфины дышат воздухом и спят, отключая по очереди половинки мозга.",
+        funFactEn:"Dolphins breathe air and sleep with one half of their brain at a time." },
+      // ── HARD ────────────────────────────────────────
+      { id:"a17", difficulty:"hard",
+        ru:"Как называется семья львов?", en:"What is a family of lions called?",
+        answers:[{ru:"Прайд",en:"A pride",correct:true},{ru:"Стая",en:"A pack",correct:false},{ru:"Табун",en:"A herd",correct:false},{ru:"Рой",en:"A swarm",correct:false}],
+        cardName:"Лев", cardEmoji:"🦁", cardRarity:"legendary",
+        funFact:"В прайде охотятся в основном львицы.",
+        funFactEn:"In a pride, the lionesses do most of the hunting." },
+      { id:"a18", difficulty:"hard",
+        ru:"Какая птица умеет летать задом наперёд?", en:"Which bird can fly backwards?",
+        answers:[{ru:"Колибри",en:"Hummingbird",correct:true},{ru:"Орёл 🦅",en:"Eagle 🦅",correct:false},{ru:"Сова 🦉",en:"Owl 🦉",correct:false},{ru:"Голубь 🕊️",en:"Pigeon 🕊️",correct:false}],
+        cardName:"Колибри", cardEmoji:"🐦", cardRarity:"legendary",
+        funFact:"Колибри машет крыльями так быстро, что они жужжат!",
+        funFactEn:"A hummingbird flaps its wings so fast that they hum!" },
+      { id:"a19", difficulty:"hard",
+        ru:"Сколько лет может прожить гигантская черепаха?", en:"How long can a giant tortoise live?",
+        answers:[{ru:"Больше 150 лет",en:"More than 150 years",correct:true},{ru:"50 лет",en:"50 years",correct:false},{ru:"20 лет",en:"20 years",correct:false},{ru:"10 лет",en:"10 years",correct:false}],
+        cardName:"Черепаха", cardEmoji:"🐢", cardRarity:"legendary",
+        funFact:"Черепахе Джонатану на острове Святой Елены больше 190 лет!",
+        funFactEn:"Jonathan the tortoise on St Helena is over 190 years old!" },
+      { id:"a20", difficulty:"hard",
+        ru:"Какая птица — самое быстрое животное на планете, когда пикирует вниз?", en:"Which bird is the fastest animal on Earth when diving?",
+        answers:[{ru:"Сапсан",en:"Peregrine falcon",correct:true},{ru:"Орёл 🦅",en:"Eagle 🦅",correct:false},{ru:"Ласточка",en:"Swallow",correct:false},{ru:"Страус",en:"Ostrich",correct:false}],
+        cardName:"Сапсан", cardEmoji:"🦅", cardRarity:"legendary",
+        funFact:"Сапсан пикирует со скоростью больше 300 км/ч — быстрее гоночной машины!",
+        funFactEn:"A peregrine falcon dives at over 300 km/h — faster than a racing car!" },
     ]
   },
   {
     id: "hogwarts",
-    name: "Hogwarts Express",
-    nameRu: "Хогвартс Экспресс",
-    emoji: "⚡",
+    name: "Hogwarts",
+    nameRu: "Хогвартс",
+    emoji: "🏰",
     gradient: "linear-gradient(135deg,#1a1a2e 0%,#4a1942 50%,#c9a84c 100%)",
     accent: "#c9a84c",
+    aiTopic: "Hogwarts school from the Harry Potter books 1-7: houses, teachers, subjects, places, ghosts",
     questions: [
-      // ── EASY ──────────────────────────────────────────────
+      // ── EASY ────────────────────────────────────────
       { id:"h1", difficulty:"easy",
-        ru:"В какой факультет попадает Гарри Поттер?", en:"What house is Harry Potter sorted into?",
-        answers:[{ru:"Слизерин 🐍",en:"Slytherin 🐍",correct:false},{ru:"Пуффендуй 🦡",en:"Hufflepuff 🦡",correct:false},{ru:"Когтевран 🦅",en:"Ravenclaw 🦅",correct:false},{ru:"Гриффиндор 🦁",en:"Gryffindor 🦁",correct:true}],
-        cardName:"Гарри Поттер", cardEmoji:"⚡", cardRarity:"legendary",
-        imagePrompt:"Harry Potter wearing Gryffindor scarlet and gold robes, lightning bolt scar on forehead, magical Hogwarts Great Hall behind him, warm candlelight, vibrant children illustration" },
+        ru:"На каком факультете учится Гарри?", en:"Which house is Harry in?",
+        answers:[{ru:"Гриффиндор 🦁",en:"Gryffindor 🦁",correct:true},{ru:"Слизерин 🐍",en:"Slytherin 🐍",correct:false},{ru:"Пуффендуй 🦡",en:"Hufflepuff 🦡",correct:false},{ru:"Когтевран 🦅",en:"Ravenclaw 🦅",correct:false}],
+        cardName:"Гриффиндор", cardEmoji:"🦁", cardRarity:"common",
+        funFact:"Шляпа думала отправить Гарри в Слизерин, но он попросил: «Только не Слизерин!»",
+        funFactEn:"The Hat thought about Slytherin, but Harry asked: 'Not Slytherin!'" },
       { id:"h2", difficulty:"easy",
-        ru:"Как зовут сову Гарри?", en:"What is the name of Harry's owl?",
-        answers:[{ru:"Эррол",en:"Errol",correct:false},{ru:"Букля",en:"Hedwig",correct:true},{ru:"Пигвин",en:"Pigwidgeon",correct:false},{ru:"Короста",en:"Scabbers",correct:false}],
-        cardName:"Букля", cardEmoji:"🦉", cardRarity:"rare",
-        imagePrompt:"Hedwig the beautiful snowy white owl with bright amber eyes soaring through a starry Hogwarts night sky, magical moonlight, sparkles trailing her wings, illustration for children" },
+        ru:"Кто директор Хогвартса, когда Гарри приезжает в школу?", en:"Who is headmaster when Harry first comes to Hogwarts?",
+        answers:[{ru:"Альбус Дамблдор",en:"Albus Dumbledore",correct:true},{ru:"Северус Снейп",en:"Severus Snape",correct:false},{ru:"Минерва Макгонагалл",en:"Minerva McGonagall",correct:false},{ru:"Хагрид",en:"Hagrid",correct:false}],
+        cardName:"Дамблдор", cardEmoji:"🧙‍♂️", cardRarity:"common",
+        funFact:"Дамблдор обожает сладости, особенно лимонные дольки.",
+        funFactEn:"Dumbledore loves sweets, especially sherbet lemons." },
       { id:"h3", difficulty:"easy",
-        ru:"Каким видом спорта на мётлах занимаются в Хогвартсе?", en:"What sport do students play on broomsticks at Hogwarts?",
-        answers:[{ru:"Брумбол",en:"Broomball",correct:false},{ru:"Квиддич",en:"Quidditch",correct:true},{ru:"Гонки на мётлах",en:"Broom Racing",correct:false},{ru:"Небесный хоккей",en:"Sky Hockey",correct:false}],
-        cardName:"Квиддич", cardEmoji:"🧹", cardRarity:"rare",
-        imagePrompt:"An exciting Quidditch match in the sky above Hogwarts, players on broomsticks chasing a golden snitch, colourful robes flying, crowd cheering, magical illustration for children" },
+        ru:"С какой платформы отходит Хогвартс-экспресс?", en:"Which platform does the Hogwarts Express leave from?",
+        answers:[{ru:"9¾",en:"9¾",correct:true},{ru:"7½",en:"7½",correct:false},{ru:"10",en:"10",correct:false},{ru:"1",en:"1",correct:false}],
+        cardName:"Хогвартс-экспресс", cardEmoji:"🚂", cardRarity:"common",
+        funFact:"Чтобы попасть на платформу, нужно пройти прямо сквозь стену на вокзале Кингс-Кросс!",
+        funFactEn:"To reach the platform you walk right through a wall at King's Cross station!" },
       { id:"h4", difficulty:"easy",
-        ru:"Где живёт Гарри до поступления в Хогвартс?", en:"Where does Harry live before going to Hogwarts?",
-        answers:[{ru:"В детском доме",en:"An orphanage",correct:false},{ru:"С бабушкой и дедушкой",en:"With his grandparents",correct:false},{ru:"Тисовая улица, 4",en:"4 Privet Drive",correct:true},{ru:"В волшебном домике",en:"A magic cottage",correct:false}],
-        cardName:"Тисовая улица", cardEmoji:"🏠", cardRarity:"common",
-        imagePrompt:"A small ordinary house on Privet Drive with neat garden, a tiny cupboard under the stairs visible, warm suburban street, slightly magical whimsical illustration for children" },
+        ru:"Какое животное — символ Гриффиндора?", en:"Which animal is the symbol of Gryffindor?",
+        answers:[{ru:"Лев 🦁",en:"Lion 🦁",correct:true},{ru:"Змея 🐍",en:"Snake 🐍",correct:false},{ru:"Орёл 🦅",en:"Eagle 🦅",correct:false},{ru:"Барсук 🦡",en:"Badger 🦡",correct:false}],
+        cardName:"Лев Гриффиндора", cardEmoji:"🦁", cardRarity:"common",
+        funFact:"Цвета Гриффиндора — красный и золотой.",
+        funFactEn:"Gryffindor's colours are scarlet and gold." },
       { id:"h5", difficulty:"easy",
-        ru:"Как зовут рыжеволосого лучшего друга Гарри?", en:"What is the name of Harry's best friend with red hair?",
-        answers:[{ru:"Невилл",en:"Neville",correct:false},{ru:"Рон Уизли",en:"Ron Weasley",correct:true},{ru:"Драко",en:"Draco",correct:false},{ru:"Дин",en:"Dean",correct:false}],
-        cardName:"Рон Уизли", cardEmoji:"🦊", cardRarity:"rare",
-        imagePrompt:"Ron Weasley with bright red hair and Gryffindor robes grinning widely, holding a chess piece, Hogwarts castle in background, warm golden light, fun illustration for children" },
-      // ── MEDIUM ────────────────────────────────────────────
-      { id:"h6", difficulty:"medium",
-        ru:"Какое первое заклинание Гарри изучает на уроке?", en:"What is the first spell Harry learns in class?",
-        answers:[{ru:"Экспеллиармус",en:"Expelliarmus",correct:false},{ru:"Люмос",en:"Lumos",correct:false},{ru:"Вингардиум Левиоса",en:"Wingardium Leviosa",correct:true},{ru:"Алохомора",en:"Alohomora",correct:false}],
-        cardName:"Заклинание", cardEmoji:"✨", cardRarity:"rare",
-        imagePrompt:"A feather floating magically in the air surrounded by golden sparkles inside a Hogwarts classroom, wands pointing at it, Professor Flitwick watching, magical illustration for children" },
-      { id:"h7", difficulty:"medium",
-        ru:"Что спрятано в хранилище 713 Гринготтса в начале истории?", en:"What is hidden in Gringotts vault 713 at the start of the story?",
-        answers:[{ru:"Распределяющая шляпа",en:"The Sorting Hat",correct:false},{ru:"Яйцо дракона",en:"A dragon egg",correct:false},{ru:"Философский камень",en:"The Philosopher Stone",correct:true},{ru:"Палочка Гарри",en:"Harry's wand",correct:false}],
-        cardName:"Философский камень", cardEmoji:"💎", cardRarity:"legendary",
-        imagePrompt:"A glowing red Philosopher's Stone on a velvet cushion inside a dark mysterious Gringotts bank vault, golden magical light radiating from it, dramatic illustration for children" },
+        ru:"Что распределяет учеников по факультетам?", en:"What sorts students into houses?",
+        answers:[{ru:"Распределяющая шляпа 🎩",en:"The Sorting Hat 🎩",correct:true},{ru:"Волшебная палочка",en:"A magic wand",correct:false},{ru:"Говорящее зеркало",en:"A talking mirror",correct:false},{ru:"Сова",en:"An owl",correct:false}],
+        cardName:"Распределяющая шляпа", cardEmoji:"🎩", cardRarity:"common",
+        funFact:"Шляпа когда-то принадлежала самому Годрику Гриффиндору.",
+        funFactEn:"The Hat once belonged to Godric Gryffindor himself." },
+      { id:"h6", difficulty:"easy",
+        ru:"Кто хранитель ключей и лесник Хогвартса?", en:"Who is the Keeper of Keys and gamekeeper at Hogwarts?",
+        answers:[{ru:"Хагрид",en:"Hagrid",correct:true},{ru:"Филч",en:"Filch",correct:false},{ru:"Снейп",en:"Snape",correct:false},{ru:"Люпин",en:"Lupin",correct:false}],
+        cardName:"Хагрид", cardEmoji:"🧔", cardRarity:"common",
+        funFact:"Хагрид — наполовину великан, поэтому он такой огромный.",
+        funFactEn:"Hagrid is half-giant, that's why he's so big." },
+      { id:"h7", difficulty:"easy",
+        ru:"Какие цвета у Слизерина?", en:"What are Slytherin's colours?",
+        answers:[{ru:"Зелёный и серебряный",en:"Green and silver",correct:true},{ru:"Красный и золотой",en:"Red and gold",correct:false},{ru:"Синий и бронзовый",en:"Blue and bronze",correct:false},{ru:"Жёлтый и чёрный",en:"Yellow and black",correct:false}],
+        cardName:"Слизерин", cardEmoji:"🐍", cardRarity:"common",
+        funFact:"Гостиная Слизерина находится в подземельях, под озером.",
+        funFactEn:"Slytherin's common room is in the dungeons, under the lake." },
+      // ── MEDIUM ────────────────────────────────────────
       { id:"h8", difficulty:"medium",
-        ru:"Какой учитель тайно пытается украсть Философский камень?", en:"Which teacher is secretly trying to steal the Philosopher's Stone?",
-        answers:[{ru:"Профессор Снейп",en:"Professor Snape",correct:false},{ru:"Профессор Квиррелл",en:"Professor Quirrell",correct:true},{ru:"Профессор МакГонагалл",en:"Professor McGonagall",correct:false},{ru:"Профессор Флитвик",en:"Professor Flitwick",correct:false}],
-        cardName:"Квиррелл", cardEmoji:"🎓", cardRarity:"rare",
-        imagePrompt:"Professor Quirrell with his purple turban looking suspicious in a dark Hogwarts corridor, shadowy figure visible on the back of his head, mysterious illustration for children" },
+        ru:"Какое животное — символ Когтеврана?", en:"Which animal is the symbol of Ravenclaw?",
+        answers:[{ru:"Орёл 🦅",en:"Eagle 🦅",correct:true},{ru:"Ворон",en:"Raven",correct:false},{ru:"Сова 🦉",en:"Owl 🦉",correct:false},{ru:"Лиса 🦊",en:"Fox 🦊",correct:false}],
+        cardName:"Когтевран", cardEmoji:"🦅", cardRarity:"rare",
+        funFact:"Хитрый вопрос: в книгах символ Когтеврана — орёл, а не ворон!",
+        funFactEn:"Tricky one: in the books Ravenclaw's symbol is an eagle, not a raven!" },
       { id:"h9", difficulty:"medium",
-        ru:"Какое существо охраняет Философский камень в подземелье?", en:"What creature guards the Philosopher's Stone in the dungeon?",
-        answers:[{ru:"Дракон 🐉",en:"A dragon 🐉",correct:false},{ru:"Василиск 🐍",en:"A basilisk 🐍",correct:false},{ru:"Трёхголовый пёс",en:"A three-headed dog",correct:true},{ru:"Тролль 👹",en:"A troll 👹",correct:false}],
-        cardName:"Пушок", cardEmoji:"🐶", cardRarity:"legendary",
-        imagePrompt:"Fluffy the enormous three-headed dog guarding a trapdoor in a dark dungeon, three sets of gleaming eyes and sharp teeth, magical torchlight, dramatic children illustration" },
+        ru:"Кто декан Гриффиндора?", en:"Who is Head of Gryffindor House?",
+        answers:[{ru:"Минерва Макгонагалл",en:"Minerva McGonagall",correct:true},{ru:"Северус Снейп",en:"Severus Snape",correct:false},{ru:"Помона Стебль",en:"Pomona Sprout",correct:false},{ru:"Филиус Флитвик",en:"Filius Flitwick",correct:false}],
+        cardName:"Макгонагалл", cardEmoji:"🐈", cardRarity:"rare",
+        funFact:"Профессор Макгонагалл умеет превращаться в кошку.",
+        funFactEn:"Professor McGonagall can turn into a cat." },
       { id:"h10", difficulty:"medium",
-        ru:"Что показывает Зеркало Еиналеж?", en:"What does the Mirror of Erised show you?",
-        answers:[{ru:"Твоё будущее",en:"Your future",correct:false},{ru:"Твоё самое заветное желание",en:"Your deepest desire",correct:true},{ru:"Твой самый большой страх",en:"Your greatest fear",correct:false},{ru:"Правду",en:"The truth",correct:false}],
-        cardName:"Зеркало Еиналеж", cardEmoji:"🪞", cardRarity:"legendary",
-        imagePrompt:"The magnificent Mirror of Erised with golden ornate frame standing in a dusty moonlit room, magical swirling reflections showing a dream family scene inside it, illustration for children" },
+        ru:"Как зовут кошку завхоза Филча?", en:"What is the name of Filch's cat?",
+        answers:[{ru:"Миссис Норрис",en:"Mrs Norris",correct:true},{ru:"Живоглот",en:"Crookshanks",correct:false},{ru:"Букля",en:"Hedwig",correct:false},{ru:"Короста",en:"Scabbers",correct:false}],
+        cardName:"Миссис Норрис", cardEmoji:"🐈‍⬛", cardRarity:"rare",
+        funFact:"Живоглот — это рыжий кот Гермионы.",
+        funFactEn:"Crookshanks is Hermione's ginger cat." },
       { id:"h11", difficulty:"medium",
-        ru:"Как называется волшебный банк в мире Гарри Поттера?", en:"What is the name of the wizarding bank in Harry Potter?",
-        answers:[{ru:"Банк Косого Переулка",en:"Diagon Bank",correct:false},{ru:"Гринготтс",en:"Gringotts",correct:true},{ru:"Хранилище и Палочка",en:"Vault and Wand",correct:false},{ru:"Галлеон Траст",en:"Galleon Trust",correct:false}],
-        cardName:"Гринготтс", cardEmoji:"🏦", cardRarity:"rare",
-        imagePrompt:"The grand Gringotts wizarding bank with marble columns, goblin tellers behind counters, torchlit vaults deep below, gold coins glittering, magical illustration for children" },
+        ru:"Какой урок ведёт Снейп в первых книгах?", en:"Which subject does Snape teach in the early books?",
+        answers:[{ru:"Зельеварение 🧪",en:"Potions 🧪",correct:true},{ru:"Трансфигурацию",en:"Transfiguration",correct:false},{ru:"Травологию 🌱",en:"Herbology 🌱",correct:false},{ru:"Историю магии",en:"History of Magic",correct:false}],
+        cardName:"Снейп", cardEmoji:"🧪", cardRarity:"rare",
+        funFact:"В шестой книге Снейп наконец стал вести Защиту от тёмных искусств.",
+        funFactEn:"In the sixth book Snape finally teaches Defence Against the Dark Arts." },
       { id:"h12", difficulty:"medium",
-        ru:"Какой формы шрам на лбу у Гарри?", en:"What shape is the scar on Harry's forehead?",
-        answers:[{ru:"Звезда ⭐",en:"A star ⭐",correct:false},{ru:"Молния ⚡",en:"A lightning bolt ⚡",correct:true},{ru:"Полумесяц 🌙",en:"A crescent 🌙",correct:false},{ru:"Круг ⭕",en:"A circle ⭕",correct:false}],
-        cardName:"Шрам-молния", cardEmoji:"⚡", cardRarity:"rare",
-        imagePrompt:"A close-up of Harry Potter's forehead showing a glowing golden lightning bolt scar, magical energy sparkling around it, stars and light in background, illustration for children" },
+        ru:"Как называется волшебная деревня рядом с Хогвартсом?", en:"What is the wizarding village next to Hogwarts called?",
+        answers:[{ru:"Хогсмид",en:"Hogsmeade",correct:true},{ru:"Литтл Уингинг",en:"Little Whinging",correct:false},{ru:"Косой переулок",en:"Diagon Alley",correct:false},{ru:"Годрикова Впадина",en:"Godric's Hollow",correct:false}],
+        cardName:"Хогсмид", cardEmoji:"🍭", cardRarity:"rare",
+        funFact:"В Хогсмиде есть магазин сладостей «Сладкое королевство».",
+        funFactEn:"Hogsmeade has a sweet shop called Honeydukes." },
       { id:"h13", difficulty:"medium",
-        ru:"Из какого дерева сделана палочка Гарри?", en:"What wood is Harry's wand made from?",
-        answers:[{ru:"Дуб",en:"Oak",correct:false},{ru:"Ива",en:"Willow",correct:false},{ru:"Падуб",en:"Holly",correct:true},{ru:"Бузина",en:"Elder",correct:false}],
-        cardName:"Палочка Гарри", cardEmoji:"🪄", cardRarity:"legendary",
-        imagePrompt:"Harry's holly wood wand with phoenix feather core glowing with golden magic sparks, dramatic dark background, magical light swirling around it, beautiful illustration for children" },
+        ru:"Какое дерево бьёт ветками всех, кто подойдёт?", en:"Which tree hits anyone who comes close?",
+        answers:[{ru:"Гремучая ива 🌳",en:"The Whomping Willow 🌳",correct:true},{ru:"Плакучая ива",en:"The Weeping Willow",correct:false},{ru:"Старый дуб",en:"The Old Oak",correct:false},{ru:"Волшебная ель",en:"The Magic Pine",correct:false}],
+        cardName:"Гремучая ива", cardEmoji:"🌳", cardRarity:"rare",
+        funFact:"Гарри и Рон врезались в неё на летающей машине!",
+        funFactEn:"Harry and Ron crashed into it in a flying car!" },
       { id:"h14", difficulty:"medium",
-        ru:"Кто дарит Гарри его первую метлу?", en:"Who gives Harry his first broomstick?",
-        answers:[{ru:"Дамблдор",en:"Dumbledore",correct:false},{ru:"Хагрид",en:"Hagrid",correct:false},{ru:"Профессор МакГонагалл",en:"Professor McGonagall",correct:true},{ru:"Рон Уизли",en:"Ron Weasley",correct:false}],
-        cardName:"Нимбус 2000", cardEmoji:"🧹", cardRarity:"legendary",
-        imagePrompt:"A gleaming Nimbus 2000 broomstick floating in golden magical light with the Hogwarts crest in background, perfectly crafted, swooshing sparkle trail, illustration for children" },
+        ru:"Как зовут призрака Гриффиндора?", en:"Who is the ghost of Gryffindor?",
+        answers:[{ru:"Почти Безголовый Ник",en:"Nearly Headless Nick",correct:true},{ru:"Кровавый Барон",en:"The Bloody Baron",correct:false},{ru:"Толстый Монах",en:"The Fat Friar",correct:false},{ru:"Плакса Миртл",en:"Moaning Myrtle",correct:false}],
+        cardName:"Почти Безголовый Ник", cardEmoji:"👻", cardRarity:"rare",
+        funFact:"Голова Ника держится на тоненькой полоске кожи.",
+        funFactEn:"Nick's head is held on by a thin strip of skin." },
       { id:"h15", difficulty:"medium",
-        ru:"Как зовут кота Гермионы?", en:"What is Hermione's cat called?",
-        answers:[{ru:"Полночь",en:"Midnight",correct:false},{ru:"Усики",en:"Whiskers",correct:false},{ru:"Живопырка",en:"Crookshanks",correct:true},{ru:"Клео",en:"Cleo",correct:false}],
-        cardName:"Живопырка", cardEmoji:"🐈", cardRarity:"common",
-        imagePrompt:"Crookshanks the fluffy ginger flat-faced cat with bright yellow eyes sitting regally in Hogwarts, magical light around him, illustration for children" },
+        ru:"Сколько игроков в одной команде по квиддичу?", en:"How many players are in one Quidditch team?",
+        answers:[{ru:"7",en:"7",correct:true},{ru:"5",en:"5",correct:false},{ru:"11",en:"11",correct:false},{ru:"9",en:"9",correct:false}],
+        cardName:"Квиддич", cardEmoji:"🧹", cardRarity:"rare",
+        funFact:"Ловец, вратарь, три охотника и два загонщика.",
+        funFactEn:"A Seeker, a Keeper, three Chasers and two Beaters." },
+      { id:"h16", difficulty:"medium",
+        ru:"Где находятся спальни Гриффиндора?", en:"Where are the Gryffindor dormitories?",
+        answers:[{ru:"В башне",en:"In a tower",correct:true},{ru:"В подземелье",en:"In the dungeons",correct:false},{ru:"Рядом с кухней",en:"Next to the kitchens",correct:false},{ru:"В Большом зале",en:"In the Great Hall",correct:false}],
+        cardName:"Башня Гриффиндора", cardEmoji:"🏰", cardRarity:"rare",
+        funFact:"Вход охраняет портрет Полной Дамы — нужно знать пароль.",
+        funFactEn:"The Fat Lady's portrait guards the entrance — you need the password." },
+      // ── HARD ────────────────────────────────────────
+      { id:"h17", difficulty:"hard",
+        ru:"Сколько основателей было у Хогвартса?", en:"How many founders did Hogwarts have?",
+        answers:[{ru:"4",en:"4",correct:true},{ru:"3",en:"3",correct:false},{ru:"5",en:"5",correct:false},{ru:"7",en:"7",correct:false}],
+        cardName:"Основатели", cardEmoji:"📜", cardRarity:"legendary",
+        funFact:"Гриффиндор, Слизерин, Когтевран и Пуффендуй — по одному на каждый факультет.",
+        funFactEn:"Gryffindor, Slytherin, Ravenclaw and Hufflepuff — one for each house." },
+      { id:"h18", difficulty:"hard",
+        ru:"Что показывает зеркало Еиналеж?", en:"What does the Mirror of Erised show?",
+        answers:[{ru:"Самое заветное желание",en:"Your deepest wish",correct:true},{ru:"Будущее",en:"The future",correct:false},{ru:"Прошлое",en:"The past",correct:false},{ru:"Тайные проходы",en:"Secret passages",correct:false}],
+        cardName:"Зеркало Еиналеж", cardEmoji:"🪞", cardRarity:"legendary",
+        funFact:"«Еиналеж» — это слово «желание», написанное задом наперёд!",
+        funFactEn:"'Erised' is 'desire' written backwards!" },
+      { id:"h19", difficulty:"hard",
+        ru:"Как попасть на кухню Хогвартса?", en:"How do you get into the Hogwarts kitchens?",
+        answers:[{ru:"Пощекотать грушу на картине 🍐",en:"Tickle the pear in a painting 🍐",correct:true},{ru:"Сказать пароль Полной Даме",en:"Tell the Fat Lady a password",correct:false},{ru:"Постучать три раза в пол",en:"Knock three times on the floor",correct:false},{ru:"Пройти сквозь стену",en:"Walk through a wall",correct:false}],
+        cardName:"Груша-ключ", cardEmoji:"🍐", cardRarity:"legendary",
+        funFact:"На кухне Хогвартса работает больше сотни домовых эльфов.",
+        funFactEn:"More than a hundred house-elves work in the Hogwarts kitchens." },
+      { id:"h20", difficulty:"hard",
+        ru:"Как называется комната, которая появляется, только когда она очень нужна?", en:"What is the room that appears only when you really need it?",
+        answers:[{ru:"Выручай-комната",en:"The Room of Requirement",correct:true},{ru:"Тайная комната",en:"The Chamber of Secrets",correct:false},{ru:"Учительская",en:"The staffroom",correct:false},{ru:"Комната трофеев",en:"The Trophy Room",correct:false}],
+        cardName:"Выручай-комната", cardEmoji:"🚪", cardRarity:"legendary",
+        funFact:"Отряд Дамблдора тайно тренировался именно там.",
+        funFactEn:"Dumbledore's Army secretly practised there." },
     ]
   },
   {
-    id: "huntrix",
-    name: "HUNTR/X World",
-    nameRu: "Мир HUNTR/X",
-    emoji: "🎤",
-    gradient: "linear-gradient(135deg,#0d0015 0%,#6b0f8c 50%,#ff2d78 100%)",
-    accent: "#ff2d78",
+    id: "spells",
+    name: "Spells & Potions",
+    nameRu: "Заклинания и Зелья",
+    emoji: "🪄",
+    gradient: "linear-gradient(135deg,#311b92 0%,#6a1b9a 50%,#f06292 100%)",
+    accent: "#ce93d8",
+    aiTopic: "spells, potions and magical objects from the Harry Potter books 1-7",
     questions: [
-      // ── EASY ──────────────────────────────────────────────
-      { id:"k1", difficulty:"easy",
-        ru:"Как зовут трёх участниц HUNTR/X?", en:"What are the three members of HUNTR/X called?",
-        answers:[{ru:"Руми, Мира и Зои",en:"Rumi, Mira & Zoey",correct:true},{ru:"Руми, Сара и Мина",en:"Rumi, Sara & Mina",correct:false},{ru:"Мира, Юна и Зои",en:"Mira, Yuna & Zoey",correct:false},{ru:"Лена, Мира и Зои",en:"Lena, Mira & Zoey",correct:false}],
-        cardName:"HUNTR/X", cardEmoji:"🎤", cardRarity:"legendary",
-        imagePrompt:"Three stylish K-pop girl heroes Rumi Mira and Zoey in dazzling idol outfits, colorful stage lights and sparkles around them, vibrant pop art illustration for children" },
-      { id:"k2", difficulty:"easy",
-        ru:"Как называется К-поп группа девушек?", en:"What is the name of the K-pop group the girls are in?",
-        answers:[{ru:"STAR/X",en:"STAR/X",correct:false},{ru:"HUNTR/X",en:"HUNTR/X",correct:true},{ru:"DEMON/X",en:"DEMON/X",correct:false},{ru:"MOON/X",en:"MOON/X",correct:false}],
-        cardName:"Логотип HUNTR/X", cardEmoji:"🌟", cardRarity:"rare",
-        imagePrompt:"The glowing HUNTR/X logo in neon lights on a huge stage, crowds of fans cheering with light sticks in the dark, confetti raining, electric K-pop concert illustration for children" },
-      { id:"k3", difficulty:"easy",
-        ru:"Какая тайная работа есть у девушек помимо карьеры поп-звёзд?", en:"What secret job do the girls have besides being pop stars?",
-        answers:[{ru:"Секретные агенты",en:"Spy agents",correct:false},{ru:"Охотники на демонов",en:"Demon hunters",correct:true},{ru:"Путешественницы во времени",en:"Time travellers",correct:false},{ru:"Искательницы сокровищ",en:"Treasure hunters",correct:false}],
-        cardName:"Охотники на демонов", cardEmoji:"⚔️", cardRarity:"rare",
-        imagePrompt:"Three K-pop girls in action poses with glowing magical weapons ready to fight demons, neon city at night behind them, powerful dramatic illustration for children" },
-      { id:"k4", difficulty:"easy",
-        ru:"В каком городе происходит история?", en:"What city does the story take place in?",
-        answers:[{ru:"Токио",en:"Tokyo",correct:false},{ru:"Сеул",en:"Seoul",correct:true},{ru:"Гонконг",en:"Hong Kong",correct:false},{ru:"Бангкок",en:"Bangkok",correct:false}],
-        cardName:"Сеул", cardEmoji:"🏙️", cardRarity:"common",
-        imagePrompt:"Beautiful neon-lit Seoul skyline at night with K-pop posters everywhere, magical glow in the sky, colourful vibrant illustration for children" },
-      { id:"k5", difficulty:"easy",
-        ru:"Как называется группа демонов-злодеев?", en:"What is the name of the villain demon boy band?",
-        answers:[{ru:"Тёмные парни",en:"Dark Boys",correct:false},{ru:"Короли теней",en:"Shadow Kings",correct:false},{ru:"Ребята Саджа",en:"Saja Boys",correct:true},{ru:"Злая шестёрка",en:"Evil Six",correct:false}],
-        cardName:"Ребята Саджа", cardEmoji:"😈", cardRarity:"legendary",
-        imagePrompt:"The sinister Saja Boys demon band performing on a dark stage with eerie shadows and smoke, magenta flames flickering, dramatic and cool illustration for children" },
-      { id:"k6", difficulty:"easy",
-        ru:"Какого цвета пламя демона-лорда Гви-Ма?", en:"What colour are Gwi-Ma the demon lord's flames?",
-        answers:[{ru:"Красный 🔴",en:"Red 🔴",correct:false},{ru:"Синий 🔵",en:"Blue 🔵",correct:false},{ru:"Маджента 💜",en:"Magenta 💜",correct:true},{ru:"Чёрный ⚫",en:"Black ⚫",correct:false}],
-        cardName:"Гви-Ма", cardEmoji:"👿", cardRarity:"legendary",
-        imagePrompt:"The powerful demon lord Gwi-Ma surrounded by swirling vivid magenta flames in a dark underworld, dramatic and spectacular illustration for children" },
-      { id:"k7", difficulty:"easy",
-        ru:"Что девушки используют для защиты мира от демонов?", en:"What do the girls use to protect the world from demons?",
-        answers:[{ru:"Музыку 🎵",en:"Their music 🎵",correct:true},{ru:"Волшебные мечи ⚔️",en:"Magic swords ⚔️",correct:false},{ru:"Зелья 🧪",en:"Potions 🧪",correct:false},{ru:"Технологии 🤖",en:"Technology 🤖",correct:false}],
-        cardName:"Сила музыки", cardEmoji:"🎵", cardRarity:"rare",
-        imagePrompt:"Rumi Mira and Zoey performing on stage, their music creating a glowing magical barrier of light and energy that repels dark shadows, spectacular illustration for children" },
-      { id:"k8", difficulty:"easy",
-        ru:"Как называется магический барьер, который защищают девушки?", en:"What is the magical barrier the girls protect called?",
-        answers:[{ru:"Лунная стена",en:"The Moonwall",correct:false},{ru:"Хонмун",en:"The Honmoon",correct:true},{ru:"Звёздные врата",en:"The Stargate",correct:false},{ru:"Щит душ",en:"The Soulshield",correct:false}],
-        cardName:"Хонмун", cardEmoji:"🌙", cardRarity:"rare",
-        imagePrompt:"A giant glowing magical moon barrier shimmering over a neon-lit Seoul, protecting the city from dark demon shadows, purple and gold light, magical K-pop anime illustration for children" },
-      // ── MEDIUM ────────────────────────────────────────────
-      { id:"k9", difficulty:"medium",
-        ru:"Какую участницу HUNTR/X описывают как харизматичную красавицу с острым языком?", en:"Which HUNTR/X member is described as the sharp-tongued charismatic beauty?",
-        answers:[{ru:"Зои",en:"Zoey",correct:false},{ru:"Руми",en:"Rumi",correct:false},{ru:"Мира",en:"Mira",correct:true},{ru:"Все три",en:"All three",correct:false}],
-        cardName:"Мира", cardEmoji:"💅", cardRarity:"legendary",
-        imagePrompt:"Mira from HUNTR/X in a stunning couture outfit with fierce confident expression, stage lights and sparkles around her, glamorous K-pop illustration for children" },
-      { id:"k10", difficulty:"medium",
-        ru:"Что делают Ребята Саджа с толпой во время уличного выступления?", en:"What do the Saja Boys do to the crowd in their street performance?",
-        answers:[{ru:"Заставляют их смеяться",en:"Make them laugh",correct:false},{ru:"Накладывают на них чары",en:"Cast a spell on them",correct:true},{ru:"Дарят им подарки",en:"Give them gifts",correct:false},{ru:"Учат их танцевать",en:"Teach them to dance",correct:false}],
-        cardName:"Чары Саджа", cardEmoji:"🌀", cardRarity:"rare",
-        imagePrompt:"The Saja Boys casting a hypnotic magenta spell over a crowd in the street at night, people frozen in a trance, eerie beautiful magical illustration for children" },
-      { id:"k11", difficulty:"medium",
-        ru:"Какой цвет заполняет экран, когда Гви-Ма набирает силу?", en:"What colour takes over the screen when Gwi-Ma is feeling powerful?",
-        answers:[{ru:"Красный",en:"Red",correct:false},{ru:"Маджента",en:"Magenta",correct:true},{ru:"Зелёный",en:"Green",correct:false},{ru:"Фиолетовый",en:"Purple",correct:false}],
-        cardName:"Захват маджентой", cardEmoji:"🌸", cardRarity:"rare",
-        imagePrompt:"Seoul city streets bathed in an eerie beautiful magenta glow as demon power rises, normal bright colours fading, dramatic atmospheric K-pop illustration for children" },
-      { id:"k12", difficulty:"medium",
-        ru:"Сколько смен костюма у Руми в фильме?", en:"How many costume changes does Rumi have in the film?",
-        answers:[{ru:"5",en:"5",correct:false},{ru:"10",en:"10",correct:false},{ru:"23",en:"23",correct:true},{ru:"50",en:"50",correct:false}],
-        cardName:"Гардероб Руми", cardEmoji:"👗", cardRarity:"rare",
-        imagePrompt:"A magical closet overflowing with 23 incredible dazzling K-pop outfits in every colour, sparkling accessories and shoes, fashion dream illustration for children" },
-      { id:"k13", difficulty:"medium",
-        ru:"Какие награды получил фильм на Оскаре?", en:"What awards did KPop Demon Hunters win at the Oscars?",
-        answers:[{ru:"Лучший режиссёр",en:"Best Director",correct:false},{ru:"Лучший анимационный фильм и Лучшая оригинальная песня",en:"Best Animated Feature and Best Original Song",correct:true},{ru:"Лучший фильм",en:"Best Picture",correct:false},{ru:"Лучший саундтрек",en:"Best Music Score",correct:false}],
-        cardName:"Оскар", cardEmoji:"🏆", cardRarity:"legendary",
-        imagePrompt:"Two golden Oscar statuettes on a glowing awards stage, confetti and fireworks exploding, crowd cheering, magical celebratory illustration for children" },
-      { id:"k14", difficulty:"medium",
-        ru:"Как называется хит Ребят Саджа, который они исполняют для наложения чар?", en:"What is the title of the Saja Boys hit song they perform to cast their spell?",
-        answers:[{ru:"Тёмная магия",en:"Dark Magic",correct:false},{ru:"Содовая",en:"Soda Pop",correct:true},{ru:"Танец теней",en:"Shadow Dance",correct:false},{ru:"Ночные чары",en:"Night Spell",correct:false}],
-        cardName:"Soda Pop", cardEmoji:"🥤", cardRarity:"rare",
-        imagePrompt:"The Saja Boys performing their hit song Soda Pop on a glowing stage, magenta sparks flying, crowd mesmerised, cool and creepy K-pop illustration for children" },
-      { id:"k15", difficulty:"medium",
-        ru:"Кто снял фильм К-поп охотники на демонов?", en:"Who directed KPop Demon Hunters?",
-        answers:[{ru:"Только Мэгги Кан",en:"Only Maggie Kang",correct:false},{ru:"Только Крис Аппелханс",en:"Only Chris Appelhans",correct:false},{ru:"Мэгги Кан и Крис Аппелханс",en:"Maggie Kang and Chris Appelhans",correct:true},{ru:"Команда Sony Pictures",en:"Sony Pictures team",correct:false}],
-        cardName:"Режиссёры", cardEmoji:"🎬", cardRarity:"legendary",
-        imagePrompt:"Two creative directors behind a glowing animation screen full of colourful K-pop characters, magic and creativity sparkling around them, inspiring illustration for children" },
+      // ── EASY ────────────────────────────────────────
+      { id:"s1", difficulty:"easy",
+        ru:"Каким заклинанием поднимают предметы в воздух?", en:"Which spell makes things float in the air?",
+        answers:[{ru:"Вингардиум Левиоса",en:"Wingardium Leviosa",correct:true},{ru:"Экспеллиармус",en:"Expelliarmus",correct:false},{ru:"Люмос",en:"Lumos",correct:false},{ru:"Алохомора",en:"Alohomora",correct:false}],
+        cardName:"Левиоса", cardEmoji:"🪶", cardRarity:"common",
+        funFact:"Гермиона поправляла Рона: «ЛевиОса, а не ЛевиосА!»",
+        funFactEn:"Hermione corrected Ron: 'It's LeviOsa, not LeviosA!'" },
+      { id:"s2", difficulty:"easy",
+        ru:"Какое заклинание зажигает свет на кончике палочки?", en:"Which spell lights up the tip of your wand?",
+        answers:[{ru:"Люмос 💡",en:"Lumos 💡",correct:true},{ru:"Нокс",en:"Nox",correct:false},{ru:"Акцио",en:"Accio",correct:false},{ru:"Репаро",en:"Reparo",correct:false}],
+        cardName:"Люмос", cardEmoji:"💡", cardRarity:"common",
+        funFact:"А заклинание Нокс гасит этот свет.",
+        funFactEn:"And the spell Nox puts the light out." },
+      { id:"s3", difficulty:"easy",
+        ru:"Что делает мантия-невидимка?", en:"What does the Invisibility Cloak do?",
+        answers:[{ru:"Делает невидимым",en:"Makes you invisible",correct:true},{ru:"Помогает летать",en:"Helps you fly",correct:false},{ru:"Делает сильнее",en:"Makes you stronger",correct:false},{ru:"Превращает в кошку",en:"Turns you into a cat",correct:false}],
+        cardName:"Мантия-невидимка", cardEmoji:"🧥", cardRarity:"common",
+        funFact:"Мантия досталась Гарри от его папы, Джеймса.",
+        funFactEn:"Harry's cloak once belonged to his dad, James." },
+      { id:"s4", difficulty:"easy",
+        ru:"На чём летают игроки в квиддич?", en:"What do Quidditch players fly on?",
+        answers:[{ru:"На мётлах 🧹",en:"Broomsticks 🧹",correct:true},{ru:"На коврах",en:"Carpets",correct:false},{ru:"На драконах 🐉",en:"Dragons 🐉",correct:false},{ru:"На облаках ☁️",en:"Clouds ☁️",correct:false}],
+        cardName:"Метла", cardEmoji:"🧹", cardRarity:"common",
+        funFact:"Первая метла Гарри — «Нимбус-2000».",
+        funFactEn:"Harry's first broom was a Nimbus 2000." },
+      { id:"s5", difficulty:"easy",
+        ru:"Что открывает заклинание Алохомора?", en:"What does the spell Alohomora do?",
+        answers:[{ru:"Открывает замки 🔓",en:"Opens locks 🔓",correct:true},{ru:"Зажигает свет",en:"Makes light",correct:false},{ru:"Чинит вещи",en:"Fixes things",correct:false},{ru:"Вызывает дождь",en:"Makes it rain",correct:false}],
+        cardName:"Алохомора", cardEmoji:"🔓", cardRarity:"common",
+        funFact:"Гермиона открыла так запертую дверь уже в первой книге.",
+        funFactEn:"Hermione unlocked a door with it in the very first book." },
+      { id:"s6", difficulty:"easy",
+        ru:"Без чего волшебнику трудно колдовать?", en:"What does a wizard need to do magic?",
+        answers:[{ru:"Волшебная палочка 🪄",en:"A magic wand 🪄",correct:true},{ru:"Котёл",en:"A cauldron",correct:false},{ru:"Сова 🦉",en:"An owl 🦉",correct:false},{ru:"Шляпа 🎩",en:"A hat 🎩",correct:false}],
+        cardName:"Волшебная палочка", cardEmoji:"🪄", cardRarity:"common",
+        funFact:"Мистер Олливандер говорит: «Палочка выбирает волшебника».",
+        funFactEn:"Mr Ollivander says: 'The wand chooses the wizard.'" },
+      { id:"s7", difficulty:"easy",
+        ru:"Как называется крошечный золотой мячик в квиддиче?", en:"What is the tiny golden ball in Quidditch called?",
+        answers:[{ru:"Золотой снитч ✨",en:"The Golden Snitch ✨",correct:true},{ru:"Квоффл",en:"The Quaffle",correct:false},{ru:"Бладжер",en:"The Bludger",correct:false},{ru:"Шарик удачи",en:"The Lucky Ball",correct:false}],
+        cardName:"Снитч", cardEmoji:"✨", cardRarity:"common",
+        funFact:"Ловец, поймавший снитч, приносит команде 150 очков.",
+        funFactEn:"The Seeker who catches the Snitch wins 150 points." },
+      // ── MEDIUM ────────────────────────────────────────
+      { id:"s8", difficulty:"medium",
+        ru:"Какое заклинание выбивает палочку из рук?", en:"Which spell knocks a wand out of someone's hand?",
+        answers:[{ru:"Экспеллиармус",en:"Expelliarmus",correct:true},{ru:"Ступефай",en:"Stupefy",correct:false},{ru:"Петрификус Тоталус",en:"Petrificus Totalus",correct:false},{ru:"Риктусемпра",en:"Rictusempra",correct:false}],
+        cardName:"Экспеллиармус", cardEmoji:"⚡", cardRarity:"rare",
+        funFact:"Это любимое заклинание Гарри.",
+        funFactEn:"It's Harry's favourite spell." },
+      { id:"s9", difficulty:"medium",
+        ru:"Кого вызывает заклинание Экспекто Патронум?", en:"What does Expecto Patronum summon?",
+        answers:[{ru:"Патронуса",en:"A Patronus",correct:true},{ru:"Дракона 🐉",en:"A dragon 🐉",correct:false},{ru:"Метлу",en:"A broom",correct:false},{ru:"Привидение",en:"A ghost",correct:false}],
+        cardName:"Патронус", cardEmoji:"🦌", cardRarity:"rare",
+        funFact:"Патронус Гарри — серебристый олень, как у его папы.",
+        funFactEn:"Harry's Patronus is a silver stag, like his dad's." },
+      { id:"s10", difficulty:"medium",
+        ru:"Какое зелье помогает превратиться в другого человека?", en:"Which potion turns you into another person?",
+        answers:[{ru:"Оборотное зелье",en:"Polyjuice Potion",correct:true},{ru:"Феликс Фелицис",en:"Felix Felicis",correct:false},{ru:"Сыворотка правды",en:"Veritaserum",correct:false},{ru:"Костерост",en:"Skele-Gro",correct:false}],
+        cardName:"Оборотное зелье", cardEmoji:"🧪", cardRarity:"rare",
+        funFact:"Гермиона по ошибке добавила кошачий волос и стала похожа на кошку!",
+        funFactEn:"Hermione added a cat hair by mistake and turned cat-like!" },
+      { id:"s11", difficulty:"medium",
+        ru:"Что такое Феликс Фелицис?", en:"What is Felix Felicis?",
+        answers:[{ru:"Зелье удачи 🍀",en:"A luck potion 🍀",correct:true},{ru:"Зелье правды",en:"A truth potion",correct:false},{ru:"Сонное зелье",en:"A sleeping potion",correct:false},{ru:"Зелье роста",en:"A growing potion",correct:false}],
+        cardName:"Феликс Фелицис", cardEmoji:"🍀", cardRarity:"rare",
+        funFact:"Гарри выиграл флакон этого зелья на уроке у Слизнорта.",
+        funFactEn:"Harry won a bottle of it in Slughorn's class." },
+      { id:"s12", difficulty:"medium",
+        ru:"Чем Гарри спас Рона, когда тот выпил отравленный напиток?", en:"What did Harry use to save Ron from poison?",
+        answers:[{ru:"Безоаром",en:"A bezoar",correct:true},{ru:"Пером феникса",en:"A phoenix feather",correct:false},{ru:"Корнем мандрагоры",en:"A mandrake root",correct:false},{ru:"Шоколадом 🍫",en:"Chocolate 🍫",correct:false}],
+        cardName:"Безоар", cardEmoji:"🪨", cardRarity:"rare",
+        funFact:"Безоар — это камень из желудка козы, он спасает от многих ядов.",
+        funFactEn:"A bezoar is a stone from a goat's stomach that cures most poisons." },
+      { id:"s13", difficulty:"medium",
+        ru:"Что внутри палочки Гарри?", en:"What is the core of Harry's wand?",
+        answers:[{ru:"Перо феникса 🔥",en:"A phoenix feather 🔥",correct:true},{ru:"Волос единорога 🦄",en:"Unicorn hair 🦄",correct:false},{ru:"Жила дракона 🐉",en:"Dragon heartstring 🐉",correct:false},{ru:"Совиное перо",en:"An owl feather",correct:false}],
+        cardName:"Палочка Гарри", cardEmoji:"🪄", cardRarity:"rare",
+        funFact:"Перо для неё дал Фоукс — и для палочки Волан-де-Морта тоже!",
+        funFactEn:"Fawkes gave that feather — and one for Voldemort's wand too!" },
+      { id:"s14", difficulty:"medium",
+        ru:"Что делает заклинание Акцио?", en:"What does the spell Accio do?",
+        answers:[{ru:"Притягивает предметы к тебе",en:"Brings things to you",correct:true},{ru:"Отталкивает предметы",en:"Pushes things away",correct:false},{ru:"Ломает предметы",en:"Breaks things",correct:false},{ru:"Прячет предметы",en:"Hides things",correct:false}],
+        cardName:"Акцио", cardEmoji:"🧲", cardRarity:"rare",
+        funFact:"Гарри призвал свою метлу, когда сражался с драконом.",
+        funFactEn:"Harry summoned his broom when he faced the dragon." },
+      { id:"s15", difficulty:"medium",
+        ru:"Что умеет Маховик времени?", en:"What can a Time-Turner do?",
+        answers:[{ru:"Вернуть в прошлое ⏳",en:"Take you back in time ⏳",correct:true},{ru:"Показать будущее",en:"Show the future",correct:false},{ru:"Остановить часы",en:"Stop clocks",correct:false},{ru:"Ускорить время",en:"Speed up time",correct:false}],
+        cardName:"Маховик времени", cardEmoji:"⏳", cardRarity:"rare",
+        funFact:"Гермиона пользовалась им, чтобы успевать на все уроки.",
+        funFactEn:"Hermione used one to get to all her lessons." },
+      { id:"s16", difficulty:"medium",
+        ru:"Что показывает Карта Мародёров?", en:"What does the Marauder's Map show?",
+        answers:[{ru:"Где кто находится в Хогвартсе",en:"Where everyone is at Hogwarts",correct:true},{ru:"Дорогу к сокровищам",en:"The way to treasure",correct:false},{ru:"Погоду завтра",en:"Tomorrow's weather",correct:false},{ru:"Все магазины Лондона",en:"All London shops",correct:false}],
+        cardName:"Карта Мародёров", cardEmoji:"🗺️", cardRarity:"rare",
+        funFact:"Её нарисовали папа Гарри и его друзья, когда были школьниками.",
+        funFactEn:"Harry's dad and his friends made it when they were students." },
+      // ── HARD ────────────────────────────────────────
+      { id:"s17", difficulty:"hard",
+        ru:"Какое растение кричит так громко, что можно упасть в обморок?", en:"Which plant screams so loudly it can knock you out?",
+        answers:[{ru:"Мандрагора 🌱",en:"Mandrake 🌱",correct:true},{ru:"Дьявольские силки",en:"Devil's Snare",correct:false},{ru:"Ядовитая тентакула",en:"Venomous Tentacula",correct:false},{ru:"Прыгающая поганка",en:"Bouncing Bulb",correct:false}],
+        cardName:"Мандрагора", cardEmoji:"🌱", cardRarity:"legendary",
+        funFact:"Настой из мандрагоры вылечил окаменевших учеников.",
+        funFactEn:"A mandrake potion cured the students who had been turned to stone." },
+      { id:"s18", difficulty:"hard",
+        ru:"Какие три вещи называют Дарами Смерти?", en:"Which three things are the Deathly Hallows?",
+        answers:[{ru:"Палочка, камень и мантия",en:"A wand, a stone and a cloak",correct:true},{ru:"Три волшебных зелья",en:"Three magic potions",correct:false},{ru:"Три золотых снитча",en:"Three golden Snitches",correct:false},{ru:"Метла, котёл и шляпа",en:"A broom, a cauldron and a hat",correct:false}],
+        cardName:"Дары Смерти", cardEmoji:"🔺", cardRarity:"legendary",
+        funFact:"Бузинная палочка, Воскрешающий камень и Мантия-невидимка.",
+        funFactEn:"The Elder Wand, the Resurrection Stone and the Invisibility Cloak." },
+      { id:"s19", difficulty:"hard",
+        ru:"Что нужно сказать, чтобы Карта Мародёров снова стала пустой?", en:"What do you say to make the Marauder's Map blank again?",
+        answers:[{ru:"Шалость удалась",en:"Mischief managed",correct:true},{ru:"Нокс",en:"Nox",correct:false},{ru:"Фините Инкантатем",en:"Finite Incantatem",correct:false},{ru:"Спокойной ночи, карта",en:"Good night, map",correct:false}],
+        cardName:"Шалость удалась", cardEmoji:"📜", cardRarity:"legendary",
+        funFact:"А чтобы открыть карту, нужно поклясться, что замышляешь только шалость.",
+        funFactEn:"To open it, you swear you're up to no good." },
+      { id:"s20", difficulty:"hard",
+        ru:"Кто создал Философский камень?", en:"Who made the Philosopher's Stone?",
+        answers:[{ru:"Николас Фламель",en:"Nicolas Flamel",correct:true},{ru:"Альбус Дамблдор",en:"Albus Dumbledore",correct:false},{ru:"Мистер Олливандер",en:"Mr Ollivander",correct:false},{ru:"Салазар Слизерин",en:"Salazar Slytherin",correct:false}],
+        cardName:"Философский камень", cardEmoji:"💎", cardRarity:"legendary",
+        funFact:"Благодаря камню Фламелю исполнилось 665 лет!",
+        funFactEn:"Thanks to the Stone, Flamel lived to 665!" },
     ]
-  }
+  },
+  {
+    id: "creatures",
+    name: "Magical Creatures",
+    nameRu: "Волшебные Существа",
+    emoji: "🦉",
+    gradient: "linear-gradient(135deg,#004d40 0%,#00897b 50%,#ffcc80 100%)",
+    accent: "#4db6ac",
+    aiTopic: "magical creatures and pets from the Harry Potter books 1-7 (owls, elves, dragons, hippogriffs, etc.)",
+    questions: [
+      // ── EASY ────────────────────────────────────────
+      { id:"c1", difficulty:"easy",
+        ru:"Как зовут сову Гарри?", en:"What is the name of Harry's owl?",
+        answers:[{ru:"Букля 🦉",en:"Hedwig 🦉",correct:true},{ru:"Сычик",en:"Pigwidgeon",correct:false},{ru:"Короста",en:"Scabbers",correct:false},{ru:"Живоглот",en:"Crookshanks",correct:false}],
+        cardName:"Букля", cardEmoji:"🦉", cardRarity:"common",
+        funFact:"Хагрид подарил Буклю Гарри на 11-й день рождения.",
+        funFactEn:"Hagrid gave Hedwig to Harry for his 11th birthday." },
+      { id:"c2", difficulty:"easy",
+        ru:"Как зовут домового эльфа — друга Гарри?", en:"What is the name of the house-elf who is Harry's friend?",
+        answers:[{ru:"Добби",en:"Dobby",correct:true},{ru:"Кикимер",en:"Kreacher",correct:false},{ru:"Винки",en:"Winky",correct:false},{ru:"Пивз",en:"Peeves",correct:false}],
+        cardName:"Добби", cardEmoji:"🧦", cardRarity:"common",
+        funFact:"Добби стал свободным, когда получил в подарок носок.",
+        funFactEn:"Dobby became free when he was given a sock." },
+      { id:"c3", difficulty:"easy",
+        ru:"Как зовут крысу Рона?", en:"What is the name of Ron's rat?",
+        answers:[{ru:"Короста 🐀",en:"Scabbers 🐀",correct:true},{ru:"Тревор",en:"Trevor",correct:false},{ru:"Клык",en:"Fang",correct:false},{ru:"Норберт",en:"Norbert",correct:false}],
+        cardName:"Короста", cardEmoji:"🐀", cardRarity:"common",
+        funFact:"Оказалось, что Короста — вовсе не крыса, а волшебник Питер Петтигрю!",
+        funFactEn:"It turned out Scabbers was really a wizard, Peter Pettigrew!" },
+      { id:"c4", difficulty:"easy",
+        ru:"Как зовут жабу Невилла?", en:"What is the name of Neville's toad?",
+        answers:[{ru:"Тревор 🐸",en:"Trevor 🐸",correct:true},{ru:"Короста",en:"Scabbers",correct:false},{ru:"Букля",en:"Hedwig",correct:false},{ru:"Пушок",en:"Fluffy",correct:false}],
+        cardName:"Тревор", cardEmoji:"🐸", cardRarity:"common",
+        funFact:"Тревор постоянно убегал от Невилла.",
+        funFactEn:"Trevor was always running away from Neville." },
+      { id:"c5", difficulty:"easy",
+        ru:"Как зовут трёхголового пса, который охранял люк?", en:"What is the name of the three-headed dog guarding the trapdoor?",
+        answers:[{ru:"Пушок",en:"Fluffy",correct:true},{ru:"Клык",en:"Fang",correct:false},{ru:"Бродяга",en:"Padfoot",correct:false},{ru:"Арагог",en:"Aragog",correct:false}],
+        cardName:"Пушок", cardEmoji:"🐕", cardRarity:"common",
+        funFact:"Пушок сразу засыпает, если ему сыграть музыку.",
+        funFactEn:"Fluffy falls asleep as soon as he hears music." },
+      { id:"c6", difficulty:"easy",
+        ru:"Кто такой Фоукс?", en:"Who is Fawkes?",
+        answers:[{ru:"Феникс Дамблдора 🔥",en:"Dumbledore's phoenix 🔥",correct:true},{ru:"Сова Рона",en:"Ron's owl",correct:false},{ru:"Дракон Хагрида",en:"Hagrid's dragon",correct:false},{ru:"Кот Филча",en:"Filch's cat",correct:false}],
+        cardName:"Фоукс", cardEmoji:"🔥", cardRarity:"common",
+        funFact:"Слёзы феникса лечат раны, а сам он возрождается из пепла.",
+        funFactEn:"Phoenix tears heal wounds, and the phoenix is reborn from ashes." },
+      { id:"c7", difficulty:"easy",
+        ru:"Как звали дракончика, которого вырастил Хагрид?", en:"What was the name of the baby dragon Hagrid raised?",
+        answers:[{ru:"Норберт 🐉",en:"Norbert 🐉",correct:true},{ru:"Пушок",en:"Fluffy",correct:false},{ru:"Клювокрыл",en:"Buckbeak",correct:false},{ru:"Арагог",en:"Aragog",correct:false}],
+        cardName:"Норберт", cardEmoji:"🐉", cardRarity:"common",
+        funFact:"Норберт — норвежский горбатый дракон, его отправили к Чарли в Румынию.",
+        funFactEn:"Norbert, a Norwegian Ridgeback, was sent to Charlie in Romania." },
+      // ── MEDIUM ────────────────────────────────────────
+      { id:"c8", difficulty:"medium",
+        ru:"Кто такой Клювокрыл?", en:"What kind of creature is Buckbeak?",
+        answers:[{ru:"Гиппогриф",en:"A hippogriff",correct:true},{ru:"Кентавр",en:"A centaur",correct:false},{ru:"Дракон",en:"A dragon",correct:false},{ru:"Единорог 🦄",en:"A unicorn 🦄",correct:false}],
+        cardName:"Клювокрыл", cardEmoji:"🦅", cardRarity:"rare",
+        funFact:"Перед гиппогрифом нужно поклониться и ждать, пока он поклонится в ответ.",
+        funFactEn:"You must bow to a hippogriff and wait for it to bow back." },
+      { id:"c9", difficulty:"medium",
+        ru:"Кто такой Арагог?", en:"What is Aragog?",
+        answers:[{ru:"Огромный паук 🕷️",en:"A giant spider 🕷️",correct:true},{ru:"Змея 🐍",en:"A snake 🐍",correct:false},{ru:"Великан",en:"A giant",correct:false},{ru:"Тролль",en:"A troll",correct:false}],
+        cardName:"Арагог", cardEmoji:"🕷️", cardRarity:"rare",
+        funFact:"Рон очень боится пауков — а Арагог размером со слона!",
+        funFactEn:"Ron is scared of spiders — and Aragog is as big as an elephant!" },
+      { id:"c10", difficulty:"medium",
+        ru:"Чем питаются дементоры?", en:"What do Dementors feed on?",
+        answers:[{ru:"Радостью и счастьем людей",en:"People's happiness",correct:true},{ru:"Конфетами 🍬",en:"Sweets 🍬",correct:false},{ru:"Звёздным светом",en:"Starlight",correct:false},{ru:"Травой",en:"Grass",correct:false}],
+        cardName:"Дементор", cardEmoji:"🍫", cardRarity:"rare",
+        funFact:"После встречи с дементором помогает кусочек шоколада!",
+        funFactEn:"After meeting a Dementor, a piece of chocolate helps!" },
+      { id:"c11", difficulty:"medium",
+        ru:"Кто тянет кареты к Хогвартсу?", en:"What pulls the carriages to Hogwarts?",
+        answers:[{ru:"Фестралы",en:"Thestrals",correct:true},{ru:"Гиппогрифы",en:"Hippogriffs",correct:false},{ru:"Единороги 🦄",en:"Unicorns 🦄",correct:false},{ru:"Пони 🐴",en:"Ponies 🐴",correct:false}],
+        cardName:"Фестрал", cardEmoji:"🐴", cardRarity:"rare",
+        funFact:"Фестралов видят не все — многим кажется, что кареты едут сами.",
+        funFactEn:"Not everyone can see Thestrals — many think the carriages move by themselves." },
+      { id:"c12", difficulty:"medium",
+        ru:"С кем Гарри поговорил в зоопарке?", en:"Who did Harry talk to at the zoo?",
+        answers:[{ru:"Со змеёй 🐍",en:"A snake 🐍",correct:true},{ru:"С тигром 🐅",en:"A tiger 🐅",correct:false},{ru:"С попугаем 🦜",en:"A parrot 🦜",correct:false},{ru:"С обезьяной 🐒",en:"A monkey 🐒",correct:false}],
+        cardName:"Удав из зоопарка", cardEmoji:"🐍", cardRarity:"rare",
+        funFact:"Гарри — змееуст: он понимает язык змей.",
+        funFactEn:"Harry is a Parselmouth — he can talk to snakes." },
+      { id:"c13", difficulty:"medium",
+        ru:"Кто такие кентавры?", en:"What are centaurs?",
+        answers:[{ru:"Наполовину люди, наполовину кони",en:"Half human, half horse",correct:true},{ru:"Наполовину люди, наполовину птицы",en:"Half human, half bird",correct:false},{ru:"Маленькие гномы",en:"Little gnomes",correct:false},{ru:"Летающие рыбы",en:"Flying fish",correct:false}],
+        cardName:"Кентавр", cardEmoji:"🏹", cardRarity:"rare",
+        funFact:"Кентавр Флоренц стал в Хогвартсе учителем прорицаний.",
+        funFactEn:"The centaur Firenze became the Divination teacher at Hogwarts." },
+      { id:"c14", difficulty:"medium",
+        ru:"Кто прятался в Тайной комнате?", en:"What was hiding in the Chamber of Secrets?",
+        answers:[{ru:"Василиск",en:"A basilisk",correct:true},{ru:"Дракон",en:"A dragon",correct:false},{ru:"Тролль",en:"A troll",correct:false},{ru:"Оборотень",en:"A werewolf",correct:false}],
+        cardName:"Василиск", cardEmoji:"🐍", cardRarity:"rare",
+        funFact:"Гарри победил василиска мечом Гриффиндора.",
+        funFactEn:"Harry defeated the basilisk with the Sword of Gryffindor." },
+      { id:"c15", difficulty:"medium",
+        ru:"Кто ждал Гарри в первом испытании Турнира Трёх Волшебников?", en:"What did Harry face in the first task of the Triwizard Tournament?",
+        answers:[{ru:"Дракон 🐉",en:"A dragon 🐉",correct:true},{ru:"Сфинкс",en:"A sphinx",correct:false},{ru:"Тролль",en:"A troll",correct:false},{ru:"Русалка 🧜‍♀️",en:"A mermaid 🧜‍♀️",correct:false}],
+        cardName:"Венгерская хвосторога", cardEmoji:"🐉", cardRarity:"rare",
+        funFact:"Гарри достался самый опасный дракон — венгерская хвосторога.",
+        funFactEn:"Harry got the most dangerous dragon — the Hungarian Horntail." },
+      { id:"c16", difficulty:"medium",
+        ru:"Кто такой Кикимер?", en:"Who is Kreacher?",
+        answers:[{ru:"Домовой эльф семьи Блэк",en:"The Black family's house-elf",correct:true},{ru:"Гоблин из банка",en:"A bank goblin",correct:false},{ru:"Призрак",en:"A ghost",correct:false},{ru:"Кот Сириуса",en:"Sirius's cat",correct:false}],
+        cardName:"Кикимер", cardEmoji:"🧝", cardRarity:"rare",
+        funFact:"Сначала Кикимер ворчал на Гарри, а потом подружился с ним.",
+        funFactEn:"Kreacher grumbled at Harry at first, but later became his friend." },
+      // ── HARD ────────────────────────────────────────
+      { id:"c17", difficulty:"hard",
+        ru:"Кто работает в волшебном банке Гринготтс?", en:"Who works at Gringotts Wizarding Bank?",
+        answers:[{ru:"Гоблины",en:"Goblins",correct:true},{ru:"Домовые эльфы",en:"House-elves",correct:false},{ru:"Тролли",en:"Trolls",correct:false},{ru:"Великаны",en:"Giants",correct:false}],
+        cardName:"Гринготтс", cardEmoji:"🏦", cardRarity:"legendary",
+        funFact:"Глубоко под банком сейфы охранял настоящий дракон!",
+        funFactEn:"Deep under the bank, a real dragon guarded the vaults!" },
+      { id:"c18", difficulty:"hard",
+        ru:"Что больше всего любит нюхлер?", en:"What does a niffler love most?",
+        answers:[{ru:"Всё блестящее ✨",en:"Anything shiny ✨",correct:true},{ru:"Тёмные пещеры",en:"Dark caves",correct:false},{ru:"Есть бумагу",en:"Eating paper",correct:false},{ru:"Петь песни 🎵",en:"Singing songs 🎵",correct:false}],
+        cardName:"Нюхлер", cardEmoji:"🪙", cardRarity:"legendary",
+        funFact:"Хагрид показывал нюхлеров на уроке: они искали спрятанные золотые монетки.",
+        funFactEn:"Hagrid's nifflers dug up hidden gold coins in class." },
+      { id:"c19", difficulty:"hard",
+        ru:"В кого превращается боггарт?", en:"What does a boggart turn into?",
+        answers:[{ru:"В то, чего ты больше всего боишься",en:"Whatever you fear most",correct:true},{ru:"В кошку",en:"A cat",correct:false},{ru:"В облачко",en:"A cloud",correct:false},{ru:"В твоего лучшего друга",en:"Your best friend",correct:false}],
+        cardName:"Боггарт", cardEmoji:"😂", cardRarity:"legendary",
+        funFact:"Заклинание Ридикулус делает боггарта смешным!",
+        funFactEn:"The Riddikulus spell makes a boggart look funny!" },
+      { id:"c20", difficulty:"hard",
+        ru:"Какое животное — патронус Гермионы?", en:"What animal is Hermione's Patronus?",
+        answers:[{ru:"Выдра 🦦",en:"An otter 🦦",correct:true},{ru:"Кошка 🐈",en:"A cat 🐈",correct:false},{ru:"Лиса 🦊",en:"A fox 🦊",correct:false},{ru:"Лебедь 🦢",en:"A swan 🦢",correct:false}],
+        cardName:"Патронус Гермионы", cardEmoji:"🦦", cardRarity:"legendary",
+        funFact:"Выдра — любимое животное писательницы Джоан Роулинг.",
+        funFactEn:"The otter is author J.K. Rowling's favourite animal." },
+    ]
+  },
+  {
+    id: "heroes",
+    name: "Heroes & Adventures",
+    nameRu: "Герои и Приключения",
+    emoji: "⚡",
+    gradient: "linear-gradient(135deg,#7f0000 0%,#c62828 50%,#ffd54f 100%)",
+    accent: "#ffb300",
+    aiTopic: "characters and adventures from all 7 Harry Potter books",
+    questions: [
+      // ── EASY ────────────────────────────────────────
+      { id:"h1", difficulty:"easy",
+        ru:"Какой формы шрам у Гарри на лбу?", en:"What shape is Harry's scar?",
+        answers:[{ru:"Молния ⚡",en:"A lightning bolt ⚡",correct:true},{ru:"Звезда ⭐",en:"A star ⭐",correct:false},{ru:"Луна 🌙",en:"A moon 🌙",correct:false},{ru:"Сердечко ❤️",en:"A heart ❤️",correct:false}],
+        cardName:"Шрам-молния", cardEmoji:"⚡", cardRarity:"common",
+        funFact:"Шрам остался у Гарри, когда он был совсем малышом.",
+        funFactEn:"Harry got his scar when he was just a baby." },
+      { id:"h2", difficulty:"easy",
+        ru:"Как зовут лучших друзей Гарри?", en:"What are the names of Harry's best friends?",
+        answers:[{ru:"Рон и Гермиона",en:"Ron and Hermione",correct:true},{ru:"Драко и Невилл",en:"Draco and Neville",correct:false},{ru:"Фред и Джордж",en:"Fred and George",correct:false},{ru:"Дин и Симус",en:"Dean and Seamus",correct:false}],
+        cardName:"Золотое трио", cardEmoji:"🤝", cardRarity:"common",
+        funFact:"Гарри и Рон подружились с Гермионой после того, как спасли её от тролля.",
+        funFactEn:"Harry and Ron became friends with Hermione after saving her from a troll." },
+      { id:"h3", difficulty:"easy",
+        ru:"У каких родственников вырос Гарри?", en:"Which relatives did Harry grow up with?",
+        answers:[{ru:"У Дурслей",en:"The Dursleys",correct:true},{ru:"У Уизли",en:"The Weasleys",correct:false},{ru:"У Малфоев",en:"The Malfoys",correct:false},{ru:"У Блэков",en:"The Blacks",correct:false}],
+        cardName:"Тисовая улица, 4", cardEmoji:"🏠", cardRarity:"common",
+        funFact:"Сначала Гарри жил в чулане под лестницей.",
+        funFactEn:"At first Harry lived in the cupboard under the stairs." },
+      { id:"h4", difficulty:"easy",
+        ru:"Как зовут главного злого волшебника?", en:"What is the name of the main dark wizard?",
+        answers:[{ru:"Волан-де-Морт",en:"Voldemort",correct:true},{ru:"Дамблдор",en:"Dumbledore",correct:false},{ru:"Сириус Блэк",en:"Sirius Black",correct:false},{ru:"Ремус Люпин",en:"Remus Lupin",correct:false}],
+        cardName:"Тот-Кого-Нельзя-Называть", cardEmoji:"🐍", cardRarity:"common",
+        funFact:"Его так боялись, что называли «Тот-Кого-Нельзя-Называть».",
+        funFactEn:"People were so afraid they called him 'You-Know-Who'." },
+      { id:"h5", difficulty:"easy",
+        ru:"Какого цвета волосы у всех Уизли?", en:"What colour is the Weasleys' hair?",
+        answers:[{ru:"Рыжие 🧡",en:"Red 🧡",correct:true},{ru:"Чёрные",en:"Black",correct:false},{ru:"Светлые",en:"Blond",correct:false},{ru:"Синие 💙",en:"Blue 💙",correct:false}],
+        cardName:"Семья Уизли", cardEmoji:"🧡", cardRarity:"common",
+        funFact:"В семье Уизли семеро детей, и Джинни — единственная девочка.",
+        funFactEn:"There are seven Weasley children, and Ginny is the only girl." },
+      { id:"h6", difficulty:"easy",
+        ru:"Сколько всего книг о Гарри Поттере?", en:"How many Harry Potter books are there?",
+        answers:[{ru:"7",en:"7",correct:true},{ru:"5",en:"5",correct:false},{ru:"8",en:"8",correct:false},{ru:"10",en:"10",correct:false}],
+        cardName:"Семь книг", cardEmoji:"📚", cardRarity:"common",
+        funFact:"Каждая книга — это один учебный год Гарри в Хогвартсе.",
+        funFactEn:"Each book is one of Harry's years at Hogwarts." },
+      { id:"h7", difficulty:"easy",
+        ru:"Сколько лет было Гарри, когда он узнал, что он волшебник?", en:"How old was Harry when he found out he was a wizard?",
+        answers:[{ru:"11",en:"11",correct:true},{ru:"10",en:"10",correct:false},{ru:"12",en:"12",correct:false},{ru:"7",en:"7",correct:false}],
+        cardName:"Письмо из Хогвартса", cardEmoji:"✉️", cardRarity:"common",
+        funFact:"Хагрид принёс Гарри на день рождения торт с надписью «С днём рождения, Гарри».",
+        funFactEn:"Hagrid brought Harry a cake saying 'Happy Birthday Harry'." },
+      // ── MEDIUM ────────────────────────────────────────
+      { id:"h8", difficulty:"medium",
+        ru:"Кто крёстный отец Гарри?", en:"Who is Harry's godfather?",
+        answers:[{ru:"Сириус Блэк",en:"Sirius Black",correct:true},{ru:"Ремус Люпин",en:"Remus Lupin",correct:false},{ru:"Хагрид",en:"Hagrid",correct:false},{ru:"Артур Уизли",en:"Arthur Weasley",correct:false}],
+        cardName:"Сириус Блэк", cardEmoji:"🐕‍🦺", cardRarity:"rare",
+        funFact:"Сириус умеет превращаться в большую чёрную собаку.",
+        funFactEn:"Sirius can turn into a big black dog." },
+      { id:"h9", difficulty:"medium",
+        ru:"Какая фамилия у Драко?", en:"What is Draco's surname?",
+        answers:[{ru:"Малфой",en:"Malfoy",correct:true},{ru:"Блэк",en:"Black",correct:false},{ru:"Долгопупс",en:"Longbottom",correct:false},{ru:"Финниган",en:"Finnigan",correct:false}],
+        cardName:"Драко Малфой", cardEmoji:"🐍", cardRarity:"rare",
+        funFact:"Папа Драко — Люциус Малфой.",
+        funFactEn:"Draco's father is Lucius Malfoy." },
+      { id:"h10", difficulty:"medium",
+        ru:"Кто из братьев Уизли работает с драконами в Румынии?", en:"Which Weasley brother works with dragons in Romania?",
+        answers:[{ru:"Чарли",en:"Charlie",correct:true},{ru:"Билл",en:"Bill",correct:false},{ru:"Перси",en:"Percy",correct:false},{ru:"Фред",en:"Fred",correct:false}],
+        cardName:"Чарли Уизли", cardEmoji:"🐉", cardRarity:"rare",
+        funFact:"Билл работает в банке Гринготтс, а Перси — в Министерстве магии.",
+        funFactEn:"Bill works at Gringotts and Percy at the Ministry of Magic." },
+      { id:"h11", difficulty:"medium",
+        ru:"Кем играет Гарри в команде по квиддичу?", en:"What position does Harry play in Quidditch?",
+        answers:[{ru:"Ловцом",en:"Seeker",correct:true},{ru:"Вратарём",en:"Keeper",correct:false},{ru:"Охотником",en:"Chaser",correct:false},{ru:"Загонщиком",en:"Beater",correct:false}],
+        cardName:"Ловец", cardEmoji:"🏆", cardRarity:"rare",
+        funFact:"Гарри — самый молодой ловец в Хогвартсе за сто лет.",
+        funFactEn:"Harry was the youngest Seeker at Hogwarts in a century." },
+      { id:"h12", difficulty:"medium",
+        ru:"На каком факультете учится Луна Лавгуд?", en:"Which house is Luna Lovegood in?",
+        answers:[{ru:"Когтевран",en:"Ravenclaw",correct:true},{ru:"Гриффиндор",en:"Gryffindor",correct:false},{ru:"Пуффендуй",en:"Hufflepuff",correct:false},{ru:"Слизерин",en:"Slytherin",correct:false}],
+        cardName:"Луна Лавгуд", cardEmoji:"🌙", cardRarity:"rare",
+        funFact:"Луна носит серёжки-редиски и верит в морщерогих кизляков.",
+        funFactEn:"Luna wears radish earrings and believes in Crumple-Horned Snorkacks." },
+      { id:"h13", difficulty:"medium",
+        ru:"Какой учитель Защиты от тёмных искусств был оборотнем?", en:"Which Defence Against the Dark Arts teacher was a werewolf?",
+        answers:[{ru:"Ремус Люпин",en:"Remus Lupin",correct:true},{ru:"Златопуст Локонс",en:"Gilderoy Lockhart",correct:false},{ru:"Квиринус Квиррелл",en:"Quirinus Quirrell",correct:false},{ru:"Грозный Глаз Грюм",en:"Mad-Eye Moody",correct:false}],
+        cardName:"Профессор Люпин", cardEmoji:"🐺", cardRarity:"rare",
+        funFact:"Люпин научил Гарри вызывать патронуса.",
+        funFactEn:"Lupin taught Harry how to cast a Patronus." },
+      { id:"h14", difficulty:"medium",
+        ru:"Где Гарри купил свою первую волшебную палочку?", en:"Where did Harry buy his first wand?",
+        answers:[{ru:"У Олливандера",en:"At Ollivanders",correct:true},{ru:"В «Сладком королевстве»",en:"At Honeydukes",correct:false},{ru:"В банке Гринготтс",en:"At Gringotts",correct:false},{ru:"В «Дырявом котле»",en:"At the Leaky Cauldron",correct:false}],
+        cardName:"Лавка Олливандера", cardEmoji:"🪄", cardRarity:"rare",
+        funFact:"Лавка Олливандера находится в Косом переулке.",
+        funFactEn:"Ollivanders is on Diagon Alley." },
+      { id:"h15", difficulty:"medium",
+        ru:"Кого Гарри спасал со дна озера во втором испытании Турнира?", en:"Who did Harry rescue from the lake in the second task?",
+        answers:[{ru:"Рона",en:"Ron",correct:true},{ru:"Гермиону",en:"Hermione",correct:false},{ru:"Джинни",en:"Ginny",correct:false},{ru:"Невилла",en:"Neville",correct:false}],
+        cardName:"Второе испытание", cardEmoji:"🧜‍♀️", cardRarity:"rare",
+        funFact:"Гарри спас ещё и маленькую сестрёнку Флёр!",
+        funFactEn:"Harry also rescued Fleur's little sister!" },
+      { id:"h16", difficulty:"medium",
+        ru:"На ком женился Гарри, когда вырос?", en:"Who did Harry marry when he grew up?",
+        answers:[{ru:"На Джинни Уизли",en:"Ginny Weasley",correct:true},{ru:"На Гермионе",en:"Hermione",correct:false},{ru:"На Чжоу Чанг",en:"Cho Chang",correct:false},{ru:"На Луне Лавгуд",en:"Luna Lovegood",correct:false}],
+        cardName:"Гарри и Джинни", cardEmoji:"💍", cardRarity:"rare",
+        funFact:"Их детей зовут Джеймс, Альбус и Лили.",
+        funFactEn:"Their children are called James, Albus and Lily." },
+      // ── HARD ────────────────────────────────────────
+      { id:"h17", difficulty:"hard",
+        ru:"Как зовут младшего сына Гарри?", en:"What is the name of Harry's younger son?",
+        answers:[{ru:"Альбус Северус",en:"Albus Severus",correct:true},{ru:"Джеймс Сириус",en:"James Sirius",correct:false},{ru:"Ремус Артур",en:"Remus Arthur",correct:false},{ru:"Фред Джордж",en:"Fred George",correct:false}],
+        cardName:"Альбус Северус", cardEmoji:"👦", cardRarity:"legendary",
+        funFact:"Его назвали в честь двух директоров Хогвартса.",
+        funFactEn:"He was named after two Hogwarts headmasters." },
+      { id:"h18", difficulty:"hard",
+        ru:"В каком турнире Гарри участвовал в четвёртой книге?", en:"Which tournament did Harry take part in in the fourth book?",
+        answers:[{ru:"Турнир Трёх Волшебников",en:"The Triwizard Tournament",correct:true},{ru:"Чемпионат мира по квиддичу",en:"The Quidditch World Cup",correct:false},{ru:"Дуэльный клуб",en:"The Duelling Club",correct:false},{ru:"Кубок школ",en:"The Schools Cup",correct:false}],
+        cardName:"Кубок Огня", cardEmoji:"🔥", cardRarity:"legendary",
+        funFact:"Имена участников выбрал Кубок Огня.",
+        funFactEn:"The Goblet of Fire chose the champions." },
+      { id:"h19", difficulty:"hard",
+        ru:"Какой предмет Гарри уничтожил клыком василиска во второй книге?", en:"What did Harry destroy with a basilisk fang in the second book?",
+        answers:[{ru:"Дневник Тома Реддла 📓",en:"Tom Riddle's diary 📓",correct:true},{ru:"Медальон",en:"A locket",correct:false},{ru:"Кольцо 💍",en:"A ring 💍",correct:false},{ru:"Чашу 🏆",en:"A cup 🏆",correct:false}],
+        cardName:"Дневник Реддла", cardEmoji:"📓", cardRarity:"legendary",
+        funFact:"Так Гарри спас Джинни в Тайной комнате.",
+        funFactEn:"That's how Harry saved Ginny in the Chamber of Secrets." },
+      { id:"h20", difficulty:"hard",
+        ru:"Что было спрятано в снитче, который Дамблдор оставил Гарри?", en:"What was hidden inside the Snitch Dumbledore left Harry?",
+        answers:[{ru:"Воскрешающий камень",en:"The Resurrection Stone",correct:true},{ru:"Ключ от сейфа",en:"A vault key",correct:false},{ru:"Письмо",en:"A letter",correct:false},{ru:"Палочка",en:"A wand",correct:false}],
+        cardName:"Последний снитч", cardEmoji:"✨", cardRarity:"legendary",
+        funFact:"Снитч открылся только в самом конце, как и обещала надпись на нём.",
+        funFactEn:"The Snitch opened only at the very end, just as its message said." },
+    ]
+  },
 ];
 
 /* ============================================================
@@ -384,6 +796,9 @@ const WORLDS = [
 
 const CONFIG = {
   points: { easy: 5, medium: 10, hard: 15 },
+  tryStar: 1,                                   // утешительная звёздочка за неправильный ответ
+  round: { easy: 4, medium: 4, hard: 2 },       // сколько вопросов каждого уровня в одном раунде (идут по порядку: лёгкие → сложные)
+  pet: { defaultName: "Коржик", breed: "корги" },
   rarity: {
     common:    { label:"Обычная",      color:"#aaa",    glow:"#aaa" },
     rare:      { label:"Редкая",       color:"#4fc3f7", glow:"#4fc3f7" },
@@ -391,22 +806,66 @@ const CONFIG = {
   },
   diffLabels: { easy:"Легко / Easy", medium:"Средне / Medium", hard:"Сложно / Hard" },
   diffColors: { easy:"#52b788", medium:"#f4a261", hard:"#e63946" },
-  categoryLabels: {
-    hair:      { ru:"Волосы",    en:"Hair" },
-    clothes:   { ru:"Одежда",   en:"Clothes" },
-    accessory: { ru:"Аксессуары", en:"Accessories" },
+  tabs: {
+    outfit: { ru:"Наряды",     en:"Outfits", emoji:"🎀" },
+    magic:  { ru:"Волшебство", en:"Magic",   emoji:"🪄" },
+    room:   { ru:"Комната",    en:"Room",    emoji:"🏠" },
   },
 };
 
+/* ── SHOP: вещи для собачки и её комнаты ──────────────────────
+   tab   — вкладка магазина (outfit / magic / room)
+   slot  — место: в одном слоте может быть надета только одна вещь
+   z     — слой: меньше 50 = за собачкой, больше 50 = поверх неё
+   svg   — картинка в сцене 400×300 (собачка сидит в центре, x≈200)
+   {INITIAL} в svg заменяется первой буквой имени собачки
+   ───────────────────────────────────────────────────────────── */
 const SHOP_ITEMS = [
-  { id:"hair_twin",    category:"hair",      cost:10, nameRu:"Хвостики",         name:"Twin Tails",      emoji:"🎀", color:"#ff9de2" },
-  { id:"hair_crown",   category:"hair",      cost:20, nameRu:"Корона",           name:"Princess Crown",  emoji:"👑", color:"#ffd700" },
-  { id:"hair_flowers", category:"hair",      cost:15, nameRu:"Цветы в волосах", name:"Flower Hair",     emoji:"🌸", color:"#f48fb1" },
-  { id:"dress_pink",   category:"clothes",   cost:15, nameRu:"Розовое платье",  name:"Pink Dress",      emoji:"👗", color:"#f48fb1" },
-  { id:"dress_magic",  category:"clothes",   cost:25, nameRu:"Магическое платье",name:"Magic Gown",     emoji:"✨", color:"#ce93d8" },
-  { id:"dress_kpop",   category:"clothes",   cost:20, nameRu:"К-поп образ",     name:"K-pop Outfit",    emoji:"🎤", color:"#80deea" },
-  { id:"acc_wand",     category:"accessory", cost:10, nameRu:"Волшебная палочка",name:"Magic Wand",     emoji:"🪄", color:"#fff176" },
-  { id:"acc_wings",    category:"accessory", cost:30, nameRu:"Крылья феи",      name:"Fairy Wings",     emoji:"🦋", color:"#b3e5fc" },
+  // ── Наряды ──
+  { id:"bow", tab:"outfit", slot:"head", z:80, cost:10, nameRu:"Розовый бантик", name:"Pink Bow", emoji:"🎀",
+    svg:`<polygon points="200,118 176,104 178,132" fill="#ff6fae" stroke="#e0418a" stroke-width="2" stroke-linejoin="round"/><polygon points="200,118 224,104 222,132" fill="#ff6fae" stroke="#e0418a" stroke-width="2" stroke-linejoin="round"/><circle cx="200" cy="118" r="7" fill="#ff3d8b"/>` },
+  { id:"collar", tab:"outfit", slot:"neck", z:70, cost:15, nameRu:"Ошейник с медалькой", name:"Collar & Medal", emoji:"🏅",
+    svg:`<rect x="164" y="196" width="72" height="11" rx="5.5" fill="#1e88e5"/><circle cx="200" cy="214" r="9" fill="#ffd54f" stroke="#f9a825" stroke-width="2"/><text x="200" y="218.5" font-size="11" text-anchor="middle" fill="#c77800">★</text>` },
+  { id:"glasses", tab:"outfit", slot:"face", z:75, cost:25, nameRu:"Очки и шрам как у Гарри", name:"Harry's Glasses & Scar", emoji:"👓",
+    svg:`<circle cx="178" cy="156" r="13" fill="rgba(255,255,255,0.18)" stroke="#222" stroke-width="3"/><circle cx="222" cy="156" r="13" fill="rgba(255,255,255,0.18)" stroke="#222" stroke-width="3"/><line x1="191" y1="155" x2="209" y2="155" stroke="#222" stroke-width="3"/><line x1="165" y1="153" x2="152" y2="148" stroke="#222" stroke-width="3"/><line x1="235" y1="153" x2="248" y2="148" stroke="#222" stroke-width="3"/><polyline points="204,122 197,131 205,132 198,141" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>` },
+  { id:"scarf", tab:"outfit", slot:"neck", z:70, cost:30, nameRu:"Шарф Гриффиндора", name:"Gryffindor Scarf", emoji:"🧣",
+    svg:`<rect x="156" y="192" width="88" height="20" rx="10" fill="#b71c1c"/><rect x="174" y="192" width="9" height="20" fill="#ffc107"/><rect x="196" y="192" width="9" height="20" fill="#ffc107"/><rect x="218" y="192" width="9" height="20" fill="#ffc107"/><rect x="213" y="204" width="20" height="46" rx="4" fill="#b71c1c"/><rect x="213" y="218" width="20" height="7" fill="#ffc107"/><rect x="213" y="234" width="20" height="7" fill="#ffc107"/><path d="M215 250 v6 M219 250 v6 M223 250 v6 M227 250 v6 M231 250 v6" stroke="#ffc107" stroke-width="2"/>` },
+  { id:"hat", tab:"outfit", slot:"head", z:80, cost:35, nameRu:"Шляпа волшебника", name:"Wizard Hat", emoji:"🎩",
+    svg:`<path d="M158 124 L196 44 Q204 36 210 46 L242 124 Z" fill="#4a2c8a"/><ellipse cx="200" cy="124" rx="54" ry="10" fill="#3b2270"/><text x="203" y="102" font-size="16" text-anchor="middle" fill="#ffd54f">★</text><text x="188" y="80" font-size="10" text-anchor="middle" fill="#fff59d">✦</text><text x="220" y="116" font-size="9" text-anchor="middle" fill="#fff59d">✦</text>` },
+  { id:"sweater", tab:"outfit", slot:"body", z:60, cost:40, nameRu:"Свитер от миссис Уизли", name:"Weasley Sweater", emoji:"🧶",
+    svg:`<path d="M152 214 Q200 196 248 214 L254 262 Q200 276 146 262 Z" fill="#9c2a4a"/><path d="M152 214 Q200 196 248 214" fill="none" stroke="#7a1f39" stroke-width="5"/><text x="200" y="252" font-size="30" font-family="Fredoka One, cursive" text-anchor="middle" fill="#ffd54f">{INITIAL}</text>` },
+  { id:"robe", tab:"outfit", slot:"body", z:60, cost:45, nameRu:"Мантия Хогвартса", name:"Hogwarts Robe", emoji:"🧙",
+    svg:`<path d="M162 200 Q126 232 134 282 L170 282 Q164 240 180 206 Z" fill="#1b1b2f"/><path d="M238 200 Q274 232 266 282 L230 282 Q236 240 220 206 Z" fill="#1b1b2f"/><path d="M162 200 Q200 214 238 200 L232 212 Q200 224 168 212 Z" fill="#b71c1c"/><circle cx="200" cy="216" r="6" fill="#ffc107"/>` },
+  { id:"crown", tab:"outfit", slot:"head", z:80, cost:50, nameRu:"Корона принцессы", name:"Princess Crown", emoji:"👑",
+    svg:`<polygon points="168,124 170,94 186,110 200,86 214,110 230,94 232,124" fill="#ffd54f" stroke="#f9a825" stroke-width="2.5" stroke-linejoin="round"/><circle cx="186" cy="116" r="4" fill="#ff4081"/><circle cx="200" cy="112" r="5" fill="#00e5ff"/><circle cx="214" cy="116" r="4" fill="#ff4081"/>` },
+
+  // ── Волшебство ──
+  { id:"wand", tab:"magic", slot:"wand", z:85, cost:20, nameRu:"Волшебная палочка", name:"Magic Wand", emoji:"🪄",
+    svg:`<line x1="222" y1="270" x2="276" y2="214" stroke="#6d4c41" stroke-width="7" stroke-linecap="round"/><line x1="222" y1="270" x2="234" y2="258" stroke="#3e2723" stroke-width="8" stroke-linecap="round"/><text x="282" y="214" font-size="22" text-anchor="middle" fill="#fff176">✦</text><text x="296" y="198" font-size="11" text-anchor="middle" fill="#fff9c4">✦</text><text x="270" y="196" font-size="9" text-anchor="middle" fill="#fff9c4">✦</text>` },
+  { id:"book", tab:"magic", slot:"book", z:60, cost:25, nameRu:"Книга заклинаний", name:"Spell Book", emoji:"📖",
+    svg:`<rect x="38" y="258" width="48" height="32" rx="3" fill="#6a1b9a"/><rect x="42" y="260" width="44" height="26" rx="2" fill="#fff8e1"/><rect x="38" y="258" width="44" height="28" rx="3" fill="#7b1fa2"/><text x="60" y="279" font-size="15" text-anchor="middle" fill="#ffd54f">★</text>` },
+  { id:"snitch", tab:"magic", slot:"snitch", z:90, cost:40, nameRu:"Золотой снитч", name:"Golden Snitch", emoji:"✨",
+    svg:`<ellipse cx="270" cy="112" rx="18" ry="7" fill="#fff" opacity="0.85" transform="rotate(-20 270 112)"/><ellipse cx="314" cy="112" rx="18" ry="7" fill="#fff" opacity="0.85" transform="rotate(20 314 112)"/><circle cx="292" cy="118" r="10" fill="#ffca28" stroke="#f9a825" stroke-width="2"/>` },
+  { id:"broom", tab:"magic", slot:"broom", z:40, cost:50, nameRu:"Метла «Нимбус»", name:"Nimbus Broom", emoji:"🧹",
+    svg:`<line x1="78" y1="228" x2="352" y2="190" stroke="#8d6e63" stroke-width="8" stroke-linecap="round"/><polygon points="84,214 42,204 30,248 76,248 90,234" fill="#d4a017"/><line x1="82" y1="216" x2="88" y2="236" stroke="#5d4037" stroke-width="4"/>` },
+
+  // ── Комната ──
+  { id:"ball", tab:"room", slot:"ball", z:62, cost:10, nameRu:"Мячик", name:"Ball", emoji:"🎾",
+    svg:`<circle cx="118" cy="284" r="11" fill="#c6ff00" stroke="#9ccc00" stroke-width="2"/><path d="M108 280 Q118 286 128 280" stroke="#fff" stroke-width="2" fill="none"/>` },
+  { id:"bowl", tab:"room", slot:"bowl", z:62, cost:15, nameRu:"Миска с косточкой", name:"Bowl & Bone", emoji:"🦴",
+    svg:`<path d="M300 268 L360 268 L352 290 L308 290 Z" fill="#ef5350"/><ellipse cx="330" cy="268" rx="30" ry="6" fill="#c62828"/><rect x="318" y="256" width="26" height="7" rx="3.5" fill="#fff8e1"/><circle cx="318" cy="256" r="4.5" fill="#fff8e1"/><circle cx="318" cy="263" r="4.5" fill="#fff8e1"/><circle cx="344" cy="256" r="4.5" fill="#fff8e1"/><circle cx="344" cy="263" r="4.5" fill="#fff8e1"/>` },
+  { id:"bed", tab:"room", slot:"bed", z:20, cost:20, nameRu:"Мягкая лежанка", name:"Cosy Bed", emoji:"🛏️",
+    svg:`<ellipse cx="200" cy="280" rx="96" ry="20" fill="#5e35b1"/><ellipse cx="200" cy="276" rx="82" ry="14" fill="#9575cd"/>` },
+  { id:"rug", tab:"room", slot:"rug", z:15, cost:30, nameRu:"Ковёр Гриффиндора", name:"Gryffindor Rug", emoji:"🟥",
+    svg:`<ellipse cx="200" cy="278" rx="150" ry="20" fill="#b71c1c" stroke="#ffc107" stroke-width="4"/>` },
+  { id:"window", tab:"room", slot:"window", z:5, cost:35, nameRu:"Окно со звёздами", name:"Starry Window", emoji:"🌙",
+    svg:`<rect x="282" y="28" width="92" height="100" rx="8" fill="#1a237e" stroke="#8d6e63" stroke-width="7"/><circle cx="350" cy="56" r="12" fill="#fff9c4"/><circle cx="356" cy="52" r="11" fill="#1a237e"/><text x="304" y="60" font-size="10" fill="#fff">✦</text><text x="330" y="104" font-size="8" fill="#fff">✦</text><text x="296" y="112" font-size="12" fill="#fff59d">★</text><line x1="328" y1="28" x2="328" y2="128" stroke="#8d6e63" stroke-width="5"/><line x1="282" y1="78" x2="374" y2="78" stroke="#8d6e63" stroke-width="5"/>` },
+  { id:"owl", tab:"room", slot:"owl", z:6, cost:40, nameRu:"Сова Букля на полочке", name:"Hedwig on a Shelf", emoji:"🦉",
+    svg:`<rect x="22" y="72" width="80" height="7" rx="3" fill="#6d4c41"/><ellipse cx="62" cy="54" rx="15" ry="19" fill="#fafafa"/><circle cx="56" cy="48" r="5" fill="#ffca28"/><circle cx="68" cy="48" r="5" fill="#ffca28"/><circle cx="56" cy="48" r="2.2" fill="#222"/><circle cx="68" cy="48" r="2.2" fill="#222"/><polygon points="62,52 59,57 65,57" fill="#5d4037"/><path d="M52 62 l3 2 M60 64 l3 2 M68 62 l3 2" stroke="#9e9e9e" stroke-width="1.5"/>` },
+  { id:"wall", tab:"room", slot:"wall", z:1, cost:45, nameRu:"Обои Гриффиндора", name:"Gryffindor Wallpaper", emoji:"🦁",
+    svg:`<rect x="0" y="0" width="400" height="205" fill="#7b1e1e"/><g fill="#ffc107" opacity="0.18"><rect x="20" y="0" width="14" height="205"/><rect x="80" y="0" width="14" height="205"/><rect x="140" y="0" width="14" height="205"/><rect x="200" y="0" width="14" height="205"/><rect x="260" y="0" width="14" height="205"/><rect x="320" y="0" width="14" height="205"/><rect x="380" y="0" width="14" height="205"/></g>` },
+  { id:"fire", tab:"room", slot:"fire", z:5, cost:50, nameRu:"Камин", name:"Fireplace", emoji:"🔥",
+    svg:`<rect x="14" y="110" width="96" height="98" rx="4" fill="#8d6e63"/><rect x="8" y="104" width="108" height="12" rx="3" fill="#6d4c41"/><rect x="30" y="140" width="64" height="68" rx="30" fill="#2b1a12"/><path d="M44 206 Q40 180 54 168 Q52 184 62 176 Q60 160 72 152 Q72 172 82 178 Q90 190 80 206 Z" fill="#ff7043"/><path d="M54 206 Q52 190 62 184 Q64 194 70 190 Q74 198 70 206 Z" fill="#ffd54f"/>` },
 ];
 
 /* ============================================================
@@ -419,39 +878,64 @@ const S = {
   get(k){ try{const v=localStorage.getItem(k);return v?JSON.parse(v):null}catch{return null} },
   set(k,v){ try{localStorage.setItem(k,JSON.stringify(v))}catch{} },
 };
-const KEYS = { cards:"mq-cards", stars:"mq-stars", wardrobe:"mq-wardrobe", equipped:"mq-equipped" };
+const KEYS = {
+  cards:"mq-cards", stars:"mq-stars",
+  petName:"mq-pet-name", petItems:"mq-pet-items", petEquipped:"mq-pet-equipped",
+  apiKey:"mq-api-key", migrated:"mq-migrated-v2",
+  legacyWardrobe:"mq-wardrobe", legacyEquipped:"mq-equipped",
+};
+
+// ── One-time migration: refund stars spent on the old doll ──
+(function migrate(){
+  if(S.get(KEYS.migrated)) return;
+  const legacyCosts={hair_twin:10,hair_crown:20,hair_flowers:15,dress_pink:15,dress_magic:25,dress_kpop:20,acc_wand:10,acc_wings:30};
+  const old=S.get(KEYS.legacyWardrobe)||[];
+  const refund=old.reduce((s,id)=>s+(legacyCosts[id]||0),0);
+  if(refund>0) S.set(KEYS.stars,(S.get(KEYS.stars)||0)+refund);
+  // старые карточки из удалённого мира K-Pop остаются в коллекции, но рисуются нейтрально
+  S.set(KEYS.migrated,{date:new Date().toISOString(),refund});
+})();
+
+// ── API key: from link (#key=...) → saved in this browser ──
+let SESSION_KEY = "";
+function readKeyFromLink(){
+  const m=location.hash.match(/key=([^&]+)/);
+  if(m){
+    S.set(KEYS.apiKey,decodeURIComponent(m[1]).trim());
+    try{ history.replaceState(null,'',location.pathname+location.search); }catch{}
+  }
+  SESSION_KEY = S.get(KEYS.apiKey)||"";
+}
+readKeyFromLink();
+window.addEventListener('hashchange',readKeyFromLink);   // ссылку открыли, когда игра уже была открыта
 
 // ── State ─────────────────────────────────────────────────────
 const state = {
   screen:"welcome",
   worldId:null,
+  round:[],
   qIndex:0,
   score:0,
   lifelineUsed:false,
   earnedCards:[],
-  feedbackQ:null,
-  lastCorrect:false,
-  lastPts:0,
   allCards: S.get(KEYS.cards)||[],
   stars: S.get(KEYS.stars)||0,
-  wardrobe: S.get(KEYS.wardrobe)||[],
-  equipped: S.get(KEYS.equipped)||{hair:null,clothes:null,accessory:null},
-  dressCat:"hair",
+  items: S.get(KEYS.petItems)||[],
+  equipped: S.get(KEYS.petEquipped)||{},
+  petName: S.get(KEYS.petName)||"",
+  shopTab:"outfit",
   shuffledAnswers:[],
-  showFeedback:false,
-  showAskDad:false,
 };
 
 function saveState(){
   S.set(KEYS.cards,state.allCards);
   S.set(KEYS.stars,state.stars);
-  S.set(KEYS.wardrobe,state.wardrobe);
-  S.set(KEYS.equipped,state.equipped);
+  S.set(KEYS.petItems,state.items);
+  S.set(KEYS.petEquipped,state.equipped);
+  S.set(KEYS.petName,state.petName);
 }
 
 // ── API ───────────────────────────────────────────────────────
-let SESSION_KEY = "";
-
 async function callClaude(prompt, maxTokens=200){
   if(!SESSION_KEY) throw new Error("API ключ не введён");
   const r = await fetch("https://api.anthropic.com/v1/messages",{
@@ -465,87 +949,95 @@ async function callClaude(prompt, maxTokens=200){
   if(!d.content || !d.content[0]) throw new Error('Empty response from API');
   return d.content[0].text.trim();
 }
+function parseJSON(text){ return JSON.parse(text.replace(/```json|```/g,"").trim()); }
 
-async function genCardDesc(cardName, worldId){
+// Only used for AI-made questions that have no fun fact yet
+async function genFunFact(q){
   try{
-    const wn={animals:"Мир животных",hogwarts:"Хогвартс",huntrix:"K-Pop охотники на демонов"};
-    return await callClaude(`Напиши одно предложение для коллекционной карточки "${cardName}" из мира "${wn[worldId]||worldId}". Для девочки 8 лет, весело и волшебно. До 20 слов. Без кавычек.`,120);
-  }catch{return "Волшебная коллекционная карточка!";}
+    return parseJSON(await callClaude(`Ребёнок 7 лет правильно ответил на вопрос викторины: "${q.ru}" (ответ: "${q.answers.find(a=>a.correct).ru}"). Верни ТОЛЬКО JSON без markdown: {"funFact":"интересный факт по-русски до 18 слов","funFactEn":"same fact in English under 18 words"}`,300));
+  }catch{ return {funFact:"",funFactEn:""}; }
 }
 
-async function genAnswerImage(prompt){
-  try{
-    const text = await callClaude(`Ребёнок только что правильно ответил на вопрос викторины. Опиши волшебную красочную иллюстрацию: "${prompt}". Верни ТОЛЬКО JSON (без markdown): {"scene":"2-3 предложения описания картинки","emoji":"3-5 тематических эмодзи","funFact":"интересный факт до 15 слов","funFactEn":"same fact in English under 15 words"}`,500);
-    return JSON.parse(text.replace(/```json|```/g,"").trim());
-  }catch{return{scene:"",emoji:"✨🌟💫",funFact:"Удивительно!",funFactEn:"Amazing!"};}
+// Prompt shared by admin + "more questions" button
+function questionPrompt(world, n, levels, existing){
+  return `Generate ${n} NEW quiz questions about "${world.aiTopic||world.name}" for a 7-year-old girl who loves this topic${world.id!=='animals'?' and has read all 7 Harry Potter books':''}. Difficulty: ${levels}. Facts must be 100% correct${world.id!=='animals'?' and come from the books':''}. Each question is bilingual: Russian (use the standard Russian Rosmen translation names, e.g. Гриффиндор, Букля, Снейп) and English. Do not repeat these existing questions: ${existing}.
+Return ONLY a JSON array (no markdown) of objects with this exact shape:
+[{"id":"ai1","difficulty":"easy","ru":"Вопрос","en":"Question","answers":[{"ru":"Рус","en":"Eng","correct":true},{"ru":"Рус","en":"Eng","correct":false},{"ru":"Рус","en":"Eng","correct":false},{"ru":"Рус","en":"Eng","correct":false}],"cardName":"Название карточки по-русски","cardEmoji":"🌟","cardRarity":"common","funFact":"интересный факт по-русски до 18 слов","funFactEn":"fun fact in English under 18 words"}]
+Rarity: common for easy, rare for medium, legendary for hard. Exactly 4 answers, exactly 1 correct.`;
 }
 
-// ── SVG Puppet ────────────────────────────────────────────────
-function puppetSVG(equipped, size=200){
-  const e = equipped||{};
-  const hairSVG = {
-    hair_twin:`<ellipse cx="160" cy="82" rx="52" ry="48" fill="#e91e8c"/><rect x="108" y="100" width="24" height="80" rx="12" fill="#e91e8c"/><rect x="168" y="100" width="24" height="80" rx="12" fill="#e91e8c"/><circle cx="112" cy="100" r="8" fill="#ff69b4"/><circle cx="188" cy="100" r="8" fill="#ff69b4"/>`,
-    hair_crown:`<ellipse cx="160" cy="82" rx="52" ry="48" fill="#c2185b"/><polygon points="120,72 130,50 145,68 160,44 175,68 190,50 200,72" fill="#ffd700" stroke="#ff8c00" stroke-width="1.5"/><circle cx="145" cy="58" r="4" fill="#ff4081"/><circle cx="160" cy="50" r="4" fill="#00e5ff"/><circle cx="175" cy="58" r="4" fill="#ff4081"/>`,
-    hair_flowers:`<ellipse cx="160" cy="85" rx="52" ry="50" fill="#7b1fa2"/><circle cx="118" cy="78" r="10" fill="#ff80ab"/><circle cx="114" cy="72" r="6" fill="#ffeb3b"/><circle cx="202" cy="78" r="10" fill="#ff80ab"/><circle cx="206" cy="72" r="6" fill="#ffeb3b"/><circle cx="132" cy="68" r="8" fill="#f48fb1"/><circle cx="188" cy="68" r="8" fill="#f48fb1"/>`,
-  };
-  const clothesSVG = {
-    dress_pink:`<polygon points="135,178 125,260 160,270 195,260 185,178 170,190 150,190" fill="#f48fb1"/><polygon points="125,260 110,310 160,320 210,310 195,260 160,270" fill="#f8bbd0"/><rect x="137" y="175" width="14" height="20" rx="4" fill="#f06292"/><rect x="169" y="175" width="14" height="20" rx="4" fill="#f06292"/>`,
-    dress_magic:`<polygon points="135,178 120,265 160,278 200,265 185,178 170,192 150,192" fill="#7b1fa2"/><polygon points="120,265 105,315 160,328 215,315 200,265 160,278" fill="#4a148c"/><circle cx="148" cy="200" r="3" fill="#ffd700"/><circle cx="163" cy="210" r="3" fill="#00e5ff"/><circle cx="172" cy="198" r="3" fill="#ff4081"/><circle cx="155" cy="222" r="3" fill="#ffd700"/><rect x="137" y="175" width="14" height="20" rx="4" fill="#6a1b9a"/><rect x="169" y="175" width="14" height="20" rx="4" fill="#6a1b9a"/>`,
-    dress_kpop:`<rect x="132" y="175" width="56" height="65" rx="8" fill="#00bcd4"/><rect x="132" y="175" width="56" height="65" rx="8" fill="none" stroke="#ff4081" stroke-width="3"/><rect x="150" y="178" width="20" height="4" rx="2" fill="#ff4081"/><polygon points="135,240 120,305 160,315 200,305 185,240" fill="#0097a7"/><rect x="137" y="175" width="14" height="20" rx="4" fill="#006064"/><rect x="169" y="175" width="14" height="20" rx="4" fill="#006064"/>`,
-  };
-  const accSVGBehind = {
-    acc_wings:`<ellipse cx="108" cy="195" rx="38" ry="22" fill="#b3e5fc" opacity="0.7" transform="rotate(-30 108 195)"/><ellipse cx="212" cy="195" rx="38" ry="22" fill="#b3e5fc" opacity="0.7" transform="rotate(30 212 195)"/><ellipse cx="104" cy="215" rx="22" ry="14" fill="#e1f5fe" opacity="0.6" transform="rotate(-20 104 215)"/><ellipse cx="216" cy="215" rx="22" ry="14" fill="#e1f5fe" opacity="0.6" transform="rotate(20 216 215)"/><ellipse cx="108" cy="195" rx="38" ry="22" fill="none" stroke="#4fc3f7" stroke-width="1.5" transform="rotate(-30 108 195)"/><ellipse cx="212" cy="195" rx="38" ry="22" fill="none" stroke="#4fc3f7" stroke-width="1.5" transform="rotate(30 212 195)"/>`,
-  };
-  const accSVGFront = {
-    acc_wand:`<line x1="215" y1="200" x2="235" y2="270" stroke="#5d4037" stroke-width="5" stroke-linecap="round"/><polygon points="215,200 207,188 220,185 228,196" fill="#ffd700"/><circle cx="215" cy="198" r="6" fill="#fff9c4" opacity="0.9"/>`,
-  };
-  const defaultHair = `<ellipse cx="160" cy="85" rx="52" ry="50" fill="#3d1a78"/><ellipse cx="160" cy="72" rx="40" ry="20" fill="#4a1f8c"/>`;
+// ── Pet: corgi + room scene (viewBox 400×300) ────────────────
+function corgiBody(){
+  const o="#e8913a", w="#fff8ef", d="#2b1a12";
+  return `
+  <ellipse cx="258" cy="250" rx="16" ry="12" fill="${o}"/>
+  <ellipse cx="150" cy="262" rx="24" ry="17" fill="${o}"/>
+  <ellipse cx="250" cy="262" rx="24" ry="17" fill="${o}"/>
+  <ellipse cx="200" cy="238" rx="58" ry="42" fill="${o}"/>
+  <ellipse cx="200" cy="234" rx="32" ry="40" fill="${w}"/>
+  <ellipse cx="140" cy="277" rx="15" ry="7" fill="${w}"/>
+  <ellipse cx="260" cy="277" rx="15" ry="7" fill="${w}"/>
+  <rect x="175" y="240" width="19" height="36" rx="9.5" fill="${w}"/>
+  <rect x="206" y="240" width="19" height="36" rx="9.5" fill="${w}"/>
+  <ellipse cx="184.5" cy="277" rx="12" ry="6.5" fill="${w}"/>
+  <ellipse cx="215.5" cy="277" rx="12" ry="6.5" fill="${w}"/>
+  <polygon points="153,150 146,84 194,124" fill="${o}" stroke="${o}" stroke-width="10" stroke-linejoin="round"/>
+  <polygon points="247,150 254,84 206,124" fill="${o}" stroke="${o}" stroke-width="10" stroke-linejoin="round"/>
+  <polygon points="160,138 156,100 184,124" fill="#f7b6b6" stroke="#f7b6b6" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="240,138 244,100 216,124" fill="#f7b6b6" stroke="#f7b6b6" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="200" cy="162" rx="53" ry="44" fill="${o}"/>
+  <path d="M200 120 C191 132 187 150 185 168 L215 168 C213 150 209 132 200 120 Z" fill="${w}"/>
+  <ellipse cx="200" cy="180" rx="31" ry="22" fill="${w}"/>
+  <ellipse cx="164" cy="176" rx="9" ry="5" fill="#ffb3b3" opacity="0.65"/>
+  <ellipse cx="236" cy="176" rx="9" ry="5" fill="#ffb3b3" opacity="0.65"/>
+  <circle cx="178" cy="156" r="7.5" fill="${d}"/>
+  <circle cx="222" cy="156" r="7.5" fill="${d}"/>
+  <circle cx="180.5" cy="153.5" r="2.6" fill="#fff"/>
+  <circle cx="224.5" cy="153.5" r="2.6" fill="#fff"/>
+  <ellipse cx="200" cy="171" rx="8.5" ry="6" fill="${d}"/>
+  <ellipse cx="200" cy="191" rx="6.5" ry="7.5" fill="#ff8fa3"/>
+  <path d="M200 177 Q200 185 191 187 M200 177 Q200 185 209 187" stroke="${d}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+}
 
-  return `<svg width="${size}" height="${size}" viewBox="0 0 320 320" style="overflow:visible;filter:drop-shadow(0 8px 24px rgba(255,150,220,0.3))">
-  <defs>
-    <radialGradient id="sg" cx="40%" cy="35%" r="60%"><stop offset="0%" stop-color="#ffe0c8"/><stop offset="100%" stop-color="#ffcba4"/></radialGradient>
-  </defs>
-  ${e.accessory==='acc_wings'?accSVGBehind.acc_wings:''}
-  ${clothesSVG[e.clothes]||''}
-  <rect x="150" y="155" width="20" height="30" rx="8" fill="url(#sg)"/>
-  ${!e.clothes?'<rect x="132" y="175" width="56" height="80" rx="12" fill="#ffd6b8"/>':""}
-  <rect x="108" y="178" width="22" height="60" rx="11" fill="url(#sg)"/>
-  <rect x="190" y="178" width="22" height="60" rx="11" fill="url(#sg)"/>
-  <circle cx="119" cy="242" r="10" fill="url(#sg)"/>
-  <circle cx="201" cy="242" r="10" fill="url(#sg)"/>
-  <rect x="138" y="255" width="22" height="55" rx="11" fill="#c2a2e8"/>
-  <rect x="160" y="255" width="22" height="55" rx="11" fill="#b090d8"/>
-  <ellipse cx="149" cy="312" rx="14" ry="7" fill="#e91e8c"/>
-  <ellipse cx="171" cy="312" rx="14" ry="7" fill="#e91e8c"/>
-  ${hairSVG[e.hair]||defaultHair}
-  <ellipse cx="160" cy="118" rx="44" ry="48" fill="url(#sg)"/>
-  <ellipse cx="144" cy="112" rx="9" ry="11" fill="#1a0a3d"/>
-  <ellipse cx="176" cy="112" rx="9" ry="11" fill="#1a0a3d"/>
-  <ellipse cx="144" cy="110" rx="6" ry="8" fill="#7c4dff"/>
-  <ellipse cx="176" cy="110" rx="6" ry="8" fill="#7c4dff"/>
-  <circle cx="147" cy="108" r="2.5" fill="white"/>
-  <circle cx="179" cy="108" r="2.5" fill="white"/>
-  <path d="M135 104 Q137 100 139 103" stroke="#1a0a3d" stroke-width="1.5" fill="none"/>
-  <path d="M167 104 Q169 100 171 103" stroke="#1a0a3d" stroke-width="1.5" fill="none"/>
-  <path d="M136 100 Q144 95 152 99" stroke="#3d1a78" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <path d="M168 99 Q176 95 184 100" stroke="#3d1a78" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <path d="M158 122 Q160 126 162 122" stroke="#e8a882" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-  <path d="M150 134 Q160 142 170 134" stroke="#e91e8c" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <ellipse cx="138" cy="128" rx="10" ry="6" fill="#ffb3c6" opacity="0.5"/>
-  <ellipse cx="182" cy="128" rx="10" ry="6" fill="#ffb3c6" opacity="0.5"/>
-  <ellipse cx="116" cy="120" rx="7" ry="9" fill="url(#sg)"/>
-  <ellipse cx="204" cy="120" rx="7" ry="9" fill="url(#sg)"/>
-  ${accSVGFront[e.accessory]||''}
-</svg>`;
+function petScene(equipped, width=320, withRoom=true){
+  const e=equipped||{};
+  const initial=(state.petName||CONFIG.pet.defaultName).trim().charAt(0).toUpperCase()||'★';
+  const worn=SHOP_ITEMS.filter(it=>e[it.slot]===it.id && (withRoom||it.tab!=='room'));
+  const layer=it=>it.svg.replace(/\{INITIAL\}/g,initial);
+  const behind=worn.filter(i=>i.z<50).sort((a,b)=>a.z-b.z).map(layer).join('');
+  const front=worn.filter(i=>i.z>=50).sort((a,b)=>a.z-b.z).map(layer).join('');
+  const room = withRoom ? `
+    <defs><linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8e7cc3"/><stop offset="100%" stop-color="#b39ddb"/></linearGradient></defs>
+    <rect x="0" y="0" width="400" height="205" fill="url(#wallG)"/>
+    <rect x="0" y="205" width="400" height="95" fill="#c8a27a"/>
+    <path d="M0 235 H400 M0 265 H400" stroke="#b08a62" stroke-width="2"/>
+    <rect x="0" y="201" width="400" height="7" fill="#a1785a"/>` : '';
+  const h=Math.round(width*0.75);
+  return `<svg width="${width}" height="${h}" viewBox="0 0 400 300" style="display:block;border-radius:${withRoom?18:0}px;overflow:hidden;max-width:100%;height:auto">
+    ${room}${behind}${corgiBody()}${front}
+  </svg>`;
 }
 
 // ── Helpers ───────────────────────────────────────────────────
-function shuffle(arr){ return [...arr].sort(()=>Math.random()-0.5); }
+function shuffle(arr){ const a=[...arr]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
 function qs(sel){ return document.querySelector(sel); }
+function petName(){ return state.petName||CONFIG.pet.defaultName; }
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function buildRound(world){
+  const order=['easy','medium','hard'];
+  const pools={}; order.forEach(d=>pools[d]=shuffle(world.questions.filter(q=>q.difficulty===d)));
+  const picked=[];
+  order.forEach(d=>picked.push(...pools[d].splice(0,CONFIG.round[d]||0)));
+  const target=order.reduce((s,d)=>s+(CONFIG.round[d]||0),0);
+  const rest=shuffle(order.flatMap(d=>pools[d]));      // если какого-то уровня не хватило — добираем
+  while(picked.length<target && rest.length) picked.push(rest.shift());
+  return picked.sort((a,b)=>order.indexOf(a.difficulty)-order.indexOf(b.difficulty));
+}
 
 function cardHTML(card){
-  const w=WORLDS.find(x=>x.id===card.worldId)||WORLDS[0];
-  const r=CONFIG.rarity[card.rarity];
+  const w=WORLDS.find(x=>x.id===card.worldId)||{gradient:"linear-gradient(135deg,#4a148c,#880e4f)"};
+  const r=CONFIG.rarity[card.rarity]||CONFIG.rarity.common;
   return `<div style="width:80px;height:110px;border-radius:10px;background:${w.gradient};border:2px solid ${r.color};box-shadow:0 0 8px ${r.glow}55;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px;flex-shrink:0">
     <div style="font-size:26px">${card.emoji}</div>
     <div style="font-family:'Fredoka One',cursive;font-size:9px;color:white;text-align:center;line-height:1.2">${card.name}</div>
@@ -577,11 +1069,34 @@ function makeParticles(color){
   }
 }
 
-// ── Render helpers ────────────────────────────────────────────
 function setBg(accent){
   document.getElementById('app').style.background = accent
     ? `radial-gradient(ellipse at top,${accent}22 0%,#0a0015 60%)`
     : `radial-gradient(ellipse at top,#3d1a78 0%,#0a0015 60%)`;
+}
+
+// ── Pet naming ───────────────────────────────────────────────
+function askPetName(onDone){
+  const overlay=document.createElement('div');
+  overlay.style.cssText='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:150;background:rgba(10,0,21,0.88);backdrop-filter:blur(10px);padding:16px;animation:fadeIn 0.3s ease';
+  overlay.innerHTML=`
+  <div style="background:linear-gradient(135deg,#2d0b5e,#4a148c);border:2px solid #ffb74d;border-radius:24px;padding:22px;text-align:center;max-width:360px;width:100%;animation:popIn 0.4s cubic-bezier(0.175,0.885,0.32,1.275)">
+    <div style="margin:0 auto 6px;width:220px">${petScene({},220,false)}</div>
+    <div style="font-family:'Fredoka One',cursive;color:#ffcc80;font-size:22px"><strong>Это твой щенок корги!</strong></div>
+    <div style="font-family:'Nunito',sans-serif;color:#e0c3fc;font-size:13px;font-style:italic;margin-bottom:12px">This is your corgi puppy!</div>
+    <div style="font-family:'Fredoka One',cursive;color:white;font-size:16px;margin-bottom:8px">Как его зовут? • What's its name?</div>
+    <input id="petNameInput" maxlength="16" value="${esc(state.petName)}" placeholder="${CONFIG.pet.defaultName}" style="width:100%;font-family:'Fredoka One',cursive;font-size:20px;text-align:center;padding:10px;border-radius:14px;border:2px solid #ffb74d;background:rgba(255,255,255,0.1);color:white;margin-bottom:14px"/>
+    <button id="petNameOk" style="background:linear-gradient(135deg,#ff9800,#f06292);border:none;border-radius:30px;padding:12px 32px;color:white;font-size:17px;box-shadow:0 4px 20px rgba(255,152,0,0.5)">🐶 <strong>Готово!</strong> • Done!</button>
+  </div>`;
+  document.body.appendChild(overlay);
+  const inp=document.getElementById('petNameInput');
+  setTimeout(()=>inp.focus(),300);
+  const done=()=>{
+    state.petName=inp.value.trim()||CONFIG.pet.defaultName;
+    saveState(); overlay.remove(); onDone&&onDone();
+  };
+  document.getElementById('petNameOk').addEventListener('click',done);
+  inp.addEventListener('keydown',e=>{ if(e.key==='Enter') done(); });
 }
 
 // ── SCREENS ───────────────────────────────────────────────────
@@ -589,34 +1104,26 @@ function setBg(accent){
 function renderWelcome(){
   state.screen='welcome';
   setBg(null); makeStars(); makeParticles('#9c27b0');
-  const world = WORLDS.find(w=>w.id===state.worldId);
-  if(world) makeParticles(world.accent);
 
   const recentCards = state.allCards.slice(-6);
 
   document.getElementById('app').innerHTML = `
   <div class="screen" style="text-align:center">
-    <div style="font-size:60px;margin-bottom:8px;animation:bounce 2s infinite">🌟</div>
-    <h1 style="font-family:'Fredoka One',cursive;font-size:clamp(24px,5vw,42px);color:white;margin:0 0 2px;text-shadow:0 0 30px #ff9de2,0 2px 4px rgba(0,0,0,0.5)">World Quiz Adventure</h1>
-    <div style="font-family:'Fredoka One',cursive;color:#e0c3fc;font-size:15px;font-weight:bold;margin-bottom:2px">Приключение — Мировая Викторина</div>
-    <div style="color:#fff;font-size:12px;opacity:0.7;margin-bottom:10px">Совместная игра 🤝 Co-op mode</div>
+    <h1 style="font-family:'Fredoka One',cursive;font-size:clamp(24px,5vw,40px);color:white;margin:0 0 2px;text-shadow:0 0 30px #ff9de2,0 2px 4px rgba(0,0,0,0.5)">Викторина Майи ⚡</h1>
+    <div style="font-family:'Nunito',sans-serif;color:#e0c3fc;font-size:13px;font-style:italic;margin-bottom:12px">Maiia's Magic Quiz</div>
 
-    <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,215,0,0.12);border:1px solid rgba(255,215,0,0.4);border-radius:24px;padding:6px 18px;margin-bottom:18px">
+    <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,215,0,0.12);border:1px solid rgba(255,215,0,0.4);border-radius:24px;padding:6px 18px;margin-bottom:14px">
       <span style="font-size:20px">⭐</span>
       <span style="font-family:'Fredoka One',cursive;color:#ffd700;font-size:18px;font-weight:bold">${state.stars}</span>
       <span style="color:#ffe066;font-size:12px">звёзд • stars</span>
     </div>
 
-    <div style="display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:22px">
-      <div id="puppetBtn" style="cursor:pointer">${puppetSVG(state.equipped,110)}</div>
-      <button id="dressBtn" style="background:linear-gradient(135deg,#e91e8c,#9c27b0);border:none;border-radius:20px;padding:14px 18px;color:white;font-size:14px;box-shadow:0 4px 20px rgba(233,30,140,0.4);display:flex;flex-direction:column;align-items:center;gap:4px;transition:all 0.2s">
-        <span style="font-size:28px">👗</span>
-        <span style="font-weight:bold">Примерочная</span>
-        <span style="font-size:11px;opacity:0.8;font-family:'Nunito',sans-serif;font-style:italic">Dressing Room</span>
-      </button>
-    </div>
+    <div id="petBtn" style="cursor:pointer;margin:0 auto 6px;max-width:300px;border:2px solid rgba(255,183,77,0.5);border-radius:20px;box-shadow:0 6px 30px rgba(255,152,0,0.25);transition:transform 0.2s">${petScene(state.equipped,300,true)}</div>
+    <button id="roomBtn" style="background:linear-gradient(135deg,#ff9800,#f06292);border:none;border-radius:24px;padding:10px 22px;color:white;font-size:15px;box-shadow:0 4px 20px rgba(255,152,0,0.4);margin-bottom:20px">
+      🐶 <strong>${esc(petName())}: комната и магазин</strong> <span style="font-size:11px;opacity:0.85;font-family:'Nunito',sans-serif;font-style:italic">• Room & Shop</span>
+    </button>
 
-    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:24px" id="worldBtns"></div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:22px" id="worldBtns"></div>
 
     ${recentCards.length ? `
     <div style="font-family:'Fredoka One',cursive;color:#ffd700;font-size:13px;margin-bottom:10px">✨ <strong>Твоя коллекция</strong> • Your Collection (${state.allCards.length})</div>
@@ -624,36 +1131,36 @@ function renderWelcome(){
     ` : ''}
   </div>`;
 
-  // World buttons
   const wb = document.getElementById('worldBtns');
   WORLDS.forEach((w,i)=>{
     const btn = document.createElement('button');
-    btn.style.cssText=`background:${w.gradient};border:2px solid ${w.accent};border-radius:20px;padding:16px 18px;color:white;font-family:'Fredoka One',cursive;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:110px;box-shadow:0 4px 20px ${w.accent}44;transition:all 0.2s;animation:fadeInUp 0.5s ${i*0.1}s both`;
-    btn.innerHTML=`<span style="font-size:32px">${w.emoji}</span><span style="font-weight:bold">${w.nameRu}</span><span style="font-size:10px;opacity:0.85;font-family:'Nunito',sans-serif">${w.name}</span>`;
+    btn.style.cssText=`background:${w.gradient};border:2px solid ${w.accent};border-radius:20px;padding:14px 12px;color:white;font-family:'Fredoka One',cursive;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:4px;width:150px;box-shadow:0 4px 20px ${w.accent}44;transition:all 0.2s;animation:fadeInUp 0.5s ${i*0.1}s both`;
+    btn.innerHTML=`<span style="font-size:30px">${w.emoji}</span><span style="font-weight:bold;line-height:1.15">${w.nameRu}</span><span style="font-size:10px;opacity:0.85;font-family:'Nunito',sans-serif">${w.name}</span>`;
     btn.addEventListener('mouseenter',()=>{btn.style.transform='translateY(-6px) scale(1.04)';btn.style.boxShadow=`0 8px 30px ${w.accent}88`});
     btn.addEventListener('mouseleave',()=>{btn.style.transform='';btn.style.boxShadow=`0 4px 20px ${w.accent}44`});
     btn.addEventListener('click',()=>startQuiz(w.id));
     wb.appendChild(btn);
   });
 
-  document.getElementById('dressBtn').addEventListener('click',renderDressing);
-  document.getElementById('puppetBtn').addEventListener('click',renderDressing);
-  document.getElementById('dressBtn').addEventListener('mouseenter',e=>e.currentTarget.style.transform='scale(1.05)');
-  document.getElementById('dressBtn').addEventListener('mouseleave',e=>e.currentTarget.style.transform='');
+  document.getElementById('roomBtn').addEventListener('click',renderPetRoom);
+  document.getElementById('petBtn').addEventListener('click',renderPetRoom);
+
+  if(!state.petName) askPetName(renderWelcome);
 }
 
-function startQuiz(worldId){
+function startQuiz(worldId, customRound){
+  const world=WORLDS.find(w=>w.id===worldId);
   state.worldId=worldId; state.qIndex=0; state.score=0;
   state.lifelineUsed=false; state.earnedCards=[];
-  state.showFeedback=false; state.screen='quiz';
-  const world=WORLDS.find(w=>w.id===worldId);
+  state.round=customRound||buildRound(world);
+  state.screen='quiz';
   setBg(world.accent); makeParticles(world.accent);
   renderQuestion();
 }
 
 function renderQuestion(){
   const world=WORLDS.find(w=>w.id===state.worldId);
-  const q=world.questions[state.qIndex];
+  const q=state.round[state.qIndex];
   state.shuffledAnswers=shuffle(q.answers);
 
   document.getElementById('app').innerHTML=`
@@ -664,7 +1171,7 @@ function renderQuestion(){
   </div>
   <div class="screen" style="margin-top:52px">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px">
-      <div style="font-family:'Fredoka One',cursive;color:${world.accent};font-size:14px;background:${world.accent}22;padding:4px 12px;border-radius:20px;border:1px solid ${world.accent}44">${state.qIndex+1} / ${world.questions.length}</div>
+      <div style="font-family:'Fredoka One',cursive;color:${world.accent};font-size:14px;background:${world.accent}22;padding:4px 12px;border-radius:20px;border:1px solid ${world.accent}44">${state.qIndex+1} / ${state.round.length}</div>
       <div style="font-family:'Fredoka One',cursive;color:${CONFIG.diffColors[q.difficulty]};font-size:13px;background:${CONFIG.diffColors[q.difficulty]}22;padding:4px 12px;border-radius:20px;border:1px solid ${CONFIG.diffColors[q.difficulty]}44">${CONFIG.diffLabels[q.difficulty]}</div>
       <div style="font-family:'Fredoka One',cursive;color:#ffd700;font-size:14px">⭐ ${state.stars}</div>
     </div>
@@ -694,8 +1201,6 @@ function renderQuestion(){
     const lb=document.createElement('button');
     lb.style.cssText='background:linear-gradient(135deg,#f77f00,#d62828);border:none;border-radius:30px;padding:10px 24px;color:white;font-family:\'Fredoka One\',cursive;font-size:14px;box-shadow:0 4px 16px rgba(247,127,0,0.4);animation:pulse 2s infinite';
     lb.innerHTML='🧔 <strong>Спроси Папу!</strong> • Ask Dad!';
-    lb.addEventListener('mouseenter',()=>lb.style.transform='scale(1.06)');
-    lb.addEventListener('mouseleave',()=>lb.style.transform='');
     lb.addEventListener('click',()=>{ state.lifelineUsed=true; showAskDad(); });
     la.appendChild(lb);
   } else {
@@ -704,81 +1209,82 @@ function renderQuestion(){
 }
 
 function handleAnswer(ans, btn){
-  const world=WORLDS.find(w=>w.id===state.worldId);
-  const q=world.questions[state.qIndex];
-  // Disable all buttons
-  document.querySelectorAll('#answerGrid button').forEach(b=>{
+  const q=state.round[state.qIndex];
+  const buttons=Array.from(document.querySelectorAll('#answerGrid button'));
+  if(buttons.some(b=>b.dataset.revealed)) return;           // защита от двойного нажатия
+  buttons.forEach((b,i)=>{
     b.dataset.revealed='1'; b.style.cursor='default';
-    const a=state.shuffledAnswers[Array.from(b.parentNode.children).indexOf(b)];
+    const a=state.shuffledAnswers[i];
     if(a&&a.correct){ b.style.background='rgba(82,183,136,0.35)'; b.style.borderColor='#52b788'; }
-    else if(b===btn&&!ans.correct){ b.style.background='rgba(230,57,70,0.35)'; b.style.borderColor='#e63946'; }
+    else if(b===btn&&!ans.correct){ b.style.background='rgba(156,39,176,0.35)'; b.style.borderColor='#ba68c8'; }
   });
-  setTimeout(()=>showFeedback(ans.correct,q),1200);
+  setTimeout(()=>showFeedback(ans.correct,q),1100);
 }
 
-async function showFeedback(correct, q){
-  let pts=0;
+const CHEERS = [
+  ["Почти! Теперь ты это знаешь 💜","Almost! Now you know it 💜"],
+  ["Ничего страшного — даже Гермиона ошибалась!","No worries — even Hermione made mistakes!"],
+  ["Хорошая попытка! Ты молодец!","Nice try! You're doing great!"],
+  ["Это был сложный вопрос! Идём дальше 💪","That was a tricky one! Let's keep going 💪"],
+];
+
+function showFeedback(correct, q){
+  let pts;
   if(correct){
     pts=CONFIG.points[q.difficulty]||5;
-    state.score+=pts; state.stars+=pts; state.lastPts=pts;
-    saveState();
-    // earn card
-    const desc=await genCardDesc(q.cardName,state.worldId);
-    const card={id:`${state.worldId}-${q.id}-${Date.now()}`,name:q.cardName,emoji:q.cardEmoji,rarity:q.cardRarity,worldId:state.worldId,description:desc,earnedAt:new Date().toISOString()};
+    state.score+=pts;
+    const card={id:`${state.worldId}-${q.id}-${Date.now()}`,name:q.cardName||'Карточка',emoji:q.cardEmoji||'🌟',rarity:q.cardRarity||'common',worldId:state.worldId,description:q.funFact||'',earnedAt:new Date().toISOString()};
     state.earnedCards.push(card);
     state.allCards.push(card);
-    S.set(KEYS.cards,state.allCards);
+  } else {
+    pts=CONFIG.tryStar||0;
   }
+  state.stars+=pts;
+  saveState();
+
+  const right=q.answers.find(a=>a.correct);
+  const pool=q.difficulty==='easy'?CHEERS.slice(0,3):CHEERS;
+  const cheer=pool[Math.floor(Math.random()*pool.length)];
+  const factBox=(ru,en)=>`<div style="background:rgba(255,215,0,0.12);border:1px solid rgba(255,215,0,0.35);border-radius:14px;padding:10px 14px;margin-bottom:14px">
+      <div style="font-family:'Fredoka One',cursive;color:#ffd700;font-size:14px;line-height:1.4">💡 <strong>${ru}</strong></div>
+      <div style="font-family:'Nunito',sans-serif;color:#ffe066;font-size:12px;font-style:italic;margin-top:3px">${en||''}</div>
+    </div>`;
 
   const overlay=document.createElement('div');
   overlay.style.cssText='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:100;backdrop-filter:blur(12px);animation:fadeIn 0.3s ease;overflow-y:auto;padding:20px 16px';
-  overlay.style.background=correct?'rgba(0,60,30,0.82)':'rgba(80,0,0,0.78)';
+  overlay.style.background=correct?'rgba(0,60,30,0.85)':'rgba(40,10,70,0.88)';
   overlay.innerHTML=`
   <div style="text-align:center;animation:popIn 0.4s cubic-bezier(0.175,0.885,0.32,1.275);max-width:420px;width:100%">
-    <div style="font-size:64px;margin-bottom:4px;animation:${correct?'bounce 0.6s 3':'shake 0.4s 2'}">${correct?'🎉':'💫'}</div>
-    <div style="font-family:'Fredoka One',cursive;font-size:28px;color:${correct?'#52b788':'#e63946'};margin-bottom:8px">
-      <strong>${correct?'Правильно!':'Упс!'}</strong>${correct?' • Correct!':" • Oops!"}
+    <div style="font-size:60px;margin-bottom:4px;animation:${correct?'bounce 0.6s 3':'none'}">${correct?(q.cardEmoji||'🎉'):'🐶'}</div>
+    <div style="font-family:'Fredoka One',cursive;font-size:26px;color:${correct?'#69f0ae':'#ce93d8'};margin-bottom:4px">
+      <strong>${correct?'Правильно!':cheer[0]}</strong>
     </div>
-    ${correct?`<div style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,215,0,0.15);border:1px solid #ffd700;border-radius:20px;padding:5px 16px;margin-bottom:12px">
-      <span style="font-size:18px">⭐</span><span style="font-family:'Fredoka One',cursive;color:#ffd700;font-size:16px;font-weight:bold">+${pts} звёзд • stars</span>
+    <div style="font-family:'Nunito',sans-serif;color:${correct?'#b9f6ca':'#e1bee7'};font-size:13px;font-style:italic;margin-bottom:12px">${correct?'Correct!':cheer[1]}</div>
+    <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,215,0,0.15);border:1px solid #ffd700;border-radius:20px;padding:5px 16px;margin-bottom:12px">
+      <span style="font-size:18px">⭐</span><span style="font-family:'Fredoka One',cursive;color:#ffd700;font-size:15px;font-weight:bold">+${pts} ${correct?'звёзд • stars':'звёздочка за старание • for trying'}</span>
+    </div>
+    ${!correct?`<div style="background:rgba(82,183,136,0.2);border:1px solid #52b78866;border-radius:14px;padding:10px 18px;margin-bottom:12px">
+      <div style="font-family:'Fredoka One',cursive;color:#69f0ae;font-size:16px;font-weight:bold">✅ ${right.ru}</div>
+      <div style="font-family:'Nunito',sans-serif;color:#b9f6ca;font-size:13px;font-style:italic">${right.en}</div>
     </div>`:''}
-    ${!correct?`<div style="background:rgba(82,183,136,0.2);border:1px solid #52b78866;border-radius:14px;padding:10px 18px;margin-bottom:16px">
-      <div style="font-family:'Fredoka One',cursive;color:#52b788;font-size:16px;font-weight:bold">✅ ${q.answers.find(a=>a.correct).ru}</div>
-      <div style="font-family:'Nunito',sans-serif;color:#95d5b2;font-size:13px;font-style:italic">${q.answers.find(a=>a.correct).en}</div>
-    </div>`:''}
-    ${correct?`<div id="imgBox" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:20px;padding:20px;margin-bottom:14px;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
-      <div style="font-size:36px;animation:bounce 1s infinite">✨</div>
-      <div style="font-family:'Nunito',sans-serif;color:#c9b8f0;font-size:13px"><strong>Рисуем картинку...</strong> • Creating your picture...</div>
-    </div>`:''}
+    <div id="factSlot">${q.funFact?factBox(q.funFact,q.funFactEn):''}</div>
     ${correct?`<div style="font-family:'Nunito',sans-serif;color:#ffd700;font-size:13px;margin-bottom:14px">
-      <strong>✨ Ты получила карточку ${q.cardName} ${q.cardEmoji}!</strong><br>
-      <span style="opacity:0.8;font-size:11px">You earned the ${q.cardName} card!</span>
+      <strong>✨ Новая карточка: ${q.cardName||''} ${q.cardEmoji||''}</strong>
     </div>`:''}
     <button id="nextBtn" style="background:linear-gradient(135deg,#6a0dad,#ff2d78);border:none;border-radius:30px;padding:13px 36px;color:white;font-family:'Fredoka One',cursive;font-size:17px;box-shadow:0 4px 20px rgba(255,45,120,0.5)">
-      ${correct?'Дальше ▶ • Next':'Следующий • Try Next'}
+      Дальше ▶ • Next
     </button>
   </div>`;
   document.body.appendChild(overlay);
 
   document.getElementById('nextBtn').addEventListener('click',()=>{
     overlay.remove();
-    const world=WORLDS.find(w=>w.id===state.worldId);
-    if(state.qIndex+1>=world.questions.length) renderResults();
+    if(state.qIndex+1>=state.round.length) renderResults();
     else{ state.qIndex++; renderQuestion(); }
   });
 
-  if(correct && q.imagePrompt){
-    genAnswerImage(q.imagePrompt).then(data=>{
-      const box=document.getElementById('imgBox');
-      if(!box) return;
-      box.innerHTML=`
-        <div style="font-size:52px;letter-spacing:4px;animation:popIn 0.5s ease">${data.emoji||'✨'}</div>
-        <div style="font-family:'Nunito',sans-serif;color:white;font-size:14px;line-height:1.6;text-align:center">${data.scene||''}</div>
-        ${data.funFact?`<div style="background:rgba(255,215,0,0.12);border:1px solid rgba(255,215,0,0.3);border-radius:12px;padding:8px 14px">
-          <div style="font-family:'Fredoka One',cursive;color:#ffd700;font-size:13px">💡 <strong>${data.funFact}</strong></div>
-          <div style="font-family:'Nunito',sans-serif;color:#ffe066;font-size:11px;font-style:italic;margin-top:2px">${data.funFactEn||''}</div>
-        </div>`:''}`;
-    });
+  if(!q.funFact && SESSION_KEY){
+    genFunFact(q).then(f=>{ const s=document.getElementById('factSlot'); if(s&&f.funFact) s.innerHTML=factBox(f.funFact,f.funFactEn); });
   }
 }
 
@@ -799,145 +1305,134 @@ function showAskDad(){
 
 function renderResults(){
   const world=WORLDS.find(w=>w.id===state.worldId);
-  const total=world.questions.length;
-  const maxPts=world.questions.reduce((s,q)=>s+CONFIG.points[q.difficulty],0);
+  const maxPts=state.round.reduce((s,q)=>s+(CONFIG.points[q.difficulty]||5),0);
   const pct=Math.round((state.score/maxPts)*100)||0;
   const stars=pct>=80?3:pct>=50?2:1;
+  const title=pct>=80?['Волшебно!','Magical!']:pct>=50?['Отлично!','Great job!']:['Ты молодец, что стараешься!','Well done for trying!'];
   setBg(world.accent);
 
   document.getElementById('app').innerHTML=`
   <div class="screen" style="text-align:center">
-    <div style="font-size:60px;margin-bottom:8px;animation:bounce 1s 3">${'⭐'.repeat(stars)}</div>
-    <h2 style="font-family:'Fredoka One',cursive;font-size:28px;color:white;margin:0 0 4px;text-shadow:0 0 20px #ffd700">
-      <strong>${pct>=80?'Отлично!':pct>=50?'Хорошо!':'Продолжай!'}</strong>${pct>=80?' • Amazing!':pct>=50?' • Good job!':' • Keep going!'}
-    </h2>
-    <div style="font-family:'Nunito',sans-serif;color:#ffd700;font-size:20px;margin-bottom:8px">Score: ${state.score} pts • ${pct}%</div>
-    <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,215,0,0.12);border:1px solid rgba(255,215,0,0.4);border-radius:24px;padding:6px 20px;margin-bottom:20px">
+    <div style="font-size:54px;margin-bottom:6px;animation:bounce 1s 3">${'⭐'.repeat(stars)}</div>
+    <h2 style="font-family:'Fredoka One',cursive;font-size:26px;color:white;margin:0 0 2px;text-shadow:0 0 20px #ffd700"><strong>${title[0]}</strong></h2>
+    <div style="font-family:'Nunito',sans-serif;color:#e0c3fc;font-size:13px;font-style:italic;margin-bottom:10px">${title[1]}</div>
+    <div style="font-family:'Nunito',sans-serif;color:#ffd700;font-size:18px;margin-bottom:8px">+${state.score} ⭐ за раунд • this round</div>
+    <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,215,0,0.12);border:1px solid rgba(255,215,0,0.4);border-radius:24px;padding:6px 20px;margin-bottom:18px">
       <span style="font-size:20px">⭐</span>
-      <span style="font-family:'Fredoka One',cursive;color:#ffd700;font-size:16px;font-weight:bold">${state.stars} звёзд всего • total stars</span>
+      <span style="font-family:'Fredoka One',cursive;color:#ffd700;font-size:16px;font-weight:bold">${state.stars} звёзд всего • total</span>
     </div>
     ${state.earnedCards.length?`
-    <div style="font-family:'Fredoka One',cursive;color:#e0c3fc;font-size:14px;margin-bottom:10px">🃏 <strong>Карточки получены</strong> • Cards Earned:</div>
+    <div style="font-family:'Fredoka One',cursive;color:#e0c3fc;font-size:14px;margin-bottom:10px">🃏 <strong>Новые карточки</strong> • Cards Earned:</div>
     <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:20px">${state.earnedCards.map(c=>cardHTML(c)).join('')}</div>`:''}
     <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-      <button id="dressBtnR" style="background:linear-gradient(135deg,#e91e8c,#9c27b0);border:none;border-radius:30px;padding:12px 22px;color:white;font-family:'Fredoka One',cursive;font-size:14px;box-shadow:0 4px 20px rgba(233,30,140,0.4)">👗 <strong>Примерочная</strong></button>
-      <button id="replayBtn" style="background:linear-gradient(135deg,#6a0dad,#ff2d78);border:none;border-radius:30px;padding:12px 22px;color:white;font-family:'Fredoka One',cursive;font-size:14px;box-shadow:0 4px 20px rgba(255,45,120,0.4)">🔄 <strong>Снова</strong> • Play Again</button>
-      <button id="homeBtn2" style="background:rgba(255,255,255,0.1);border:2px solid rgba(255,255,255,0.3);border-radius:30px;padding:12px 22px;color:white;font-family:'Fredoka One',cursive;font-size:14px">🏠 <strong>Домой</strong> • Home</button>
+      <button id="roomBtnR" style="background:linear-gradient(135deg,#ff9800,#f06292);border:none;border-radius:30px;padding:12px 20px;color:white;font-size:14px;box-shadow:0 4px 20px rgba(255,152,0,0.4)">🐶 <strong>За покупками!</strong> • Shop</button>
+      <button id="replayBtn" style="background:linear-gradient(135deg,#6a0dad,#ff2d78);border:none;border-radius:30px;padding:12px 20px;color:white;font-size:14px;box-shadow:0 4px 20px rgba(255,45,120,0.4)">🔄 <strong>Ещё раунд</strong> • Again</button>
+      <button id="homeBtn2" style="background:rgba(255,255,255,0.1);border:2px solid rgba(255,255,255,0.3);border-radius:30px;padding:12px 20px;color:white;font-size:14px">🏠 <strong>Домой</strong> • Home</button>
     </div>
+    ${SESSION_KEY?`<div style="margin-top:14px">
+      <button id="aiMoreBtn" style="background:linear-gradient(135deg,#00897b,#4db6ac);border:none;border-radius:30px;padding:11px 20px;color:white;font-size:14px;box-shadow:0 4px 20px rgba(0,137,123,0.4)">✨ <strong>Совсем новые вопросы!</strong> • Brand-new questions</button>
+      <div id="aiMoreMsg" style="font-family:'Nunito',sans-serif;color:#b2dfdb;font-size:12px;margin-top:8px"></div>
+    </div>`:''}
   </div>`;
 
-  document.getElementById('dressBtnR').addEventListener('click',renderDressing);
+  document.getElementById('roomBtnR').addEventListener('click',renderPetRoom);
   document.getElementById('replayBtn').addEventListener('click',()=>startQuiz(state.worldId));
   document.getElementById('homeBtn2').addEventListener('click',renderWelcome);
+  const ai=document.getElementById('aiMoreBtn');
+  if(ai) ai.addEventListener('click',()=>playAiRound(world));
 }
 
-// ── DRESSING ROOM ─────────────────────────────────────────────
-function renderDressing(){
-  state.screen='dressing';
-  setBg('#e91e8c'); makeParticles('#e91e8c');
-
-  function renderInner(){
-    const cat=state.dressCat;
-    const items=SHOP_ITEMS.filter(i=>i.category===cat);
-
-    document.getElementById('app').innerHTML=`
-    <div class="screen" style="max-width:560px">
-      <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px">
-        <button id="backBtn" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:6px 14px;color:white;font-family:'Fredoka One',cursive;font-size:13px">← Назад</button>
-        <div style="flex:1;text-align:center">
-          <div style="font-family:'Fredoka One',cursive;font-size:22px;color:white;font-weight:bold">👗 Примерочная</div>
-          <div style="font-family:'Nunito',sans-serif;font-size:12px;color:#c9b8f0;font-style:italic">Dressing Room</div>
-        </div>
-        <div style="background:rgba(255,215,0,0.15);border:1px solid #ffd700;border-radius:20px;padding:6px 14px;display:flex;align-items:center;gap:5px">
-          <span style="font-size:16px">⭐</span>
-          <span style="font-family:'Fredoka One',cursive;color:#ffd700;font-size:16px;font-weight:bold">${state.stars}</span>
-        </div>
-      </div>
-      <div style="display:flex;gap:16px;align-items:flex-start">
-        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;flex-shrink:0">
-          <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:24px;padding:12px 8px">${puppetSVG(state.equipped,200)}</div>
-          <div style="display:flex;flex-direction:column;gap:4px;width:216px" id="equippedBadges"></div>
-        </div>
-        <div style="flex:1;min-width:0">
-          <div style="display:flex;gap:6px;margin-bottom:12px" id="catTabs"></div>
-          <div style="display:flex;flex-direction:column;gap:8px" id="shopItems"></div>
-        </div>
-      </div>
-    </div>`;
-
-    document.getElementById('backBtn').addEventListener('click',renderWelcome);
-
-    // Equipped badges
-    const badges=document.getElementById('equippedBadges');
-    ['hair','clothes','accessory'].forEach(c=>{
-      const item=SHOP_ITEMS.find(i=>i.id===state.equipped[c]);
-      const div=document.createElement('div');
-      if(item){
-        div.style.cssText=`display:flex;align-items:center;justify-content:space-between;background:${item.color}22;border:1px solid ${item.color}66;border-radius:10px;padding:4px 10px`;
-        div.innerHTML=`<span style="font-size:13px;font-family:'Fredoka One',cursive;color:white">${item.emoji} <strong>${item.nameRu}</strong></span>`;
-        const x=document.createElement('button');
-        x.style.cssText='background:none;border:none;color:#aaa;font-size:14px;cursor:pointer;padding:0';
-        x.textContent='✕';
-        x.addEventListener('click',()=>{ state.equipped[c]=null; S.set(KEYS.equipped,state.equipped); renderInner(); });
-        div.appendChild(x);
-      } else {
-        div.style.cssText='background:rgba(255,255,255,0.04);border:1px dashed rgba(255,255,255,0.15);border-radius:10px;padding:4px 10px;text-align:center';
-        div.innerHTML=`<span style="font-size:11px;color:#666;font-family:'Nunito',sans-serif">${CONFIG.categoryLabels[c].ru} не выбрано</span>`;
-      }
-      badges.appendChild(div);
-    });
-
-    // Category tabs
-    const tabs=document.getElementById('catTabs');
-    Object.entries(CONFIG.categoryLabels).forEach(([c,labels])=>{
-      const btn=document.createElement('button');
-      const active=c===cat;
-      btn.style.cssText=`flex:1;background:${active?'rgba(255,157,226,0.25)':'rgba(255,255,255,0.06)'};border:1px solid ${active?'#ff9de2':'rgba(255,255,255,0.12)'};border-radius:12px;padding:7px 4px;color:${active?'#ff9de2':'#aaa'};font-family:'Fredoka One',cursive;font-size:11px;transition:all 0.2s`;
-      btn.innerHTML=`<div style="font-weight:bold">${labels.ru}</div><div style="font-size:9px;font-family:'Nunito',sans-serif;font-style:italic;opacity:0.7">${labels.en}</div>`;
-      btn.addEventListener('click',()=>{ state.dressCat=c; renderInner(); });
-      tabs.appendChild(btn);
-    });
-
-    // Shop items
-    const shop=document.getElementById('shopItems');
-    items.forEach(item=>{
-      const owned=state.wardrobe.includes(item.id);
-      const isEq=state.equipped[item.category]===item.id;
-      const canAfford=state.stars>=item.cost;
-      const row=document.createElement('div');
-      row.style.cssText=`background:${isEq?item.color+'22':'rgba(255,255,255,0.05)'};border:1.5px solid ${isEq?item.color:owned?item.color+'66':'rgba(255,255,255,0.1)'};border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px;transition:all 0.2s`;
-      row.innerHTML=`<div style="font-size:28px;width:40px;text-align:center;flex-shrink:0">${item.emoji}</div>
-        <div style="flex:1;min-width:0">
-          <div style="font-family:'Fredoka One',cursive;color:white;font-size:13px;font-weight:bold">${item.nameRu}</div>
-          <div style="font-family:'Nunito',sans-serif;color:#aaa;font-size:10px;font-style:italic">${item.name}</div>
-        </div>`;
-      const actionBtn=document.createElement('button');
-      if(isEq){
-        actionBtn.style.cssText=`background:${item.color}33;border:1px solid ${item.color};border-radius:20px;padding:5px 12px;color:${item.color};font-family:'Fredoka One',cursive;font-size:11px`;
-        actionBtn.textContent='✓ Надето';
-        actionBtn.addEventListener('click',()=>{ state.equipped[item.category]=null; S.set(KEYS.equipped,state.equipped); renderInner(); });
-      } else if(owned){
-        actionBtn.style.cssText='background:rgba(255,157,226,0.2);border:1px solid #ff9de2;border-radius:20px;padding:5px 12px;color:#ff9de2;font-family:\'Fredoka One\',cursive;font-size:11px';
-        actionBtn.textContent='Надеть';
-        actionBtn.addEventListener('click',()=>{ state.equipped[item.category]=item.id; S.set(KEYS.equipped,state.equipped); renderInner(); });
-      } else {
-        actionBtn.style.cssText=`background:${canAfford?'linear-gradient(135deg,#ffd700,#ff8c00)':'rgba(255,255,255,0.08)'};border:none;border-radius:20px;padding:5px 12px;color:${canAfford?'#1a0a00':'#555'};font-family:'Fredoka One',cursive;font-size:11px;font-weight:bold;opacity:${canAfford?1:0.6};cursor:${canAfford?'pointer':'not-allowed'}`;
-        actionBtn.textContent=`⭐${item.cost}`;
-        if(canAfford) actionBtn.addEventListener('click',()=>{
-          state.stars-=item.cost;
-          state.wardrobe.push(item.id);
-          state.equipped[item.category]=item.id;
-          saveState();
-          renderInner();
-        });
-      }
-      row.appendChild(actionBtn);
-      shop.appendChild(row);
-    });
+async function playAiRound(world){
+  const btn=document.getElementById('aiMoreBtn'), msg=document.getElementById('aiMoreMsg');
+  btn.disabled=true; btn.style.opacity='0.6';
+  msg.textContent='🪄 Колдуем новые вопросы... • Conjuring new questions...';
+  try{
+    const existing=world.questions.map(q=>q.ru).join('; ');
+    const qsNew=parseJSON(await callClaude(questionPrompt(world,10,'4 easy, 4 medium, 2 hard (in that order)',existing),5000));
+    const ok=qsNew.filter(q=>q.ru&&Array.isArray(q.answers)&&q.answers.length===4&&q.answers.filter(a=>a.correct).length===1);
+    if(ok.length<5) throw new Error('bad format');
+    ok.forEach((q,i)=>q.id=`ai-${Date.now()}-${i}`);
+    startQuiz(world.id, ok);
+  }catch(e){
+    btn.disabled=false; btn.style.opacity='1';
+    msg.textContent='😿 Не получилось. Попроси папу проверить ключ • Ask Dad to check the key';
   }
-
-  renderInner();
 }
+
+// ── PET ROOM & SHOP ──────────────────────────────────────────
+function renderPetRoom(){
+  state.screen='room';
+  setBg('#ff9800'); makeParticles('#ffb74d');
+
+  const tab=state.shopTab;
+  const items=SHOP_ITEMS.filter(i=>i.tab===tab).sort((a,b)=>a.cost-b.cost);
+
+  document.getElementById('app').innerHTML=`
+  <div class="screen" style="max-width:560px">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+      <button id="backBtn" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:6px 14px;color:white;font-size:13px">← Назад</button>
+      <div style="flex:1;text-align:center">
+        <div id="petTitle" style="font-family:'Fredoka One',cursive;font-size:21px;color:white;font-weight:bold;cursor:pointer">🐶 ${esc(petName())} <span style="font-size:13px;opacity:0.6">✏️</span></div>
+        <div style="font-family:'Nunito',sans-serif;font-size:11px;color:#ffe0b2;font-style:italic">${esc(petName())}'s room & shop</div>
+      </div>
+      <div style="background:rgba(255,215,0,0.15);border:1px solid #ffd700;border-radius:20px;padding:6px 14px;display:flex;align-items:center;gap:5px">
+        <span style="font-size:16px">⭐</span>
+        <span style="font-family:'Fredoka One',cursive;color:#ffd700;font-size:16px;font-weight:bold">${state.stars}</span>
+      </div>
+    </div>
+    <div style="border:2px solid rgba(255,183,77,0.6);border-radius:20px;overflow:hidden;margin-bottom:12px;box-shadow:0 6px 30px rgba(255,152,0,0.25)">${petScene(state.equipped,560,true)}</div>
+    <div style="display:flex;gap:6px;margin-bottom:10px" id="tabs"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px" id="shopItems"></div>
+  </div>`;
+
+  document.getElementById('backBtn').addEventListener('click',renderWelcome);
+  document.getElementById('petTitle').addEventListener('click',()=>askPetName(renderPetRoom));
+
+  const tabs=document.getElementById('tabs');
+  Object.entries(CONFIG.tabs).forEach(([t,l])=>{
+    const b=document.createElement('button'); const active=t===tab;
+    b.style.cssText=`flex:1;background:${active?'rgba(255,183,77,0.28)':'rgba(255,255,255,0.06)'};border:1.5px solid ${active?'#ffb74d':'rgba(255,255,255,0.12)'};border-radius:12px;padding:8px 4px;color:${active?'#ffcc80':'#bbb'};font-size:13px`;
+    b.innerHTML=`<div>${l.emoji} <strong>${l.ru}</strong></div><div style="font-size:10px;font-family:'Nunito',sans-serif;font-style:italic;opacity:0.75">${l.en}</div>`;
+    b.addEventListener('click',()=>{ state.shopTab=t; renderPetRoom(); });
+    tabs.appendChild(b);
+  });
+
+  const shop=document.getElementById('shopItems');
+  items.forEach(item=>{
+    const owned=state.items.includes(item.id);
+    const on=state.equipped[item.slot]===item.id;
+    const can=state.stars>=item.cost;
+    const card=document.createElement('button');
+    card.style.cssText=`background:${on?'rgba(255,183,77,0.22)':'rgba(255,255,255,0.05)'};border:1.5px solid ${on?'#ffb74d':owned?'rgba(255,183,77,0.45)':'rgba(255,255,255,0.1)'};border-radius:14px;padding:9px 8px;display:flex;align-items:center;gap:8px;text-align:left;color:white;opacity:${owned||can?1:0.55};cursor:${owned||can?'pointer':'not-allowed'}`;
+    const action = on?`<span style="color:#ffcc80">✓ ${item.tab==='room'?'Стоит':'Надето'}</span>`
+                 : owned?`<span style="color:#ffcc80">${item.tab==='room'?'Поставить':'Надеть'}</span>`
+                 : `<span style="color:${can?'#ffd700':'#888'}">⭐ ${item.cost}</span>`;
+    card.innerHTML=`<div style="font-size:26px;width:32px;text-align:center;flex-shrink:0">${item.emoji}</div>
+      <div style="flex:1;min-width:0;line-height:1.2">
+        <div style="font-family:'Fredoka One',cursive;font-size:12.5px">${item.nameRu}</div>
+        <div style="font-family:'Nunito',sans-serif;color:#aaa;font-size:10px;font-style:italic">${item.name}</div>
+        <div style="font-family:'Fredoka One',cursive;font-size:12px;margin-top:3px">${action}</div>
+      </div>`;
+    card.addEventListener('click',()=>{
+      if(on){ delete state.equipped[item.slot]; }
+      else if(owned){ state.equipped[item.slot]=item.id; }
+      else if(can){ state.stars-=item.cost; state.items.push(item.id); state.equipped[item.slot]=item.id; celebrate(item); }
+      else return;
+      saveState(); renderPetRoom();
+    });
+    shop.appendChild(card);
+  });
+}
+
+function celebrate(item){
+  document.querySelectorAll('.toast').forEach(x=>x.remove());
+  const t=document.createElement('div'); t.className='toast';
+  t.style.cssText='position:fixed;left:50%;top:22%;transform:translateX(-50%);background:linear-gradient(135deg,#ff9800,#f06292);color:white;font-family:\'Fredoka One\',cursive;font-size:18px;padding:12px 24px;border-radius:30px;z-index:120;box-shadow:0 6px 30px rgba(0,0,0,0.4);animation:popIn 0.4s ease;white-space:nowrap';
+  t.innerHTML=`${item.emoji} Ура! Новая вещь! 🎉`;
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),1800);
+}
+
 
 // ── ADMIN PANEL ───────────────────────────────────────────────
 function initAdmin(){
@@ -961,8 +1456,15 @@ function initAdmin(){
 
   document.getElementById('saveKeyBtn').addEventListener('click',()=>{
     SESSION_KEY=document.getElementById('apiKeyInput').value.trim();
+    S.set(KEYS.apiKey,SESSION_KEY);
     document.getElementById('keyStatus').textContent=SESSION_KEY?'✅ Ключ сохранён':'❌ Введите ключ';
   });
+  document.getElementById('clearKeyBtn').addEventListener('click',()=>{
+    SESSION_KEY=''; try{localStorage.removeItem(KEYS.apiKey)}catch{}
+    document.getElementById('apiKeyInput').value='';
+    document.getElementById('keyStatus').textContent='🗑️ Ключ удалён';
+  });
+  document.getElementById('keyStatus').textContent=SESSION_KEY?'✅ Ключ уже сохранён':'';
 
   // Refresh questions
   document.getElementById('refreshQBtn').addEventListener('click',async()=>{
@@ -972,15 +1474,13 @@ function initAdmin(){
     log.style.display='block'; log.textContent='⏳ Генерируем вопросы...\n';
     const world=WORLDS.find(w=>w.id===worldId);
     try{
-      const diffText = diff==='easy+medium'?'only easy and medium difficulty (no hard)'
-        :diff==='easy'?'only easy difficulty'
-        :diff==='medium'?'only medium difficulty'
-        :'easy, medium and hard difficulty levels';
-      const prompt=`Generate 15 quiz questions about "${world.nameRu} / ${world.name}" for an 8-year-old girl. Use ${diffText}. Each question must be bilingual Russian and English. Return ONLY a JSON array (no markdown) of objects with this exact shape:
-[{"id":"${worldId}1","difficulty":"easy","ru":"Russian question","en":"English question","answers":[{"ru":"Рус ответ","en":"Eng answer","correct":true},{"ru":"Рус","en":"Eng","correct":false},{"ru":"Рус","en":"Eng","correct":false},{"ru":"Рус","en":"Eng","correct":false}],"cardName":"Card Name","cardEmoji":"🌟","cardRarity":"common","imagePrompt":"vivid illustration description for children"}]
-Rarities: common for easy, rare for medium, legendary for hard. Exactly 4 answers per question, exactly 1 correct. Return only the JSON array.`;
+      const diffText = diff==='easy+medium'?'8 easy and 12 medium (no hard)'
+        :diff==='easy'?'all easy'
+        :diff==='medium'?'all medium'
+        :'7 easy, 9 medium and 4 hard';
+      const prompt=questionPrompt(world,20,diffText,'(none — this replaces the whole world)');
       log.textContent+='📡 Отправляем запрос в Claude...\n';
-      const text=await callClaude(prompt,4000);
+      const text=await callClaude(prompt,8000);
       const clean=text.replace(/```json|```/g,'').trim();
       const qs=JSON.parse(clean);
       const w=WORLDS.find(x=>x.id===worldId);
@@ -998,10 +1498,9 @@ Rarities: common for easy, rare for medium, legendary for hard. Exactly 4 answer
     const world=WORLDS.find(w=>w.id===worldId);
     const existing=world.questions.map(q=>q.ru).join('; ');
     try{
-      const prompt=`Generate 5 NEW quiz questions about "${world.nameRu} / ${world.name}" for an 8-year-old girl. Easy or medium difficulty only. The following questions already exist (don't repeat them): ${existing}. Return ONLY a JSON array (no markdown) with this shape:
-[{"id":"${worldId}new1","difficulty":"easy","ru":"Russian question","en":"English question","answers":[{"ru":"Рус","en":"Eng","correct":true},{"ru":"Рус","en":"Eng","correct":false},{"ru":"Рус","en":"Eng","correct":false},{"ru":"Рус","en":"Eng","correct":false}],"cardName":"Name","cardEmoji":"🌟","cardRarity":"common","imagePrompt":"vivid children illustration description"}]`;
+      const prompt=questionPrompt(world,5,'2 easy, 2 medium, 1 hard',existing);
       log.textContent+='📡 Запрос в Claude...\n';
-      const text=await callClaude(prompt,2000);
+      const text=await callClaude(prompt,3000);
       const newQs=JSON.parse(text.replace(/```json|```/g,'').trim());
       world.questions.push(...newQs);
       log.textContent+=`✅ Добавлено ${newQs.length} новых вопросов! Всего: ${world.questions.length}\n`;
@@ -1018,11 +1517,11 @@ Rarities: common for easy, rare for medium, legendary for hard. Exactly 4 answer
     if(!nameRu||!topic){ log.style.display='block'; log.textContent='❌ Заполните название и тему'; return; }
     log.style.display='block'; log.textContent='⏳ Создаём новый мир...\n';
     try{
-      const prompt=`Generate 15 quiz questions about "${topic}" for an 8-year-old girl named Maiia. Easy and medium difficulty only. Return ONLY a JSON object (no markdown):
-{"id":"${nameRu.toLowerCase().replace(/\s/g,'_')}","name":"${nameEn||nameRu}","nameRu":"${nameRu}","emoji":"${emoji}","gradient":"linear-gradient(135deg,#1a237e 0%,#283593 50%,#3949ab 100%)","accent":"#5c6bc0","questions":[...15 questions with shape: {"id":"q1","difficulty":"easy","ru":"Russian question","en":"English question","answers":[{"ru":"Рус","en":"Eng","correct":true},{"ru":"Рус","en":"Eng","correct":false},{"ru":"Рус","en":"Eng","correct":false},{"ru":"Рус","en":"Eng","correct":false}],"cardName":"Name","cardEmoji":"🌟","cardRarity":"common","imagePrompt":"vivid children illustration"}]}`;
+      const wid=nameRu.toLowerCase().replace(/\s/g,'_');
+      const prompt=questionPrompt({id:wid,name:nameEn||nameRu,aiTopic:topic},20,'7 easy, 9 medium and 4 hard','(none)');
       log.textContent+='📡 Запрос в Claude...\n';
-      const text=await callClaude(prompt,5000);
-      const newWorld=JSON.parse(text.replace(/```json|```/g,'').trim());
+      const text=await callClaude(prompt,8000);
+      const newWorld={id:wid,name:nameEn||nameRu,nameRu,emoji,aiTopic:topic,gradient:'linear-gradient(135deg,#1a237e 0%,#283593 50%,#3949ab 100%)',accent:'#5c6bc0',questions:parseJSON(text)};
       WORLDS.push(newWorld);
       log.textContent+=`✅ Мир "${nameRu}" создан с ${newWorld.questions?.length||0} вопросами!\n`;
       log.textContent+='🔄 Закройте панель и выберите новый мир на главном экране.';
@@ -1091,7 +1590,7 @@ Rarities: common for easy, rare for medium, legendary for hard. Exactly 4 answer
     if(confirm('Сбросить все звёзды?')){ state.stars=0; S.set(KEYS.stars,0); alert('✅ Звёзды сброшены'); }
   });
   document.getElementById('resetWardrobeBtn').addEventListener('click',()=>{
-    if(confirm('Сбросить весь гардероб?')){ state.wardrobe=[]; state.equipped={hair:null,clothes:null,accessory:null}; saveState(); alert('✅ Гардероб сброшен'); }
+    if(confirm('Сбросить все вещи собачки?')){ state.items=[]; state.equipped={}; saveState(); alert('✅ Вещи собачки сброшены'); }
   });
 }
 
