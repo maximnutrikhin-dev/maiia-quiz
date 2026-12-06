@@ -102,7 +102,7 @@
 
     <div style="text-align:center;margin-top:8px">
       <button class="admin-btn danger" id="resetStarsBtn">⚠️ Сбросить звёзды</button>
-      <button class="admin-btn danger" id="resetWardrobeBtn">⚠️ Сбросить вещи собачки</button>
+      <button class="admin-btn danger" id="resetWardrobeBtn">⚠️ Сбросить вещи и трофеи</button>
     </div>
   </div>
 </div>
@@ -249,6 +249,139 @@ const WORLDS = [
         cardName:"Сапсан", cardEmoji:"🦅", cardRarity:"legendary",
         funFact:"Сапсан пикирует со скоростью больше 300 км/ч — быстрее гоночной машины!",
         funFactEn:"A peregrine falcon dives at over 300 km/h — faster than a racing car!" },
+    ]
+  },
+  {
+    id: "geography",
+    name: "Around the World",
+    nameRu: "Вокруг Света",
+    emoji: "🌍",
+    gradient: "linear-gradient(135deg,#01579b 0%,#0288d1 50%,#81d4fa 100%)",
+    accent: "#4fc3f7",
+    aiTopic: "very easy world geography for young children: countries, capitals, continents, oceans, famous landmarks",
+    round: {easy:10},   // свой раунд для этого мира
+    questions: [
+      // ── EASY ────────────────────────────────────────
+      { id:"g1", difficulty:"easy",
+        ru:"Какой город — столица Великобритании?", en:"What is the capital of the United Kingdom?",
+        answers:[{ru:"Лондон 🇬🇧",en:"London 🇬🇧",correct:true},{ru:"Париж",en:"Paris",correct:false},{ru:"Берлин",en:"Berlin",correct:false},{ru:"Мадрид",en:"Madrid",correct:false}],
+        cardName:"Лондон", cardEmoji:"💂", cardRarity:"common",
+        funFact:"Биг-Бен — это не башня, а огромный колокол внутри часовой башни!",
+        funFactEn:"Big Ben isn't the tower — it's the huge bell inside the clock tower!" },
+      { id:"g2", difficulty:"easy",
+        ru:"Какой город — столица Франции?", en:"What is the capital of France?",
+        answers:[{ru:"Париж 🇫🇷",en:"Paris 🇫🇷",correct:true},{ru:"Рим",en:"Rome",correct:false},{ru:"Лондон",en:"London",correct:false},{ru:"Вена",en:"Vienna",correct:false}],
+        cardName:"Париж", cardEmoji:"🗼", cardRarity:"common",
+        funFact:"В Париже стоит знаменитая Эйфелева башня.",
+        funFactEn:"The famous Eiffel Tower stands in Paris." },
+      { id:"g3", difficulty:"easy",
+        ru:"В каком городе стоят Бранденбургские ворота?", en:"Which city is the Brandenburg Gate in?",
+        answers:[{ru:"Берлин 🇩🇪",en:"Berlin 🇩🇪",correct:true},{ru:"Москва",en:"Moscow",correct:false},{ru:"Лондон",en:"London",correct:false},{ru:"Рим",en:"Rome",correct:false}],
+        cardName:"Берлин", cardEmoji:"🏛️", cardRarity:"common",
+        funFact:"Берлин — столица Германии. Наверху ворот — колесница с четырьмя конями.",
+        funFactEn:"Berlin is Germany's capital. On top of the gate is a chariot with four horses." },
+      { id:"g4", difficulty:"easy",
+        ru:"Какой город — столица России?", en:"What is the capital of Russia?",
+        answers:[{ru:"Москва 🇷🇺",en:"Moscow 🇷🇺",correct:true},{ru:"Санкт-Петербург",en:"St Petersburg",correct:false},{ru:"Казань",en:"Kazan",correct:false},{ru:"Новосибирск",en:"Novosibirsk",correct:false}],
+        cardName:"Москва", cardEmoji:"🏰", cardRarity:"common",
+        funFact:"В Москве находятся Кремль и Красная площадь.",
+        funFactEn:"Moscow is home to the Kremlin and Red Square." },
+      { id:"g5", difficulty:"easy",
+        ru:"Какой океан самый большой?", en:"Which is the biggest ocean?",
+        answers:[{ru:"Тихий 🌊",en:"Pacific 🌊",correct:true},{ru:"Атлантический",en:"Atlantic",correct:false},{ru:"Индийский",en:"Indian",correct:false},{ru:"Северный Ледовитый",en:"Arctic",correct:false}],
+        cardName:"Тихий океан", cardEmoji:"🌊", cardRarity:"common",
+        funFact:"Тихий океан больше, чем вся суша Земли вместе!",
+        funFactEn:"The Pacific is bigger than all the land on Earth put together!" },
+      { id:"g6", difficulty:"easy",
+        ru:"Какая гора самая высокая в мире?", en:"Which is the highest mountain in the world?",
+        answers:[{ru:"Эверест 🏔️",en:"Everest 🏔️",correct:true},{ru:"Эльбрус",en:"Elbrus",correct:false},{ru:"Монблан",en:"Mont Blanc",correct:false},{ru:"Килиманджаро",en:"Kilimanjaro",correct:false}],
+        cardName:"Эверест", cardEmoji:"🏔️", cardRarity:"common",
+        funFact:"Высота Эвереста — почти 9 километров!",
+        funFactEn:"Everest is almost 9 kilometres high!" },
+      { id:"g7", difficulty:"easy",
+        ru:"Какой материк самый холодный?", en:"Which continent is the coldest?",
+        answers:[{ru:"Антарктида 🐧",en:"Antarctica 🐧",correct:true},{ru:"Африка",en:"Africa",correct:false},{ru:"Австралия",en:"Australia",correct:false},{ru:"Европа",en:"Europe",correct:false}],
+        cardName:"Антарктида", cardEmoji:"🐧", cardRarity:"common",
+        funFact:"В Антарктиде живут пингвины, а белые медведи — далеко на севере, в Арктике.",
+        funFactEn:"Penguins live in Antarctica, while polar bears live far north in the Arctic." },
+      { id:"g8", difficulty:"easy",
+        ru:"В какой стране живут кенгуру?", en:"Which country do kangaroos live in?",
+        answers:[{ru:"Австралия 🦘",en:"Australia 🦘",correct:true},{ru:"Африка",en:"Africa",correct:false},{ru:"Канада",en:"Canada",correct:false},{ru:"Индия",en:"India",correct:false}],
+        cardName:"Австралия", cardEmoji:"🦘", cardRarity:"common",
+        funFact:"Коалы тоже живут только в Австралии.",
+        funFactEn:"Koalas also live only in Australia." },
+      { id:"g9", difficulty:"easy",
+        ru:"Какая страна на карте похожа на сапог?", en:"Which country looks like a boot on the map?",
+        answers:[{ru:"Италия 🇮🇹",en:"Italy 🇮🇹",correct:true},{ru:"Испания",en:"Spain",correct:false},{ru:"Франция",en:"France",correct:false},{ru:"Греция",en:"Greece",correct:false}],
+        cardName:"Италия", cardEmoji:"🍕", cardRarity:"common",
+        funFact:"Италия — родина пиццы!",
+        funFactEn:"Italy is the home of pizza!" },
+      { id:"g10", difficulty:"easy",
+        ru:"В какой стране стоят древние пирамиды?", en:"Which country has the ancient pyramids?",
+        answers:[{ru:"Египет 🐪",en:"Egypt 🐪",correct:true},{ru:"Китай",en:"China",correct:false},{ru:"Бразилия",en:"Brazil",correct:false},{ru:"Канада",en:"Canada",correct:false}],
+        cardName:"Пирамиды", cardEmoji:"🔺", cardRarity:"common",
+        funFact:"Пирамидам больше 4000 лет!",
+        funFactEn:"The pyramids are more than 4,000 years old!" },
+      { id:"g11", difficulty:"easy",
+        ru:"Какая страна самая большая в мире?", en:"Which is the biggest country in the world?",
+        answers:[{ru:"Россия",en:"Russia",correct:true},{ru:"Китай",en:"China",correct:false},{ru:"США",en:"USA",correct:false},{ru:"Канада",en:"Canada",correct:false}],
+        cardName:"Россия", cardEmoji:"🗺️", cardRarity:"common",
+        funFact:"В России так много часовых поясов, что на одном конце утро, а на другом — вечер.",
+        funFactEn:"Russia is so big that it's morning at one end and evening at the other." },
+      { id:"g12", difficulty:"easy",
+        ru:"Что такое Сахара?", en:"What is the Sahara?",
+        answers:[{ru:"Пустыня 🏜️",en:"A desert 🏜️",correct:true},{ru:"Море",en:"A sea",correct:false},{ru:"Гора",en:"A mountain",correct:false},{ru:"Город",en:"A city",correct:false}],
+        cardName:"Сахара", cardEmoji:"🏜️", cardRarity:"common",
+        funFact:"Сахара — самая большая жаркая пустыня на Земле.",
+        funFactEn:"The Sahara is the biggest hot desert on Earth." },
+      { id:"g13", difficulty:"easy",
+        ru:"Какой лист нарисован на флаге Канады?", en:"Which leaf is on the flag of Canada?",
+        answers:[{ru:"Кленовый 🍁",en:"Maple 🍁",correct:true},{ru:"Дубовый",en:"Oak",correct:false},{ru:"Берёзовый",en:"Birch",correct:false},{ru:"Пальмовый",en:"Palm",correct:false}],
+        cardName:"Канада", cardEmoji:"🍁", cardRarity:"common",
+        funFact:"Из сока клёна в Канаде делают сладкий кленовый сироп.",
+        funFactEn:"In Canada, maple tree sap is made into sweet maple syrup." },
+      { id:"g14", difficulty:"easy",
+        ru:"В какой стране в дикой природе живут панды?", en:"Which country do pandas live in the wild?",
+        answers:[{ru:"Китай 🐼",en:"China 🐼",correct:true},{ru:"Япония",en:"Japan",correct:false},{ru:"Австралия",en:"Australia",correct:false},{ru:"Мексика",en:"Mexico",correct:false}],
+        cardName:"Китай", cardEmoji:"🐼", cardRarity:"common",
+        funFact:"В Китае построили Великую Китайскую стену — она очень-очень длинная.",
+        funFactEn:"China built the Great Wall — it is very, very long." },
+      { id:"g15", difficulty:"easy",
+        ru:"В каком городе стоит Статуя Свободы?", en:"Which city is the Statue of Liberty in?",
+        answers:[{ru:"Нью-Йорк 🗽",en:"New York 🗽",correct:true},{ru:"Лондон",en:"London",correct:false},{ru:"Париж",en:"Paris",correct:false},{ru:"Сидней",en:"Sydney",correct:false}],
+        cardName:"Статуя Свободы", cardEmoji:"🗽", cardRarity:"common",
+        funFact:"Статую Свободы подарила Америке Франция.",
+        funFactEn:"France gave the Statue of Liberty to America as a gift." },
+      { id:"g16", difficulty:"easy",
+        ru:"С какой стороны встаёт солнце?", en:"Where does the sun rise?",
+        answers:[{ru:"На востоке 🌅",en:"In the east 🌅",correct:true},{ru:"На западе",en:"In the west",correct:false},{ru:"На севере",en:"In the north",correct:false},{ru:"На юге",en:"In the south",correct:false}],
+        cardName:"Восход", cardEmoji:"🌅", cardRarity:"common",
+        funFact:"А садится солнце на западе.",
+        funFactEn:"And the sun sets in the west." },
+      { id:"g17", difficulty:"easy",
+        ru:"Какая река течёт через Лондон?", en:"Which river flows through London?",
+        answers:[{ru:"Темза",en:"The Thames",correct:true},{ru:"Сена",en:"The Seine",correct:false},{ru:"Нил",en:"The Nile",correct:false},{ru:"Волга",en:"The Volga",correct:false}],
+        cardName:"Темза", cardEmoji:"🌉", cardRarity:"common",
+        funFact:"Сена течёт через Париж, а Шпрее — через Берлин.",
+        funFactEn:"The Seine flows through Paris, and the Spree through Berlin." },
+      { id:"g18", difficulty:"easy",
+        ru:"На каком материке растут джунгли Амазонки?", en:"Which continent has the Amazon rainforest?",
+        answers:[{ru:"Южная Америка 🦜",en:"South America 🦜",correct:true},{ru:"Африка",en:"Africa",correct:false},{ru:"Европа",en:"Europe",correct:false},{ru:"Австралия",en:"Australia",correct:false}],
+        cardName:"Амазония", cardEmoji:"🦜", cardRarity:"common",
+        funFact:"В джунглях Амазонки живут яркие попугаи ара и ленивцы.",
+        funFactEn:"Bright macaws and sloths live in the Amazon rainforest." },
+      { id:"g19", difficulty:"easy",
+        ru:"Как называется земля, со всех сторон окружённая водой?", en:"What do you call land with water all around it?",
+        answers:[{ru:"Остров 🏝️",en:"An island 🏝️",correct:true},{ru:"Полуостров",en:"A peninsula",correct:false},{ru:"Гора",en:"A mountain",correct:false},{ru:"Пустыня",en:"A desert",correct:false}],
+        cardName:"Остров", cardEmoji:"🏝️", cardRarity:"common",
+        funFact:"Великобритания находится на островах.",
+        funFactEn:"The United Kingdom is on islands." },
+      { id:"g20", difficulty:"easy",
+        ru:"Какая страна славится тюльпанами и ветряными мельницами?", en:"Which country is famous for tulips and windmills?",
+        answers:[{ru:"Нидерланды 🌷",en:"The Netherlands 🌷",correct:true},{ru:"Египет",en:"Egypt",correct:false},{ru:"Австралия",en:"Australia",correct:false},{ru:"Россия",en:"Russia",correct:false}],
+        cardName:"Нидерланды", cardEmoji:"🌷", cardRarity:"common",
+        funFact:"В Нидерландах велосипедов больше, чем людей!",
+        funFactEn:"The Netherlands has more bicycles than people!" },
     ]
   },
   {
@@ -787,6 +920,140 @@ const WORLDS = [
         funFactEn:"The Snitch opened only at the very end, just as its message said." },
     ]
   },
+  {
+    id: "hobbit",
+    name: "The Hobbit",
+    nameRu: "Хоббит",
+    emoji: "💍",
+    gradient: "linear-gradient(135deg,#1b5e20 0%,#558b2f 50%,#ffca28 100%)",
+    accent: "#9ccc65",
+    aiTopic: "the book 'The Hobbit' by J.R.R. Tolkien (characters, places and adventures; use names from the Russian Rakhmanova translation)",
+    round: {easy:5, medium:5},   // свой раунд для этого мира
+    questions: [
+      // ── EASY ────────────────────────────────────────
+      { id:"h1", difficulty:"easy",
+        ru:"Как зовут хоббита — главного героя книги?", en:"What is the name of the hobbit hero of the book?",
+        answers:[{ru:"Бильбо Бэггинс",en:"Bilbo Baggins",correct:true},{ru:"Фродо Бэггинс",en:"Frodo Baggins",correct:false},{ru:"Сэм Гэмджи",en:"Sam Gamgee",correct:false},{ru:"Пиппин",en:"Pippin",correct:false}],
+        cardName:"Бильбо", cardEmoji:"🧑‍🦱", cardRarity:"common",
+        funFact:"Когда началось приключение, Бильбо было около пятидесяти лет.",
+        funFactEn:"When the adventure began, Bilbo was about fifty years old." },
+      { id:"h2", difficulty:"easy",
+        ru:"Где живут хоббиты?", en:"Where do hobbits live?",
+        answers:[{ru:"В уютных норах в холмах",en:"In cosy holes in hills",correct:true},{ru:"В высоких замках",en:"In tall castles",correct:false},{ru:"На деревьях",en:"Up in trees",correct:false},{ru:"В ледяных пещерах",en:"In ice caves",correct:false}],
+        cardName:"Нора хоббита", cardEmoji:"🚪", cardRarity:"common",
+        funFact:"У норы Бильбо круглая зелёная дверь с блестящей жёлтой ручкой прямо посередине.",
+        funFactEn:"Bilbo's hole has a round green door with a shiny yellow knob right in the middle." },
+      { id:"h3", difficulty:"easy",
+        ru:"Какой волшебник пришёл в гости к Бильбо?", en:"Which wizard came to visit Bilbo?",
+        answers:[{ru:"Гэндальф 🧙‍♂️",en:"Gandalf 🧙‍♂️",correct:true},{ru:"Дамблдор",en:"Dumbledore",correct:false},{ru:"Мерлин",en:"Merlin",correct:false},{ru:"Саруман",en:"Saruman",correct:false}],
+        cardName:"Гэндальф", cardEmoji:"🧙‍♂️", cardRarity:"common",
+        funFact:"Гэндальф нацарапал на двери Бильбо тайный знак для гномов.",
+        funFactEn:"Gandalf scratched a secret sign on Bilbo's door for the dwarves." },
+      { id:"h4", difficulty:"easy",
+        ru:"Сколько гномов отправились в поход?", en:"How many dwarves went on the quest?",
+        answers:[{ru:"13",en:"13",correct:true},{ru:"7",en:"7",correct:false},{ru:"12",en:"12",correct:false},{ru:"3",en:"3",correct:false}],
+        cardName:"Тринадцать гномов", cardEmoji:"⛏️", cardRarity:"common",
+        funFact:"Предводитель гномов — Торин Дубощит.",
+        funFactEn:"The leader of the dwarves is Thorin Oakenshield." },
+      { id:"h5", difficulty:"easy",
+        ru:"Как зовут дракона в книге «Хоббит»?", en:"What is the dragon's name in 'The Hobbit'?",
+        answers:[{ru:"Смауг 🐉",en:"Smaug 🐉",correct:true},{ru:"Норберт",en:"Norbert",correct:false},{ru:"Беззубик",en:"Toothless",correct:false},{ru:"Горыныч",en:"Gorynych",correct:false}],
+        cardName:"Смауг", cardEmoji:"🐉", cardRarity:"common",
+        funFact:"Смауг спал на огромной горе золота и драгоценностей.",
+        funFactEn:"Smaug slept on a huge pile of gold and jewels." },
+      { id:"h6", difficulty:"easy",
+        ru:"Что особенного в ногах хоббитов?", en:"What is special about hobbits' feet?",
+        answers:[{ru:"Они мохнатые, и хоббиты ходят без обуви",en:"They're hairy, and hobbits go barefoot",correct:true},{ru:"Они очень длинные",en:"They're very long",correct:false},{ru:"У них копыта",en:"They have hooves",correct:false},{ru:"Они светятся",en:"They glow",correct:false}],
+        cardName:"Мохнатые лапы", cardEmoji:"🦶", cardRarity:"common",
+        funFact:"Подошвы у хоббитов такие крепкие, что башмаки им не нужны.",
+        funFactEn:"Hobbits' soles are so tough they don't need shoes." },
+      { id:"h7", difficulty:"easy",
+        ru:"Что Бильбо нашёл в тёмной пещере под горами?", en:"What did Bilbo find in a dark cave under the mountains?",
+        answers:[{ru:"Волшебное кольцо 💍",en:"A magic ring 💍",correct:true},{ru:"Меч",en:"A sword",correct:false},{ru:"Корону",en:"A crown",correct:false},{ru:"Карту",en:"A map",correct:false}],
+        cardName:"Кольцо", cardEmoji:"💍", cardRarity:"common",
+        funFact:"Кольцо делает невидимым того, кто его наденет.",
+        funFactEn:"The ring makes whoever wears it invisible." },
+      { id:"h8", difficulty:"easy",
+        ru:"Кто такой Голлум?", en:"Who is Gollum?",
+        answers:[{ru:"Существо у подземного озера",en:"A creature by an underground lake",correct:true},{ru:"Дракон",en:"A dragon",correct:false},{ru:"Гном",en:"A dwarf",correct:false},{ru:"Орёл",en:"An eagle",correct:false}],
+        cardName:"Голлум", cardEmoji:"🐟", cardRarity:"common",
+        funFact:"Голлум называл кольцо «моя прелесть».",
+        funFactEn:"Gollum called the ring 'my precious'." },
+      { id:"h9", difficulty:"easy",
+        ru:"Кто спас путников, когда их окружили волки и гоблины?", en:"Who rescued the travellers when wolves and goblins surrounded them?",
+        answers:[{ru:"Орлы 🦅",en:"Eagles 🦅",correct:true},{ru:"Драконы",en:"Dragons",correct:false},{ru:"Эльфы",en:"Elves",correct:false},{ru:"Медведи",en:"Bears",correct:false}],
+        cardName:"Орлы", cardEmoji:"🦅", cardRarity:"common",
+        funFact:"Орлы унесли гномов, Бильбо и Гэндальфа прямо с верхушек деревьев.",
+        funFactEn:"The eagles carried the dwarves, Bilbo and Gandalf right off the treetops." },
+      { id:"h10", difficulty:"easy",
+        ru:"Как называется гора, где жил дракон?", en:"What is the mountain where the dragon lived called?",
+        answers:[{ru:"Одинокая гора ⛰️",en:"The Lonely Mountain ⛰️",correct:true},{ru:"Огненная гора",en:"The Fire Mountain",correct:false},{ru:"Белая гора",en:"The White Mountain",correct:false},{ru:"Сахарная гора",en:"The Sugar Mountain",correct:false}],
+        cardName:"Одинокая гора", cardEmoji:"⛰️", cardRarity:"common",
+        funFact:"Раньше в Одинокой горе было богатое царство гномов.",
+        funFactEn:"Long ago the Lonely Mountain was a rich dwarf kingdom." },
+      // ── MEDIUM ────────────────────────────────────────
+      { id:"h11", difficulty:"medium",
+        ru:"Как Бильбо назвал свой меч?", en:"What did Bilbo name his sword?",
+        answers:[{ru:"Жало",en:"Sting",correct:true},{ru:"Гром",en:"Thunder",correct:false},{ru:"Коготь",en:"Claw",correct:false},{ru:"Молния",en:"Lightning",correct:false}],
+        cardName:"Жало", cardEmoji:"🗡️", cardRarity:"rare",
+        funFact:"Бильбо дал мечу имя после битвы с огромными пауками в лесу.",
+        funFactEn:"Bilbo named his sword after fighting giant spiders in the forest." },
+      { id:"h12", difficulty:"medium",
+        ru:"В какую игру Бильбо играл с Голлумом?", en:"What game did Bilbo play with Gollum?",
+        answers:[{ru:"В загадки",en:"Riddles",correct:true},{ru:"В прятки",en:"Hide and seek",correct:false},{ru:"В шахматы",en:"Chess",correct:false},{ru:"В карты",en:"Cards",correct:false}],
+        cardName:"Игра в загадки", cardEmoji:"❓", cardRarity:"rare",
+        funFact:"Последний вопрос Бильбо был: «Что у меня в кармане?»",
+        funFactEn:"Bilbo's last question was: 'What have I got in my pocket?'" },
+      { id:"h13", difficulty:"medium",
+        ru:"В кого умел превращаться Беорн?", en:"What could Beorn turn into?",
+        answers:[{ru:"В медведя 🐻",en:"A bear 🐻",correct:true},{ru:"В волка",en:"A wolf",correct:false},{ru:"В орла",en:"An eagle",correct:false},{ru:"В дракона",en:"A dragon",correct:false}],
+        cardName:"Беорн", cardEmoji:"🐻", cardRarity:"rare",
+        funFact:"В доме Беорна животные помогали накрывать на стол.",
+        funFactEn:"In Beorn's house, animals helped to set the table." },
+      { id:"h14", difficulty:"medium",
+        ru:"Как гномы сбежали из темницы короля эльфов?", en:"How did the dwarves escape from the Elvenking's dungeon?",
+        answers:[{ru:"В бочках по реке",en:"In barrels down the river",correct:true},{ru:"На орлах",en:"On eagles",correct:false},{ru:"Через подкоп",en:"Through a tunnel",correct:false},{ru:"На лодке",en:"In a boat",correct:false}],
+        cardName:"Побег в бочках", cardEmoji:"🛢️", cardRarity:"rare",
+        funFact:"Бильбо придумал этот план, пока ходил невидимым в кольце.",
+        funFactEn:"Bilbo came up with the plan while wearing the ring and invisible." },
+      { id:"h15", difficulty:"medium",
+        ru:"Как называется тёмный лес, через который шли гномы?", en:"What is the dark forest the dwarves walked through called?",
+        answers:[{ru:"Лихолесье 🌲",en:"Mirkwood 🌲",correct:true},{ru:"Запретный лес",en:"The Forbidden Forest",correct:false},{ru:"Изумрудный лес",en:"The Emerald Forest",correct:false},{ru:"Солнечный лес",en:"The Sunny Forest",correct:false}],
+        cardName:"Лихолесье", cardEmoji:"🌲", cardRarity:"rare",
+        funFact:"Гэндальф строго сказал: с тропы в этом лесу сходить нельзя!",
+        funFactEn:"Gandalf warned them: never leave the path in this forest!" },
+      { id:"h16", difficulty:"medium",
+        ru:"Кто победил дракона Смауга?", en:"Who defeated Smaug the dragon?",
+        answers:[{ru:"Лучник Бард",en:"Bard the Bowman",correct:true},{ru:"Бильбо",en:"Bilbo",correct:false},{ru:"Торин",en:"Thorin",correct:false},{ru:"Гэндальф",en:"Gandalf",correct:false}],
+        cardName:"Бард", cardEmoji:"🏹", cardRarity:"rare",
+        funFact:"Бард попал в дракона своей последней, чёрной стрелой.",
+        funFactEn:"Bard hit the dragon with his last, black arrow." },
+      { id:"h17", difficulty:"medium",
+        ru:"Кто подсказал Барду, куда стрелять?", en:"Who told Bard where to shoot?",
+        answers:[{ru:"Старый дрозд",en:"An old thrush",correct:true},{ru:"Ворон",en:"A raven",correct:false},{ru:"Орёл",en:"An eagle",correct:false},{ru:"Сова",en:"An owl",correct:false}],
+        cardName:"Дрозд", cardEmoji:"🐦", cardRarity:"rare",
+        funFact:"Бильбо заметил, что на груди у Смауга есть место без чешуи, а дрозд это подслушал.",
+        funFactEn:"Bilbo spotted a bare patch on Smaug's chest, and the thrush overheard." },
+      { id:"h18", difficulty:"medium",
+        ru:"Как называется долина эльфов, где жил мудрый Элронд?", en:"What is the elves' valley where wise Elrond lived called?",
+        answers:[{ru:"Ривенделл",en:"Rivendell",correct:true},{ru:"Хогсмид",en:"Hogsmeade",correct:false},{ru:"Лихолесье",en:"Mirkwood",correct:false},{ru:"Нарния",en:"Narnia",correct:false}],
+        cardName:"Ривенделл", cardEmoji:"🧝", cardRarity:"rare",
+        funFact:"Элронд разглядел на карте Торина тайные лунные руны.",
+        funFactEn:"Elrond found secret moon-letters on Thorin's map." },
+      { id:"h19", difficulty:"medium",
+        ru:"Какой самый драгоценный камень искал Торин?", en:"Which precious jewel was Thorin looking for?",
+        answers:[{ru:"Аркенстон — Сердце Горы",en:"The Arkenstone — Heart of the Mountain",correct:true},{ru:"Философский камень",en:"The Philosopher's Stone",correct:false},{ru:"Огромный изумруд",en:"A huge emerald",correct:false},{ru:"Красный рубин",en:"A red ruby",correct:false}],
+        cardName:"Аркенстон", cardEmoji:"💎", cardRarity:"rare",
+        funFact:"Бильбо нашёл Аркенстон в сокровищах дракона раньше всех.",
+        funFactEn:"Bilbo found the Arkenstone in the dragon's hoard before anyone else." },
+      { id:"h20", difficulty:"medium",
+        ru:"Как называется великая битва в конце книги?", en:"What is the great battle at the end of the book called?",
+        answers:[{ru:"Битва Пяти Воинств",en:"The Battle of Five Armies",correct:true},{ru:"Битва за Хогвартс",en:"The Battle of Hogwarts",correct:false},{ru:"Битва драконов",en:"The Battle of Dragons",correct:false},{ru:"Битва у моста",en:"The Battle of the Bridge",correct:false}],
+        cardName:"Битва Пяти Воинств", cardEmoji:"⚔️", cardRarity:"rare",
+        funFact:"Эльфы, люди и гномы вместе сражались против гоблинов и волков.",
+        funFactEn:"Elves, men and dwarves fought together against goblins and wolves." },
+    ]
+  },
 ];
 
 /* ============================================================
@@ -797,7 +1064,7 @@ const WORLDS = [
 const CONFIG = {
   points: { easy: 5, medium: 10, hard: 15 },
   tryStar: 1,                                   // утешительная звёздочка за неправильный ответ
-  round: { easy: 4, medium: 4, hard: 2 },       // сколько вопросов каждого уровня в одном раунде (идут по порядку: лёгкие → сложные)
+  round: { easy: 4, medium: 4, hard: 2 },       // раунд по умолчанию (у мира может быть свой round)
   pet: { defaultName: "Коржик", breed: "корги" },
   rarity: {
     common:    { label:"Обычная",      color:"#aaa",    glow:"#aaa" },
@@ -806,67 +1073,389 @@ const CONFIG = {
   },
   diffLabels: { easy:"Легко / Easy", medium:"Средне / Medium", hard:"Сложно / Hard" },
   diffColors: { easy:"#52b788", medium:"#f4a261", hard:"#e63946" },
+
+  // Редкость вещей в магазине
+  itemRarity: {
+    common:    { ru:"Обычная",     en:"Common",    color:"#b0bec5" },
+    rare:      { ru:"Редкая",      en:"Rare",      color:"#42a5f5" },
+    epic:      { ru:"Эпическая",   en:"Epic",      color:"#ba68c8" },
+    legendary: { ru:"Легендарная", en:"Legendary", color:"#ffc107" },
+  },
+  // Уровень стиля = сколько вещей у собачки. need у вещи = сколько вещей нужно, чтобы её открыть.
+  styleLevels: [
+    { items:0,   ru:"Щеночек",          en:"Puppy",          emoji:"🐾" },
+    { items:5,   ru:"Модница",          en:"Fashionista",    emoji:"🎀" },
+    { items:15,  ru:"Стилист",          en:"Stylist",        emoji:"✂️" },
+    { items:30,  ru:"Звезда моды",      en:"Fashion Star",   emoji:"🌟" },
+    { items:60,  ru:"Королева стиля",   en:"Style Queen",    emoji:"👑" },
+    { items:100, ru:"Легенда гардероба",en:"Wardrobe Legend",emoji:"💎" },
+  ],
   tabs: {
-    outfit: { ru:"Наряды",     en:"Outfits", emoji:"🎀" },
-    magic:  { ru:"Волшебство", en:"Magic",   emoji:"🪄" },
-    room:   { ru:"Комната",    en:"Room",    emoji:"🏠" },
+    head:  { ru:"Голова",   en:"Head",    emoji:"🎩" },
+    face:  { ru:"Мордочка", en:"Face",    emoji:"👓" },
+    neck:  { ru:"Шейка",    en:"Neck",    emoji:"🧣" },
+    body:  { ru:"Одежда",   en:"Clothes", emoji:"👗" },
+    feet:  { ru:"Лапки",    en:"Paws",    emoji:"🥾" },
+    back:  { ru:"Крылья и хвостик", en:"Wings & Tail", emoji:"🦋" },
+    magic: { ru:"Волшебство", en:"Magic", emoji:"🪄" },
+    room:  { ru:"Комната",  en:"Room",    emoji:"🏠" },
+  },
+  // Слот → вкладка и слой (меньше 50 = за собачкой, больше 50 = поверх)
+  slots: {
+    wall:{tab:"room",z:1}, lights:{tab:"room",z:4}, window:{tab:"room",z:5}, fire:{tab:"room",z:5}, owl:{tab:"room",z:6}, corner:{tab:"room",z:7},
+    rug:{tab:"room",z:14}, treasure:{tab:"room",z:16}, bed:{tab:"room",z:20},
+    back:{tab:"back",z:30}, broom:{tab:"magic",z:40},
+    tail:{tab:"back",z:55}, feet:{tab:"feet",z:58}, body:{tab:"body",z:60}, book:{tab:"magic",z:60},
+    ball:{tab:"room",z:62}, bowl:{tab:"room",z:62}, buddy:{tab:"magic",z:63},
+    neck:{tab:"neck",z:70}, face:{tab:"face",z:75}, head:{tab:"head",z:80},
+    wand:{tab:"magic",z:85}, snitch:{tab:"magic",z:90}, ring:{tab:"magic",z:90}, gem:{tab:"magic",z:90},
   },
 };
 
 /* ── SHOP: вещи для собачки и её комнаты ──────────────────────
-   tab   — вкладка магазина (outfit / magic / room)
-   slot  — место: в одном слоте может быть надета только одна вещь
-   z     — слой: меньше 50 = за собачкой, больше 50 = поверх неё
-   svg   — картинка в сцене 400×300 (собачка сидит в центре, x≈200)
-   {INITIAL} в svg заменяется первой буквой имени собачки
+   slot   — куда надевается (в одном слоте одна вещь)
+   art, c — форма из SECTION 2b и её цвета [основной, отделка]
+   cost   — цена в звёздах, rarity — редкость
+   need   — (необязательно) сколько вещей должно быть, чтобы открыть
    ───────────────────────────────────────────────────────────── */
 const SHOP_ITEMS = [
-  // ── Наряды ──
-  { id:"bow", tab:"outfit", slot:"head", z:80, cost:10, nameRu:"Розовый бантик", name:"Pink Bow", emoji:"🎀",
-    svg:`<polygon points="200,118 176,104 178,132" fill="#ff6fae" stroke="#e0418a" stroke-width="2" stroke-linejoin="round"/><polygon points="200,118 224,104 222,132" fill="#ff6fae" stroke="#e0418a" stroke-width="2" stroke-linejoin="round"/><circle cx="200" cy="118" r="7" fill="#ff3d8b"/>` },
-  { id:"collar", tab:"outfit", slot:"neck", z:70, cost:15, nameRu:"Ошейник с медалькой", name:"Collar & Medal", emoji:"🏅",
-    svg:`<rect x="164" y="196" width="72" height="11" rx="5.5" fill="#1e88e5"/><circle cx="200" cy="214" r="9" fill="#ffd54f" stroke="#f9a825" stroke-width="2"/><text x="200" y="218.5" font-size="11" text-anchor="middle" fill="#c77800">★</text>` },
-  { id:"glasses", tab:"outfit", slot:"face", z:75, cost:25, nameRu:"Очки и шрам как у Гарри", name:"Harry's Glasses & Scar", emoji:"👓",
-    svg:`<circle cx="178" cy="156" r="13" fill="rgba(255,255,255,0.18)" stroke="#222" stroke-width="3"/><circle cx="222" cy="156" r="13" fill="rgba(255,255,255,0.18)" stroke="#222" stroke-width="3"/><line x1="191" y1="155" x2="209" y2="155" stroke="#222" stroke-width="3"/><line x1="165" y1="153" x2="152" y2="148" stroke="#222" stroke-width="3"/><line x1="235" y1="153" x2="248" y2="148" stroke="#222" stroke-width="3"/><polyline points="204,122 197,131 205,132 198,141" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>` },
-  { id:"scarf", tab:"outfit", slot:"neck", z:70, cost:30, nameRu:"Шарф Гриффиндора", name:"Gryffindor Scarf", emoji:"🧣",
-    svg:`<rect x="156" y="192" width="88" height="20" rx="10" fill="#b71c1c"/><rect x="174" y="192" width="9" height="20" fill="#ffc107"/><rect x="196" y="192" width="9" height="20" fill="#ffc107"/><rect x="218" y="192" width="9" height="20" fill="#ffc107"/><rect x="213" y="204" width="20" height="46" rx="4" fill="#b71c1c"/><rect x="213" y="218" width="20" height="7" fill="#ffc107"/><rect x="213" y="234" width="20" height="7" fill="#ffc107"/><path d="M215 250 v6 M219 250 v6 M223 250 v6 M227 250 v6 M231 250 v6" stroke="#ffc107" stroke-width="2"/>` },
-  { id:"hat", tab:"outfit", slot:"head", z:80, cost:35, nameRu:"Шляпа волшебника", name:"Wizard Hat", emoji:"🎩",
-    svg:`<path d="M158 124 L196 44 Q204 36 210 46 L242 124 Z" fill="#4a2c8a"/><ellipse cx="200" cy="124" rx="54" ry="10" fill="#3b2270"/><text x="203" y="102" font-size="16" text-anchor="middle" fill="#ffd54f">★</text><text x="188" y="80" font-size="10" text-anchor="middle" fill="#fff59d">✦</text><text x="220" y="116" font-size="9" text-anchor="middle" fill="#fff59d">✦</text>` },
-  { id:"sweater", tab:"outfit", slot:"body", z:60, cost:40, nameRu:"Свитер от миссис Уизли", name:"Weasley Sweater", emoji:"🧶",
-    svg:`<path d="M152 214 Q200 196 248 214 L254 262 Q200 276 146 262 Z" fill="#9c2a4a"/><path d="M152 214 Q200 196 248 214" fill="none" stroke="#7a1f39" stroke-width="5"/><text x="200" y="252" font-size="30" font-family="Fredoka One, cursive" text-anchor="middle" fill="#ffd54f">{INITIAL}</text>` },
-  { id:"robe", tab:"outfit", slot:"body", z:60, cost:45, nameRu:"Мантия Хогвартса", name:"Hogwarts Robe", emoji:"🧙",
-    svg:`<path d="M162 200 Q126 232 134 282 L170 282 Q164 240 180 206 Z" fill="#1b1b2f"/><path d="M238 200 Q274 232 266 282 L230 282 Q236 240 220 206 Z" fill="#1b1b2f"/><path d="M162 200 Q200 214 238 200 L232 212 Q200 224 168 212 Z" fill="#b71c1c"/><circle cx="200" cy="216" r="6" fill="#ffc107"/>` },
-  { id:"crown", tab:"outfit", slot:"head", z:80, cost:50, nameRu:"Корона принцессы", name:"Princess Crown", emoji:"👑",
-    svg:`<polygon points="168,124 170,94 186,110 200,86 214,110 230,94 232,124" fill="#ffd54f" stroke="#f9a825" stroke-width="2.5" stroke-linejoin="round"/><circle cx="186" cy="116" r="4" fill="#ff4081"/><circle cx="200" cy="112" r="5" fill="#00e5ff"/><circle cx="214" cy="116" r="4" fill="#ff4081"/>` },
+  // ── 🎩 Голова ──
+  { id:"bow",          slot:"head", art:"bow",       c:["#ff6fae","#e0418a"], cost:10,  rarity:"common", nameRu:"Розовый бантик",        name:"Pink Bow",            emoji:"🎀" },
+  { id:"bow_blue",     slot:"head", art:"bow",       c:["#64b5f6","#1e88e5"], cost:10,  rarity:"common", nameRu:"Голубой бантик",        name:"Blue Bow",            emoji:"🎀" },
+  { id:"bow_red",      slot:"head", art:"bow",       c:["#ef5350","#c62828"], cost:12,  rarity:"common", nameRu:"Красный бантик",        name:"Red Bow",             emoji:"🎀" },
+  { id:"bow_purple",   slot:"head", art:"bow",       c:["#ba68c8","#7b1fa2"], cost:12,  rarity:"common", nameRu:"Сиреневый бантик",      name:"Lilac Bow",           emoji:"🎀" },
+  { id:"bow_gold",     slot:"head", art:"bow",       c:["#ffd54f","#ff8f00"], cost:45,  rarity:"rare",   nameRu:"Золотой бантик",        name:"Golden Bow",          emoji:"🎀" },
+  { id:"beanie_pink",  slot:"head", art:"beanie",    c:["#f48fb1","#fce4ec"], cost:20,  rarity:"common", nameRu:"Розовая шапочка",       name:"Pink Beanie",         emoji:"🧶" },
+  { id:"beanie_yellow",slot:"head", art:"beanie",    c:["#ffca28","#fff8e1"], cost:20,  rarity:"common", nameRu:"Жёлтая шапочка",        name:"Yellow Beanie",       emoji:"🧶" },
+  { id:"beanie_blue",  slot:"head", art:"beanie",    c:["#42a5f5","#e3f2fd"], cost:20,  rarity:"common", nameRu:"Голубая шапочка",       name:"Blue Beanie",         emoji:"🧶" },
+  { id:"beret_red",    slot:"head", art:"beret",     c:["#d32f2f","#ffd54f"], cost:25,  rarity:"common", nameRu:"Красный берет",         name:"Red Beret",           emoji:"🎨" },
+  { id:"beret_black",  slot:"head", art:"beret",     c:["#212121","#e91e63"], cost:25,  rarity:"common", nameRu:"Чёрный берет",          name:"Black Beret",         emoji:"🎨" },
+  { id:"beret_pink",   slot:"head", art:"beret",     c:["#f06292","#fff"],    cost:25,  rarity:"common", nameRu:"Розовый берет",         name:"Pink Beret",          emoji:"🎨" },
+  { id:"cap_blue",     slot:"head", art:"cap",       c:["#1e88e5","#0d47a1"], cost:30,  rarity:"common", nameRu:"Синяя кепка",           name:"Blue Cap",            emoji:"🧢" },
+  { id:"cap_pink",     slot:"head", art:"cap",       c:["#ec407a","#ad1457"], cost:30,  rarity:"common", nameRu:"Розовая кепка",         name:"Pink Cap",            emoji:"🧢" },
+  { id:"party_hat",    slot:"head", art:"party",     c:["#7e57c2","#ffee58"], cost:35,  rarity:"common", nameRu:"Праздничный колпачок",  name:"Party Hat",           emoji:"🥳" },
+  { id:"party_hat2",   slot:"head", art:"party",     c:["#26c6da","#ff4081"], cost:35,  rarity:"common", nameRu:"Колпачок-конфетти",     name:"Confetti Party Hat",  emoji:"🥳" },
+  { id:"flowers_pink", slot:"head", art:"flowers",   c:["#f48fb1","#fff59d"], cost:50,  rarity:"rare",   nameRu:"Венок из розовых цветов",name:"Pink Flower Crown",  emoji:"🌸" },
+  { id:"flowers_white",slot:"head", art:"flowers",   c:["#ffffff","#ffca28"], cost:50,  rarity:"rare",   nameRu:"Венок из ромашек",      name:"Daisy Crown",         emoji:"🌼" },
+  { id:"flowers_sun",  slot:"head", art:"flowers",   c:["#ffca28","#6d4c41"], cost:55,  rarity:"rare",   nameRu:"Венок из подсолнухов",  name:"Sunflower Crown",     emoji:"🌻" },
+  { id:"santa_hat",    slot:"head", art:"floppy",    c:["#d32f2f","#ffffff"], cost:60,  rarity:"rare",   nameRu:"Шапка Деда Мороза",     name:"Santa Hat",           emoji:"🎅" },
+  { id:"dwarf_hood",   slot:"head", art:"floppy",    c:["#1565c0","#ffd54f"], cost:60,  rarity:"rare",   nameRu:"Капюшон гнома",         name:"Dwarf Hood",          emoji:"⛏️" },
+  { id:"antlers",      slot:"head", art:"antlers",   c:["#8d6e63"],           cost:45,  rarity:"rare",   nameRu:"Оленьи рожки",          name:"Reindeer Antlers",    emoji:"🦌" },
+  { id:"headphones",   slot:"head", art:"headphones",c:["#424242","#ec407a"], cost:70,  rarity:"rare",   nameRu:"Наушники",              name:"Headphones",          emoji:"🎧" },
+  { id:"headphones_w", slot:"head", art:"headphones",c:["#eceff1","#7e57c2"], cost:70,  rarity:"rare",   nameRu:"Белые наушники",        name:"White Headphones",    emoji:"🎧" },
+  { id:"sunhat",       slot:"head", art:"sunhat",    c:["#ffe0b2","#ec407a"], cost:75,  rarity:"rare",   nameRu:"Летняя шляпа",          name:"Sun Hat",             emoji:"👒" },
+  { id:"cowboy",       slot:"head", art:"cowboy",    c:["#a1887f","#5d4037"], cost:80,  rarity:"rare",   nameRu:"Ковбойская шляпа",      name:"Cowboy Hat",          emoji:"🤠" },
+  { id:"hat",          slot:"head", art:"wizardHat", c:["#4a2c8a","#ffd54f"], cost:90,  rarity:"rare",   nameRu:"Шляпа волшебника",      name:"Wizard Hat",          emoji:"🧙" },
+  { id:"hat_gandalf",  slot:"head", art:"wizardHat", c:["#78909c","#e3f2fd"], cost:150, rarity:"epic",   need:10, nameRu:"Серая шляпа Гэндальфа", name:"Gandalf's Grey Hat", emoji:"🧙‍♂️" },
+  { id:"witch_hat",    slot:"head", art:"witch",     c:["#311b92","#ab47bc"], cost:140, rarity:"epic",   need:10, nameRu:"Шляпа ведьмочки",       name:"Witch Hat",          emoji:"🧹" },
+  { id:"tophat",       slot:"head", art:"topHat",    c:["#212121","#c62828"], cost:160, rarity:"epic",   need:10, nameRu:"Цилиндр фокусника",     name:"Magician's Top Hat", emoji:"🎩" },
+  { id:"unicorn",      slot:"head", art:"unicorn",   c:["#ffd54f","#f48fb1"], cost:200, rarity:"epic",   need:10, nameRu:"Рог единорога",         name:"Unicorn Horn",       emoji:"🦄" },
+  { id:"tiara",        slot:"head", art:"tiara",     c:["#e0e0e0","#ec407a"], cost:220, rarity:"epic",   need:10, nameRu:"Серебряная диадема",    name:"Silver Tiara",       emoji:"💎" },
+  { id:"crown",        slot:"head", art:"crown",     c:["#ffd54f","#ff4081"], cost:400, rarity:"legendary", need:25, nameRu:"Золотая корона",   name:"Golden Crown",       emoji:"👑" },
+  { id:"halo",         slot:"head", art:"halo",      c:["#ffe082"],           cost:450, rarity:"legendary", need:25, nameRu:"Нимб ангела",      name:"Angel Halo",         emoji:"😇" },
+  { id:"crown_diamond",slot:"head", art:"diamondCrown",c:["#e3f2fd","#4fc3f7"],cost:800, rarity:"legendary", need:50, nameRu:"Бриллиантовая корона", name:"Diamond Crown", emoji:"💠" },
+
+  // ── 👓 Мордочка ──
+  { id:"cheek_hearts", slot:"face", art:"cheekHearts",c:["#ff4081"],          cost:15,  rarity:"common", nameRu:"Сердечки на щёчках",    name:"Cheek Hearts",        emoji:"💕" },
+  { id:"red_nose",     slot:"face", art:"redNose",   c:[],                    cost:20,  rarity:"common", nameRu:"Красный носик Рудольфа", name:"Rudolph's Red Nose",  emoji:"🔴" },
+  { id:"shades",       slot:"face", art:"shades",    c:["#212121"],           cost:30,  rarity:"common", nameRu:"Тёмные очки",           name:"Sunglasses",          emoji:"🕶️" },
+  { id:"shades_pink",  slot:"face", art:"shades",    c:["#ff4081"],           cost:35,  rarity:"common", nameRu:"Розовые тёмные очки",   name:"Pink Sunglasses",     emoji:"🕶️" },
+  { id:"heart_glasses",slot:"face", art:"heartGlasses",c:["#ff4081"],         cost:50,  rarity:"rare",   nameRu:"Очки-сердечки",         name:"Heart Glasses",       emoji:"😍" },
+  { id:"heart_glasses_r",slot:"face",art:"heartGlasses",c:["#e53935"],        cost:50,  rarity:"rare",   nameRu:"Красные очки-сердечки", name:"Red Heart Glasses",   emoji:"❤️" },
+  { id:"glasses",      slot:"face", art:"harry",     c:[],                    cost:60,  rarity:"rare",   nameRu:"Очки и шрам как у Гарри",name:"Harry's Glasses & Scar",emoji:"👓" },
+  { id:"star_glasses", slot:"face", art:"starGlasses",c:["#ffca28"],          cost:90,  rarity:"rare",   nameRu:"Очки-звёзды",           name:"Star Glasses",        emoji:"🤩" },
+  { id:"mask_purple",  slot:"face", art:"mask",      c:["#7b1fa2","#ffd54f"], cost:130, rarity:"epic",   need:10, nameRu:"Маска для бала",        name:"Masquerade Mask",    emoji:"🎭" },
+  { id:"monocle",      slot:"face", art:"monocle",   c:["#ffc107"],           cost:150, rarity:"epic",   need:10, nameRu:"Золотой монокль",       name:"Golden Monocle",     emoji:"🧐" },
+  { id:"mask_gold",    slot:"face", art:"mask",      c:["#ffc107","#ffffff"], cost:380, rarity:"legendary", need:25, nameRu:"Золотая бальная маска", name:"Golden Ball Mask", emoji:"🎭" },
+
+  // ── 🧣 Шейка ──
+  { id:"collar",       slot:"neck", art:"collar",    c:["#1e88e5","#ffd54f"], cost:15,  rarity:"common", nameRu:"Синий ошейник с медалькой", name:"Blue Collar",     emoji:"🏅" },
+  { id:"collar_pink",  slot:"neck", art:"collar",    c:["#ec407a","#ffd54f"], cost:15,  rarity:"common", nameRu:"Розовый ошейник",       name:"Pink Collar",         emoji:"🏅" },
+  { id:"collar_red",   slot:"neck", art:"collar",    c:["#e53935","#e0e0e0"], cost:15,  rarity:"common", nameRu:"Красный ошейник",       name:"Red Collar",          emoji:"🏅" },
+  { id:"bell_red",     slot:"neck", art:"bellCollar",c:["#c62828","#ffd54f"], cost:25,  rarity:"common", nameRu:"Ошейник с колокольчиком", name:"Bell Collar",       emoji:"🔔" },
+  { id:"bell_green",   slot:"neck", art:"bellCollar",c:["#2e7d32","#ffd54f"], cost:25,  rarity:"common", nameRu:"Зелёный ошейник с колокольчиком", name:"Green Bell Collar", emoji:"🔔" },
+  { id:"bandana_red",  slot:"neck", art:"bandana",   c:["#e53935","#ffffff"], cost:25,  rarity:"common", nameRu:"Красная бандана",       name:"Red Bandana",         emoji:"🧣" },
+  { id:"bandana_blue", slot:"neck", art:"bandana",   c:["#1e88e5","#ffffff"], cost:25,  rarity:"common", nameRu:"Синяя бандана",         name:"Blue Bandana",        emoji:"🧣" },
+  { id:"bandana_pink", slot:"neck", art:"bandana",   c:["#f48fb1","#ffffff"], cost:25,  rarity:"common", nameRu:"Розовая бандана",       name:"Pink Bandana",        emoji:"🧣" },
+  { id:"bowtie_red",   slot:"neck", art:"bowtie",    c:["#d32f2f"],           cost:30,  rarity:"common", nameRu:"Красная бабочка",       name:"Red Bow Tie",         emoji:"🎀" },
+  { id:"bowtie_black", slot:"neck", art:"bowtie",    c:["#212121"],           cost:30,  rarity:"common", nameRu:"Чёрная бабочка",        name:"Black Bow Tie",       emoji:"🎀" },
+  { id:"bowtie_gold",  slot:"neck", art:"bowtie",    c:["#ffc107"],           cost:60,  rarity:"rare",   nameRu:"Золотая бабочка",       name:"Golden Bow Tie",      emoji:"🎀" },
+  { id:"scarf",        slot:"neck", art:"scarf",     c:["#b71c1c","#ffc107"], cost:60,  rarity:"rare",   nameRu:"Шарф Гриффиндора",      name:"Gryffindor Scarf",    emoji:"🦁" },
+  { id:"scarf_sly",    slot:"neck", art:"scarf",     c:["#1b5e20","#cfd8dc"], cost:60,  rarity:"rare",   nameRu:"Шарф Слизерина",        name:"Slytherin Scarf",     emoji:"🐍" },
+  { id:"scarf_rav",    slot:"neck", art:"scarf",     c:["#0d47a1","#cd7f32"], cost:60,  rarity:"rare",   nameRu:"Шарф Когтеврана",       name:"Ravenclaw Scarf",     emoji:"🦅" },
+  { id:"scarf_huf",    slot:"neck", art:"scarf",     c:["#fbc02d","#212121"], cost:60,  rarity:"rare",   nameRu:"Шарф Пуффендуя",        name:"Hufflepuff Scarf",    emoji:"🦡" },
+  { id:"lei",          slot:"neck", art:"lei",       c:["#f06292","#ffb74d"], cost:70,  rarity:"rare",   nameRu:"Гавайские бусы из цветов", name:"Flower Lei",       emoji:"🌺" },
+  { id:"pendant",      slot:"neck", art:"pendant",   c:["#ffc107"],           cost:140, rarity:"epic",   need:10, nameRu:"Золотой кулон-сердечко", name:"Golden Heart Pendant", emoji:"💛" },
+  { id:"pearls",       slot:"neck", art:"pearls",    c:["#fafafa"],           cost:350, rarity:"legendary", need:25, nameRu:"Жемчужное ожерелье", name:"Pearl Necklace",     emoji:"🦪" },
+
+  // ── 👗 Одежда ──
+  { id:"sweater",      slot:"body", art:"sweater",   c:["#9c2a4a","#ffd54f"], cost:40,  rarity:"rare",   nameRu:"Свитер от миссис Уизли",name:"Weasley Sweater",     emoji:"🧶" },
+  { id:"sweater_blue", slot:"body", art:"sweater",   c:["#1565c0","#ffffff"], cost:40,  rarity:"rare",   nameRu:"Синий свитер с буквой", name:"Blue Letter Sweater", emoji:"🧶" },
+  { id:"sweater_green",slot:"body", art:"sweater",   c:["#2e7d32","#ffd54f"], cost:40,  rarity:"rare",   nameRu:"Зелёный свитер с буквой",name:"Green Letter Sweater",emoji:"🧶" },
+  { id:"hoodie_pink",  slot:"body", art:"hoodie",    c:["#f48fb1","#f06292"], cost:35,  rarity:"common", nameRu:"Розовое худи",          name:"Pink Hoodie",         emoji:"👚" },
+  { id:"hoodie_grey",  slot:"body", art:"hoodie",    c:["#90a4ae","#607d8b"], cost:35,  rarity:"common", nameRu:"Серое худи",            name:"Grey Hoodie",         emoji:"👚" },
+  { id:"pajamas_blue", slot:"body", art:"pajamas",   c:["#5c6bc0","#fff59d"], cost:30,  rarity:"common", nameRu:"Пижама со звёздами",    name:"Starry Pajamas",      emoji:"🌙" },
+  { id:"pajamas_pink", slot:"body", art:"pajamas",   c:["#f8bbd0","#ffffff"], cost:30,  rarity:"common", nameRu:"Розовая пижама",        name:"Pink Pajamas",        emoji:"🌙" },
+  { id:"raincoat",     slot:"body", art:"raincoat",  c:["#fdd835","#1e88e5"], cost:45,  rarity:"rare",   nameRu:"Жёлтый дождевик",       name:"Yellow Raincoat",     emoji:"🧥" },
+  { id:"sailor",       slot:"body", art:"sailor",    c:["#1565c0","#e53935"], cost:55,  rarity:"rare",   nameRu:"Морской костюмчик",     name:"Sailor Suit",         emoji:"⚓" },
+  { id:"overalls",     slot:"body", art:"overalls",  c:["#5c8dd6","#ffd54f"], cost:50,  rarity:"rare",   nameRu:"Джинсовый комбинезон",  name:"Denim Overalls",      emoji:"👖" },
+  { id:"xmas_sweater", slot:"body", art:"xmasSweater",c:["#c62828","#ffffff"],cost:80,  rarity:"rare",   nameRu:"Новогодний свитер",     name:"Christmas Jumper",    emoji:"🎄" },
+  { id:"tutu_pink",    slot:"body", art:"tutu",      c:["#f8bbd0","#ec407a"], cost:60,  rarity:"rare",   nameRu:"Розовая юбочка-пачка",  name:"Pink Tutu",           emoji:"🩰" },
+  { id:"tutu_lilac",   slot:"body", art:"tutu",      c:["#d1c4e9","#7e57c2"], cost:60,  rarity:"rare",   nameRu:"Сиреневая пачка",       name:"Lilac Tutu",          emoji:"🩰" },
+  { id:"tutu_mint",    slot:"body", art:"tutu",      c:["#b2dfdb","#26a69a"], cost:60,  rarity:"rare",   nameRu:"Мятная пачка",          name:"Mint Tutu",           emoji:"🩰" },
+  { id:"waistcoat",    slot:"body", art:"waistcoat", c:["#c62828","#ffc107"], cost:90,  rarity:"rare",   nameRu:"Жилетка Бильбо",        name:"Bilbo's Waistcoat",   emoji:"🦺" },
+  { id:"robe",         slot:"body", art:"robe",      c:["#b71c1c","#1b1b2f"], cost:120, rarity:"epic",   nameRu:"Мантия Гриффиндора",    name:"Gryffindor Robe",     emoji:"🦁" },
+  { id:"robe_sly",     slot:"body", art:"robe",      c:["#1b5e20","#1b1b2f"], cost:120, rarity:"epic",   nameRu:"Мантия Слизерина",      name:"Slytherin Robe",      emoji:"🐍" },
+  { id:"robe_rav",     slot:"body", art:"robe",      c:["#0d47a1","#1b1b2f"], cost:120, rarity:"epic",   nameRu:"Мантия Когтеврана",     name:"Ravenclaw Robe",      emoji:"🦅" },
+  { id:"robe_huf",     slot:"body", art:"robe",      c:["#fbc02d","#1b1b2f"], cost:120, rarity:"epic",   nameRu:"Мантия Пуффендуя",      name:"Hufflepuff Robe",     emoji:"🦡" },
+  { id:"dress_pink",   slot:"body", art:"dress",     c:["#f48fb1","#ffffff"], cost:180, rarity:"epic",   need:10, nameRu:"Платье принцессы",      name:"Princess Dress",     emoji:"👗" },
+  { id:"dress_blue",   slot:"body", art:"dress",     c:["#81d4fa","#ffffff"], cost:180, rarity:"epic",   need:10, nameRu:"Ледяное платье",        name:"Ice Dress",          emoji:"❄️" },
+  { id:"dress_white",  slot:"body", art:"dress",     c:["#fafafa","#ffd54f"], cost:200, rarity:"epic",   need:10, nameRu:"Белое платье ангела",   name:"White Angel Dress",  emoji:"🤍" },
+  { id:"mithril",      slot:"body", art:"mithril",   c:["#eceff1"],           cost:500, rarity:"legendary", need:25, nameRu:"Мифриловая кольчуга", name:"Mithril Mail",      emoji:"🛡️" },
+  { id:"gown_gold",    slot:"body", art:"gown",      c:["#ffd54f","#ff8f00"], cost:700, rarity:"legendary", need:40, nameRu:"Золотое бальное платье", name:"Golden Ball Gown", emoji:"✨" },
+
+  // ── 🥾 Лапки ──
+  { id:"hobbit_feet",  slot:"feet", art:"hobbitFeet",c:[],                    cost:20,  rarity:"common", nameRu:"Мохнатые лапки хоббита",name:"Hairy Hobbit Feet",   emoji:"🦶" },
+  { id:"booties_red",  slot:"feet", art:"booties",   c:["#e53935","#ffffff"], cost:25,  rarity:"common", nameRu:"Красные пинетки",       name:"Red Booties",         emoji:"🧦" },
+  { id:"booties_blue", slot:"feet", art:"booties",   c:["#42a5f5","#ffffff"], cost:25,  rarity:"common", nameRu:"Голубые пинетки",       name:"Blue Booties",        emoji:"🧦" },
+  { id:"booties_pink", slot:"feet", art:"booties",   c:["#f48fb1","#ffffff"], cost:25,  rarity:"common", nameRu:"Розовые пинетки",       name:"Pink Booties",        emoji:"🧦" },
+  { id:"rain_boots",   slot:"feet", art:"rainBoots", c:["#fdd835"],           cost:40,  rarity:"rare",   nameRu:"Резиновые сапожки",     name:"Rain Boots",          emoji:"🥾" },
+  { id:"sneakers_red", slot:"feet", art:"sneakers",  c:["#e53935","#ffffff"], cost:50,  rarity:"rare",   nameRu:"Красные кроссовки",     name:"Red Sneakers",        emoji:"👟" },
+  { id:"sneakers_purple",slot:"feet",art:"sneakers", c:["#7e57c2","#ffffff"], cost:50,  rarity:"rare",   nameRu:"Фиолетовые кроссовки",  name:"Purple Sneakers",     emoji:"👟" },
+  { id:"ballet",       slot:"feet", art:"ballet",    c:["#f8bbd0"],           cost:70,  rarity:"rare",   nameRu:"Балетные туфельки",     name:"Ballet Shoes",        emoji:"🩰" },
+  { id:"slippers_gold",slot:"feet", art:"slippers",  c:["#ffd54f"],           cost:300, rarity:"legendary", need:25, nameRu:"Золотые туфельки", name:"Golden Slippers",    emoji:"👠" },
+
+  // ── 🦋 Крылья и хвостик ──
+  { id:"tail_bow",     slot:"tail", art:"tailBow",   c:["#ff6fae"],           cost:15,  rarity:"common", nameRu:"Бантик на хвостик",     name:"Tail Bow",            emoji:"🎀" },
+  { id:"tail_bow_blue",slot:"tail", art:"tailBow",   c:["#42a5f5"],           cost:15,  rarity:"common", nameRu:"Голубой бантик на хвостик", name:"Blue Tail Bow",   emoji:"🎀" },
+  { id:"tail_stars",   slot:"tail", art:"tailStars", c:["#fff176"],           cost:80,  rarity:"rare",   nameRu:"Звёздочки на хвостике", name:"Sparkly Tail",        emoji:"✨" },
+  { id:"cape_red",     slot:"back", art:"cape",      c:["#d32f2f","#ffd54f"], cost:45,  rarity:"rare",   nameRu:"Плащ супергероя",       name:"Superhero Cape",      emoji:"🦸" },
+  { id:"cape_purple",  slot:"back", art:"cape",      c:["#6a1b9a","#ce93d8"], cost:45,  rarity:"rare",   nameRu:"Фиолетовый плащ",       name:"Purple Cape",         emoji:"🦸" },
+  { id:"cloak_elf",    slot:"back", art:"cape",      c:["#33691e","#aed581"], cost:110, rarity:"rare",   nameRu:"Плащ эльфа",            name:"Elven Cloak",         emoji:"🍃" },
+  { id:"fairy_pink",   slot:"back", art:"fairyWings",c:["#f8bbd0"],           cost:90,  rarity:"rare",   nameRu:"Крылышки феи",          name:"Fairy Wings",         emoji:"🧚" },
+  { id:"fairy_blue",   slot:"back", art:"fairyWings",c:["#b3e5fc"],           cost:90,  rarity:"rare",   nameRu:"Голубые крылышки феи",  name:"Blue Fairy Wings",    emoji:"🧚" },
+  { id:"butterfly",    slot:"back", art:"butterfly", c:["#ff9800","#311b92"], cost:160, rarity:"epic",   need:10, nameRu:"Крылья бабочки",        name:"Butterfly Wings",    emoji:"🦋" },
+  { id:"butterfly_blue",slot:"back",art:"butterfly", c:["#29b6f6","#fff59d"], cost:160, rarity:"epic",   need:10, nameRu:"Крылья голубой бабочки",name:"Blue Butterfly Wings",emoji:"🦋" },
+  { id:"dragon_wings", slot:"back", art:"dragonWings",c:["#43a047"],          cost:240, rarity:"epic",   need:10, nameRu:"Крылья дракона",        name:"Dragon Wings",       emoji:"🐲" },
+  { id:"angel_wings",  slot:"back", art:"angelWings",c:[],                    cost:450, rarity:"legendary", need:25, nameRu:"Крылья ангела",   name:"Angel Wings",        emoji:"🪽" },
+  { id:"aura",         slot:"back", art:"aura",      c:["#ffd54f"],           cost:600, rarity:"legendary", need:40, nameRu:"Волшебное сияние", name:"Magic Glow",         emoji:"🌟" },
+  { id:"rainbow",      slot:"back", art:"rainbow",   c:[],                    cost:750, rarity:"legendary", need:50, nameRu:"Радуга",           name:"Rainbow",            emoji:"🌈" },
+
+  // ── 🪄 Волшебство ──
+  { id:"wand",         slot:"wand",  art:"wand",     c:["#6d4c41","#fff176"], cost:20,  rarity:"common", nameRu:"Палочка Гарри",         name:"Harry's Wand",        emoji:"🪄" },
+  { id:"wand_hermione",slot:"wand",  art:"wand",     c:["#a1887f","#f8bbd0"], cost:40,  rarity:"rare",   nameRu:"Палочка Гермионы",      name:"Hermione's Wand",     emoji:"🪄" },
+  { id:"sting",        slot:"wand",  art:"sting",    c:[],                    cost:180, rarity:"epic",   need:10, nameRu:"Меч Жало",              name:"Sting the Sword",    emoji:"🗡️" },
+  { id:"wand_elder",   slot:"wand",  art:"elderWand",c:[],                    cost:500, rarity:"legendary", need:25, nameRu:"Бузинная палочка", name:"The Elder Wand",     emoji:"🪄" },
+  { id:"book",         slot:"book",  art:"book",     c:["#7b1fa2","#ffd54f"], cost:25,  rarity:"common", nameRu:"Книга заклинаний",      name:"Spell Book",          emoji:"📖" },
+  { id:"book_red",     slot:"book",  art:"book",     c:["#b71c1c","#ffd54f"], cost:25,  rarity:"common", nameRu:"Красная книга сказок",  name:"Red Storybook",       emoji:"📕" },
+  { id:"snitch",       slot:"snitch",art:"snitch",   c:[],                    cost:80,  rarity:"rare",   nameRu:"Золотой снитч",         name:"Golden Snitch",       emoji:"✨" },
+  { id:"broom",        slot:"broom", art:"broom",    c:["#8d6e63","#d4a017"], cost:100, rarity:"rare",   nameRu:"Метла «Нимбус-2000»",   name:"Nimbus 2000",         emoji:"🧹" },
+  { id:"firebolt",     slot:"broom", art:"broom",    c:["#4e342e","#ff8f00"], cost:400, rarity:"legendary", need:25, nameRu:"Метла «Молния»",  name:"Firebolt",           emoji:"🧹" },
+  { id:"orb",          slot:"gem",   art:"orb",      c:["#b39ddb"],           cost:130, rarity:"epic",   need:10, nameRu:"Хрустальный шар",       name:"Crystal Ball",       emoji:"🔮" },
+  { id:"philosopher",  slot:"gem",   art:"gem",      c:["#e53935","#b71c1c"], cost:250, rarity:"epic",   need:10, nameRu:"Философский камень",    name:"Philosopher's Stone",emoji:"🔴" },
+  { id:"arkenstone",   slot:"gem",   art:"gem",      c:["#e1f5fe","#81d4fa"], cost:550, rarity:"legendary", need:40, nameRu:"Аркенстон", name:"The Arkenstone",     emoji:"💎" },
+  { id:"ring",         slot:"ring",  art:"ring",     c:[],                    cost:300, rarity:"legendary", need:25, nameRu:"Кольцо Бильбо",  name:"Bilbo's Ring",       emoji:"💍" },
+  { id:"buddy_owl",    slot:"buddy", art:"owlBuddy", c:["#bcaaa4"],           cost:150, rarity:"epic",   need:10, nameRu:"Друг-совёнок",          name:"Owlet Friend",       emoji:"🦉" },
+  { id:"buddy_kitten", slot:"buddy", art:"kittenBuddy",c:["#ffb74d"],         cost:150, rarity:"epic",   need:10, nameRu:"Друг-котёнок",          name:"Kitten Friend",      emoji:"🐱" },
+  { id:"buddy_dragon", slot:"buddy", art:"dragonBuddy",c:["#7e57c2"],         cost:650, rarity:"legendary", need:40, nameRu:"Дракончик Норберт", name:"Norbert the Baby Dragon", emoji:"🐉" },
+
+  // ── 🏠 Комната ──
+  { id:"ball",         slot:"ball",  art:"ball",     c:[],                    cost:10,  rarity:"common", nameRu:"Мячик",                 name:"Ball",                emoji:"🎾" },
+  { id:"bowl",         slot:"bowl",  art:"bowl",     c:["#ef5350"],           cost:15,  rarity:"common", nameRu:"Миска с косточкой",     name:"Bowl & Bone",         emoji:"🦴" },
+  { id:"bowl_gold",    slot:"bowl",  art:"bowl",     c:["#ffc107"],           cost:120, rarity:"epic",   nameRu:"Золотая миска",         name:"Golden Bowl",         emoji:"🦴" },
+  { id:"bed",          slot:"bed",   art:"bed",      c:["#5e35b1","#9575cd"], cost:20,  rarity:"common", nameRu:"Мягкая лежанка",        name:"Cosy Bed",            emoji:"🛏️" },
+  { id:"bed_pink",     slot:"bed",   art:"bed",      c:["#ec407a","#f8bbd0"], cost:30,  rarity:"common", nameRu:"Розовая лежанка-облачко",name:"Pink Cloud Bed",     emoji:"☁️" },
+  { id:"bed_royal",    slot:"bed",   art:"bed",      c:["#b71c1c","#ffd54f"], cost:350, rarity:"legendary", need:25, nameRu:"Королевская подушка", name:"Royal Cushion",  emoji:"👑" },
+  { id:"rug",          slot:"rug",   art:"rug",      c:["#b71c1c","#ffc107"], cost:30,  rarity:"common", nameRu:"Ковёр Гриффиндора",     name:"Gryffindor Rug",      emoji:"🟥" },
+  { id:"rug_pink",     slot:"rug",   art:"rug",      c:["#f48fb1","#ffffff"], cost:30,  rarity:"common", nameRu:"Розовый ковёр",         name:"Pink Rug",            emoji:"🩷" },
+  { id:"rug_blue",     slot:"rug",   art:"rug",      c:["#1e88e5","#ffd54f"], cost:40,  rarity:"rare",   nameRu:"Синий восточный ковёр", name:"Blue Persian Rug",    emoji:"🟦" },
+  { id:"window",       slot:"window",art:"window",   c:[],                    cost:35,  rarity:"common", nameRu:"Окно со звёздами",      name:"Starry Window",       emoji:"🌙" },
+  { id:"owl",          slot:"owl",   art:"owlShelf", c:[],                    cost:60,  rarity:"rare",   nameRu:"Сова Букля на полочке", name:"Hedwig on a Shelf",   emoji:"🦉" },
+  { id:"fire",         slot:"fire",  art:"fire",     c:[],                    cost:80,  rarity:"rare",   nameRu:"Камин",                 name:"Fireplace",           emoji:"🔥" },
+  { id:"lights",       slot:"lights",art:"lights",   c:[],                    cost:50,  rarity:"rare",   nameRu:"Гирлянда",              name:"Fairy Lights",        emoji:"💡" },
+  { id:"plant",        slot:"corner",art:"plant",    c:[],                    cost:25,  rarity:"common", nameRu:"Цветок в горшке",       name:"Potted Plant",        emoji:"🪴" },
+  { id:"bookshelf",    slot:"corner",art:"bookshelf",c:[],                    cost:70,  rarity:"rare",   nameRu:"Книжный шкаф",          name:"Bookshelf",           emoji:"📚" },
+  { id:"xmas_tree",    slot:"corner",art:"tree",     c:[],                    cost:100, rarity:"rare",   nameRu:"Новогодняя ёлка",       name:"Christmas Tree",      emoji:"🎄" },
+  { id:"wall",         slot:"wall",  art:"wallpaper",c:["#7b1e1e","#ffc107"], cost:60,  rarity:"rare",   nameRu:"Обои Гриффиндора",      name:"Gryffindor Wallpaper",emoji:"🦁" },
+  { id:"wall_sly",     slot:"wall",  art:"wallpaper",c:["#1b4d2a","#cfd8dc"], cost:60,  rarity:"rare",   nameRu:"Обои Слизерина",        name:"Slytherin Wallpaper", emoji:"🐍" },
+  { id:"wall_rav",     slot:"wall",  art:"wallpaper",c:["#0d2c66","#cd7f32"], cost:60,  rarity:"rare",   nameRu:"Обои Когтеврана",       name:"Ravenclaw Wallpaper", emoji:"🦅" },
+  { id:"wall_huf",     slot:"wall",  art:"wallpaper",c:["#c79a00","#212121"], cost:60,  rarity:"rare",   nameRu:"Обои Пуффендуя",        name:"Hufflepuff Wallpaper",emoji:"🦡" },
+  { id:"wall_hearts",  slot:"wall",  art:"heartsWall",c:["#fce4ec","#f48fb1"],cost:50,  rarity:"rare",   nameRu:"Обои с сердечками",     name:"Heart Wallpaper",     emoji:"💗" },
+  { id:"wall_stars",   slot:"wall",  art:"starsWall",c:[],                    cost:130, rarity:"epic",   need:10, nameRu:"Звёздное небо на стене", name:"Starry Sky Wall",   emoji:"🌌" },
+  { id:"wall_hobbit",  slot:"wall",  art:"hobbitWall",c:[],                   cost:180, rarity:"epic",   need:10, nameRu:"Нора хоббита",          name:"Hobbit Hole",        emoji:"🚪" },
+  { id:"treasure",     slot:"treasure",art:"treasure",c:[],                   cost:600, rarity:"legendary", need:40, nameRu:"Сокровища Смауга", name:"Smaug's Treasure",   emoji:"🪙" },
+];
+
+/* ── КОЛЛЕКЦИИ: собери все вещи набора — получи трофей и звёзды ── */
+const SETS = [
+  { id:"rudolph",   nameRu:"Олень Рудольф",     name:"Rudolph",          emoji:"🦌", reward:60,  items:["antlers","red_nose","bell_red"] },
+  { id:"rainy",     nameRu:"Дождливый день",    name:"Rainy Day",        emoji:"☔", reward:60,  items:["raincoat","rain_boots","beanie_yellow"] },
+  { id:"sleepy",    nameRu:"Сладких снов",      name:"Sweet Dreams",     emoji:"😴", reward:50,  items:["pajamas_blue","bed","window"] },
+  { id:"hero",      nameRu:"Супергерой",        name:"Superhero",        emoji:"🦸", reward:80,  items:["cape_red","sneakers_red","mask_purple"] },
+  { id:"gryffindor",nameRu:"Гриффиндорец",      name:"Gryffindor",       emoji:"🦁", reward:120, items:["scarf","robe","wall","rug"] },
+  { id:"slytherin", nameRu:"Слизеринец",        name:"Slytherin",        emoji:"🐍", reward:100, items:["scarf_sly","robe_sly","wall_sly"] },
+  { id:"ravenclaw", nameRu:"Когтевранец",       name:"Ravenclaw",        emoji:"🦅", reward:100, items:["scarf_rav","robe_rav","wall_rav"] },
+  { id:"hufflepuff",nameRu:"Пуффендуец",        name:"Hufflepuff",       emoji:"🦡", reward:100, items:["scarf_huf","robe_huf","wall_huf"] },
+  { id:"harry",     nameRu:"Гарри Поттер",      name:"Harry Potter",     emoji:"⚡", reward:150, items:["glasses","wand","snitch","broom","owl"] },
+  { id:"xmas",      nameRu:"Новый год",         name:"Christmas",        emoji:"🎄", reward:150, items:["santa_hat","xmas_sweater","booties_red","xmas_tree","lights"] },
+  { id:"ballerina", nameRu:"Балерина",          name:"Ballerina",        emoji:"🩰", reward:150, items:["tutu_pink","ballet","flowers_pink","bow"] },
+  { id:"stage",     nameRu:"Звезда сцены",      name:"Pop Star",         emoji:"🎤", reward:180, items:["star_glasses","headphones","tail_stars","sneakers_purple"] },
+  { id:"hobbit",    nameRu:"Хоббит",            name:"Hobbit",           emoji:"💍", reward:250, items:["waistcoat","hobbit_feet","sting","ring","wall_hobbit"] },
+  { id:"wizard",    nameRu:"Великий волшебник", name:"Great Wizard",     emoji:"🧙‍♂️", reward:250, items:["hat_gandalf","cloak_elf","orb","book"] },
+  { id:"princess",  nameRu:"Принцесса",         name:"Princess",         emoji:"👸", reward:300, items:["tiara","dress_pink","fairy_pink","slippers_gold"] },
+  { id:"angel",     nameRu:"Ангелочек",         name:"Little Angel",     emoji:"😇", reward:400, items:["halo","angel_wings","dress_white","slippers_gold"] },
+  { id:"friends",   nameRu:"Лучшие друзья",     name:"Best Friends",     emoji:"🤝", reward:400, items:["buddy_owl","buddy_kitten","buddy_dragon"] },
+  { id:"dwarf",     nameRu:"Сокровища гномов",  name:"Dwarf Treasure",   emoji:"⛏️", reward:500, items:["dwarf_hood","mithril","arkenstone","treasure"] },
+  { id:"queen",     nameRu:"Королева бала",     name:"Queen of the Ball",emoji:"👑", reward:600, items:["crown_diamond","gown_gold","pearls","mask_gold","bed_royal"] },
+];
+
+/* ── ДОСТИЖЕНИЯ: kind = что считаем, n = сколько нужно ── */
+const ACHIEVEMENTS = [
+  { id:"items1",   kind:"items",   n:1,   reward:5,   emoji:"🛍️", ru:"Первая покупка",         en:"First purchase" },
+  { id:"items10",  kind:"items",   n:10,  reward:20,  emoji:"👜", ru:"10 вещей в гардеробе",   en:"10 items" },
+  { id:"items25",  kind:"items",   n:25,  reward:50,  emoji:"🧳", ru:"25 вещей в гардеробе",   en:"25 items" },
+  { id:"items50",  kind:"items",   n:50,  reward:100, emoji:"🏬", ru:"50 вещей в гардеробе",   en:"50 items" },
+  { id:"items100", kind:"items",   n:100, reward:250, emoji:"🏰", ru:"100 вещей в гардеробе",  en:"100 items" },
+  { id:"itemsAll", kind:"itemsAll",n:1,   reward:1000,emoji:"💎", ru:"Весь магазин собран!",   en:"The whole shop!" },
+  { id:"sets1",    kind:"sets",    n:1,   reward:10,  emoji:"🏅", ru:"Первая коллекция",       en:"First collection" },
+  { id:"sets5",    kind:"sets",    n:5,   reward:50,  emoji:"🥈", ru:"5 коллекций",            en:"5 collections" },
+  { id:"sets10",   kind:"sets",    n:10,  reward:150, emoji:"🥇", ru:"10 коллекций",           en:"10 collections" },
+  { id:"rounds1",  kind:"rounds",  n:1,   reward:5,   emoji:"🎮", ru:"Первый раунд",           en:"First round" },
+  { id:"rounds10", kind:"rounds",  n:10,  reward:20,  emoji:"🎯", ru:"10 раундов",             en:"10 rounds" },
+  { id:"rounds50", kind:"rounds",  n:50,  reward:80,  emoji:"🚀", ru:"50 раундов",             en:"50 rounds" },
+  { id:"rounds100",kind:"rounds",  n:100, reward:200, emoji:"🌠", ru:"100 раундов",            en:"100 rounds" },
+  { id:"perfect1", kind:"perfect", n:1,   reward:15,  emoji:"💯", ru:"Раунд без ошибок",       en:"Perfect round" },
+  { id:"perfect10",kind:"perfect", n:10,  reward:100, emoji:"🏆", ru:"10 раундов без ошибок",  en:"10 perfect rounds" },
+  { id:"correct100",kind:"correct",n:100, reward:40,  emoji:"🧠", ru:"100 правильных ответов", en:"100 correct answers" },
+  { id:"correct500",kind:"correct",n:500, reward:150, emoji:"🎓", ru:"500 правильных ответов", en:"500 correct answers" },
+  { id:"earned1000",kind:"earned", n:1000,reward:50,  emoji:"⭐", ru:"Заработано 1000 звёзд",  en:"1,000 stars earned" },
+  { id:"earned5000",kind:"earned", n:5000,reward:200, emoji:"🌟", ru:"Заработано 5000 звёзд",  en:"5,000 stars earned" },
+  { id:"allWorlds", kind:"worlds", n:0,   reward:50,  emoji:"🗺️", ru:"Сыграть во всех мирах",  en:"Play every world" },
+];
+
+/* ============================================================
+   SECTION 2b: WARDROBE ART — формы вещей (SVG)
+   Каждая форма рисуется по двум цветам: a (основной) и b (отделка).
+   Чтобы добавить вещь другого цвета, достаточно новой строки в SHOP_ITEMS.
+   Сцена 400×300, собачка сидит в центре: голова ~(200,162), шея ~y200, лапки ~y277.
+   ============================================================ */
+
+const _f = n => Math.round(n*10)/10;
+const _heart = (x,y,s,fill,stroke='') => `<path d="M${x} ${_f(y+s*0.45)} C${_f(x-s)} ${_f(y-s*0.2)} ${_f(x-s*0.55)} ${_f(y-s*0.95)} ${x} ${_f(y-s*0.42)} C${_f(x+s*0.55)} ${_f(y-s*0.95)} ${_f(x+s)} ${_f(y-s*0.2)} ${x} ${_f(y+s*0.45)} Z" fill="${fill}" ${stroke?`stroke="${stroke}" stroke-width="2"`:''}/>`;
+const _star = (cx,cy,R,r,fill,stroke='') => { let p=[]; for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r:R;p.push(_f(cx+rr*Math.cos(a))+','+_f(cy+rr*Math.sin(a)));} return `<polygon points="${p.join(' ')}" fill="${fill}" ${stroke?`stroke="${stroke}" stroke-width="2" stroke-linejoin="round"`:''}/>`; };
+const _arc = (n,x0,x1,y0,dy) => Array.from({length:n},(_,i)=>{const t=i/(n-1);return [_f(x0+(x1-x0)*t),_f(y0+dy*Math.sin(Math.PI*t))];});
+const _sparkle = (x,y,s,fill) => `<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" fill="${fill}">✦</text>`;
+const _sweaterShape = fill => `<path d="M152 214 Q200 196 248 214 L254 262 Q200 276 146 262 Z" fill="${fill}"/>`;
+const _paws = [[140,276,16],[260,276,16],[184.5,277,13],[215.5,277,13]];
+
+const ART = {
+  // ── Голова ──
+  bow:(a,b)=>`<polygon points="200,118 176,104 178,132" fill="${a}" stroke="${b}" stroke-width="2" stroke-linejoin="round"/><polygon points="200,118 224,104 222,132" fill="${a}" stroke="${b}" stroke-width="2" stroke-linejoin="round"/><circle cx="200" cy="118" r="7" fill="${b}"/>`,
+  wizardHat:(a,b)=>`<path d="M158 124 L196 44 Q204 36 210 46 L242 124 Z" fill="${a}"/><ellipse cx="200" cy="124" rx="54" ry="10" fill="${a}"/><ellipse cx="200" cy="124" rx="54" ry="10" fill="#000" opacity="0.2"/><text x="203" y="102" font-size="16" text-anchor="middle" fill="${b}">★</text>${_sparkle(188,80,10,b)}${_sparkle(220,116,9,b)}`,
+  crown:(a,b)=>`<polygon points="168,124 170,94 186,110 200,86 214,110 230,94 232,124" fill="${a}" stroke="#00000033" stroke-width="2.5" stroke-linejoin="round"/><circle cx="186" cy="116" r="4" fill="${b}"/><circle cx="200" cy="112" r="5" fill="#00e5ff"/><circle cx="214" cy="116" r="4" fill="${b}"/>`,
+  diamondCrown:(a,b)=>`<polygon points="164,124 162,88 182,106 200,72 218,106 238,88 236,124" fill="${a}" stroke="#90caf9" stroke-width="2.5" stroke-linejoin="round"/><polygon points="200,92 208,104 200,116 192,104" fill="${b}"/><polygon points="181,106 186,113 181,120 176,113" fill="${b}"/><polygon points="219,106 224,113 219,120 214,113" fill="${b}"/>${_sparkle(160,82,14,'#fff')}${_sparkle(244,80,12,'#fff')}${_sparkle(200,66,12,'#fff')}`,
+  tiara:(a,b)=>`<path d="M166 127 Q200 102 234 127" fill="none" stroke="#757575" stroke-width="9" stroke-linecap="round"/><path d="M166 127 Q200 102 234 127" fill="none" stroke="${a}" stroke-width="6" stroke-linecap="round"/><polygon points="200,86 209,112 191,112" fill="${a}" stroke="#757575" stroke-width="2" stroke-linejoin="round"/><polygon points="182,100 189,118 175,118" fill="${a}" stroke="#757575" stroke-width="2" stroke-linejoin="round"/><polygon points="218,100 225,118 211,118" fill="${a}" stroke="#757575" stroke-width="2" stroke-linejoin="round"/>${_sparkle(200,84,12,'#fff')}<circle cx="200" cy="110" r="4.5" fill="${b}"/><circle cx="183" cy="115" r="3" fill="${b}"/><circle cx="217" cy="115" r="3" fill="${b}"/>`,
+  flowers:(a,b)=>`<path d="M162 132 Q200 100 238 132" fill="none" stroke="#66bb6a" stroke-width="4"/>`+[[166,128],[182,116],[200,111],[218,116],[234,128]].map(([x,y])=>[0,72,144,216,288].map(d=>`<circle cx="${_f(x+6*Math.cos(d*Math.PI/180))}" cy="${_f(y+6*Math.sin(d*Math.PI/180))}" r="4.6" fill="${a}"/>`).join('')+`<circle cx="${x}" cy="${y}" r="3.6" fill="${b}"/>`).join(''),
+  party:(a,b)=>`<polygon points="188,122 214,56 238,118" fill="${a}"/><path d="M196 106 L232 102 M202 90 L226 87 M207 74 L220 72" stroke="${b}" stroke-width="4"/><circle cx="214" cy="56" r="7" fill="${b}"/>`,
+  beret:(a,b)=>`<ellipse cx="194" cy="116" rx="46" ry="14" fill="${a}" transform="rotate(-9 194 116)"/><ellipse cx="194" cy="113" rx="40" ry="9" fill="#fff" opacity="0.12" transform="rotate(-9 194 113)"/><circle cx="198" cy="101" r="4" fill="${a}"/><circle cx="224" cy="112" r="5" fill="${b}"/>`,
+  floppy:(a,b)=>`<path d="M158 124 Q176 64 230 68 Q262 74 266 104 L252 108 Q246 88 228 90 Q238 104 242 124 Z" fill="${a}"/><rect x="152" y="114" width="96" height="16" rx="8" fill="${b}"/><circle cx="262" cy="108" r="10" fill="${b}"/>`,
+  antlers:(a)=>`<g stroke="${a}" stroke-width="6" stroke-linecap="round" fill="none"><path d="M182 122 L168 88 L156 80 M168 88 L166 68 M174 104 L158 100"/><path d="M218 122 L232 88 L244 80 M232 88 L234 68 M226 104 L242 100"/></g>`,
+  unicorn:(a,b)=>`<path d="M160 130 Q200 108 240 130" fill="none" stroke="${b}" stroke-width="6" stroke-linecap="round"/><polygon points="190,118 200,62 210,118" fill="${a}" stroke="#f9a825" stroke-width="1.5"/><path d="M192 108 L208 103 M195 94 L206 90 M197 80 L203 78" stroke="#f9a825" stroke-width="2"/>`+[[166,126],[234,126]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="${b}"/><circle cx="${x}" cy="${y}" r="3" fill="#fff59d"/>`).join(''),
+  cap:(a,b)=>`<path d="M156 126 Q156 90 200 90 Q244 90 244 126 Z" fill="${a}"/><path d="M226 122 Q264 116 272 128 Q252 136 226 130 Z" fill="${b}"/><circle cx="200" cy="90" r="4" fill="${b}"/><path d="M200 92 L200 124" stroke="#00000022" stroke-width="2"/>`,
+  witch:(a,b)=>`<ellipse cx="200" cy="124" rx="70" ry="12" fill="${a}"/><path d="M168 124 L198 52 Q206 38 222 46 L240 58 L216 60 L234 124 Z" fill="${a}"/><rect x="170" y="108" width="62" height="10" fill="${b}"/><rect x="194" y="106" width="14" height="14" fill="none" stroke="#ffd54f" stroke-width="3"/>`,
+  topHat:(a,b)=>`<rect x="170" y="58" width="60" height="64" rx="4" fill="${a}"/><ellipse cx="200" cy="122" rx="50" ry="9" fill="${a}"/><rect x="170" y="102" width="60" height="11" fill="${b}"/><ellipse cx="200" cy="58" rx="30" ry="5" fill="#ffffff" opacity="0.12"/>`,
+  cowboy:(a,b)=>`<path d="M134 120 Q200 144 266 120 Q258 106 238 114 L230 80 Q200 70 170 80 L162 114 Q142 106 134 120 Z" fill="${a}"/><path d="M164 104 Q200 114 236 104 L238 113 Q200 123 162 113 Z" fill="${b}"/>`,
+  beanie:(a,b)=>`<path d="M154 128 Q156 82 200 80 Q244 82 246 128 Z" fill="${a}"/><path d="M170 120 Q170 92 182 86 M200 120 L200 82 M230 120 Q230 92 218 86" stroke="#00000022" stroke-width="3" fill="none"/><rect x="152" y="116" width="96" height="15" rx="7" fill="${b}"/><circle cx="200" cy="78" r="11" fill="${b}"/>`,
+  halo:(a)=>`<ellipse cx="200" cy="88" rx="38" ry="9" fill="none" stroke="${a}" stroke-width="12" opacity="0.3"/><ellipse cx="200" cy="88" rx="38" ry="9" fill="none" stroke="${a}" stroke-width="5"/>`,
+  sunhat:(a,b)=>`<ellipse cx="200" cy="122" rx="76" ry="15" fill="${a}"/><path d="M164 122 Q166 90 200 88 Q234 90 236 122 Z" fill="${a}"/><path d="M164 122 Q166 90 200 88 Q234 90 236 122 Z" fill="#000" opacity="0.08"/><path d="M164 114 Q200 122 236 114 L236 121 Q200 129 164 121 Z" fill="${b}"/><circle cx="234" cy="112" r="9" fill="${b}"/><circle cx="234" cy="112" r="3.5" fill="#fff59d"/>`,
+  headphones:(a,b)=>`<path d="M146 158 Q144 96 200 94 Q256 96 254 158" fill="none" stroke="${a}" stroke-width="8" stroke-linecap="round"/><rect x="134" y="144" width="22" height="34" rx="9" fill="${b}"/><rect x="244" y="144" width="22" height="34" rx="9" fill="${b}"/>`,
+
+  // ── Мордочка ──
+  harry:()=>`<circle cx="178" cy="156" r="13" fill="rgba(255,255,255,0.18)" stroke="#222" stroke-width="3"/><circle cx="222" cy="156" r="13" fill="rgba(255,255,255,0.18)" stroke="#222" stroke-width="3"/><line x1="191" y1="155" x2="209" y2="155" stroke="#222" stroke-width="3"/><line x1="165" y1="153" x2="152" y2="148" stroke="#222" stroke-width="3"/><line x1="235" y1="153" x2="248" y2="148" stroke="#222" stroke-width="3"/><polyline points="204,122 197,131 205,132 198,141" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`,
+  shades:(a)=>`<rect x="161" y="145" width="33" height="21" rx="9" fill="#1a1a1a" stroke="${a}" stroke-width="3"/><rect x="206" y="145" width="33" height="21" rx="9" fill="#1a1a1a" stroke="${a}" stroke-width="3"/><line x1="194" y1="153" x2="206" y2="153" stroke="${a}" stroke-width="3"/><line x1="161" y1="151" x2="150" y2="147" stroke="${a}" stroke-width="3"/><line x1="239" y1="151" x2="250" y2="147" stroke="${a}" stroke-width="3"/><path d="M167 150 L178 150 M212 150 L223 150" stroke="#fff" stroke-width="2" opacity="0.5"/>`,
+  heartGlasses:(a)=>`${_heart(178,158,17,a,'#00000055')}${_heart(222,158,17,a,'#00000055')}<line x1="192" y1="153" x2="208" y2="153" stroke="${a}" stroke-width="3"/><path d="M171 152 L176 152" stroke="#fff" stroke-width="2" opacity="0.6"/><path d="M215 152 L220 152" stroke="#fff" stroke-width="2" opacity="0.6"/>`,
+  starGlasses:(a)=>`${_star(178,156,17,8,a,'#00000055')}${_star(222,156,17,8,a,'#00000055')}<line x1="192" y1="155" x2="208" y2="155" stroke="${a}" stroke-width="3"/>`,
+  monocle:(a)=>`<circle cx="222" cy="156" r="13" fill="rgba(255,255,255,0.2)" stroke="${a}" stroke-width="3.5"/><path d="M234 163 Q248 190 236 212" fill="none" stroke="${a}" stroke-width="1.6"/>`,
+  mask:(a,b)=>`<path d="M154 150 Q164 134 186 143 Q200 150 214 143 Q236 134 246 150 Q242 170 222 170 Q206 168 200 159 Q194 168 178 170 Q158 170 154 150 Z" fill="${a}"/><circle cx="178" cy="156" r="7.5" fill="#2b1a12"/><circle cx="222" cy="156" r="7.5" fill="#2b1a12"/><circle cx="180.5" cy="153.5" r="2.6" fill="#fff"/><circle cx="224.5" cy="153.5" r="2.6" fill="#fff"/>${_sparkle(152,146,12,b)}${_sparkle(248,146,12,b)}`,
+  redNose:()=>`<circle cx="200" cy="170" r="10.5" fill="#e53935"/><circle cx="196" cy="166" r="3" fill="#fff" opacity="0.7"/>`,
+  cheekHearts:(a)=>`${_heart(164,178,8,a)}${_heart(236,178,8,a)}`,
+
+  // ── Шейка ──
+  collar:(a,b)=>`<rect x="164" y="196" width="72" height="11" rx="5.5" fill="${a}"/><circle cx="200" cy="214" r="9" fill="${b}" stroke="#00000033" stroke-width="2"/><text x="200" y="218.5" font-size="11" text-anchor="middle" fill="#00000066">★</text>`,
+  bellCollar:(a,b)=>`<rect x="164" y="196" width="72" height="11" rx="5.5" fill="${a}"/><circle cx="200" cy="215" r="10" fill="${b}" stroke="#b28704" stroke-width="2"/><line x1="192" y1="214" x2="208" y2="214" stroke="#b28704" stroke-width="1.5"/><circle cx="200" cy="220" r="2.4" fill="#5d4037"/>`,
+  scarf:(a,b)=>`<rect x="156" y="192" width="88" height="20" rx="10" fill="${a}"/><rect x="174" y="192" width="9" height="20" fill="${b}"/><rect x="196" y="192" width="9" height="20" fill="${b}"/><rect x="218" y="192" width="9" height="20" fill="${b}"/><rect x="213" y="204" width="20" height="46" rx="4" fill="${a}"/><rect x="213" y="218" width="20" height="7" fill="${b}"/><rect x="213" y="234" width="20" height="7" fill="${b}"/><path d="M215 250 v6 M219 250 v6 M223 250 v6 M227 250 v6 M231 250 v6" stroke="${b}" stroke-width="2"/>`,
+  bandana:(a,b)=>`<path d="M158 196 L242 196 Q228 220 200 244 Q172 220 158 196 Z" fill="${a}"/><rect x="158" y="193" width="84" height="8" rx="4" fill="${a}"/>`+[[180,206],[200,204],[220,206],[192,220],[208,220],[200,234]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="${b}"/>`).join(''),
+  bowtie:(a)=>`<polygon points="200,206 176,193 176,219" fill="${a}"/><polygon points="200,206 224,193 224,219" fill="${a}"/><rect x="193" y="199" width="14" height="14" rx="4" fill="${a}" stroke="#00000033" stroke-width="2"/>`,
+  pearls:(a)=>_arc(11,164,236,198,14).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="${a}" stroke="#a1887f" stroke-width="1.6"/>`).join('')+`<circle cx="200" cy="219" r="7" fill="${a}" stroke="#a1887f" stroke-width="1.6"/>`,
+  lei:(a,b)=>_arc(9,160,240,196,20).map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="7" fill="${i%2?b:a}"/><circle cx="${x}" cy="${y}" r="2.5" fill="#fff59d"/>`).join(''),
+  pendant:(a)=>`<path d="M168 197 Q200 216 232 197" fill="none" stroke="${a}" stroke-width="2"/>${_heart(200,216,11,a,'#00000033')}`,
+
+  // ── Одежда ──
+  sweater:(a,b)=>`${_sweaterShape(a)}<path d="M152 214 Q200 196 248 214" fill="none" stroke="#00000033" stroke-width="5"/><text x="200" y="252" font-size="30" font-family="Fredoka One, cursive" text-anchor="middle" fill="${b}">{INITIAL}</text>`,
+  xmasSweater:(a,b)=>`${_sweaterShape(a)}<path d="M150 232 L160 240 L170 232 L180 240 L190 232 L200 240 L210 232 L220 240 L230 232 L240 240 L250 232" fill="none" stroke="${b}" stroke-width="4"/><text x="176" y="262" font-size="14" text-anchor="middle" fill="${b}">❄</text><text x="200" y="266" font-size="14" text-anchor="middle" fill="${b}">❄</text><text x="224" y="262" font-size="14" text-anchor="middle" fill="${b}">❄</text><text x="200" y="226" font-size="12" text-anchor="middle" fill="#66bb6a">🎄</text>`,
+  hoodie:(a,b)=>`${_sweaterShape(a)}<path d="M176 244 L224 244 L228 262 Q200 268 172 262 Z" fill="${b}" opacity="0.9"/><path d="M190 206 L188 226 M210 206 L212 226" stroke="${b}" stroke-width="3" stroke-linecap="round"/><circle cx="188" cy="228" r="3" fill="${b}"/><circle cx="212" cy="228" r="3" fill="${b}"/>`,
+  raincoat:(a,b)=>`<path d="M150 210 Q200 190 250 210 L260 268 Q200 282 140 268 Z" fill="${a}"/><path d="M200 202 L200 274" stroke="#00000033" stroke-width="3"/><circle cx="206" cy="222" r="4" fill="${b}"/><circle cx="206" cy="240" r="4" fill="${b}"/><circle cx="206" cy="258" r="4" fill="${b}"/><path d="M156 212 Q200 196 244 212" fill="none" stroke="#00000022" stroke-width="6"/>`,
+  pajamas:(a,b)=>`${_sweaterShape(a)}${_star(176,230,7,3,b)}${_star(222,226,6,2.5,b)}${_star(204,254,7,3,b)}${_star(170,256,5,2,b)}<path d="M232 252 a8 8 0 1 0 6 -14 a6 6 0 1 1 -6 14 Z" fill="${b}"/>`,
+  sailor:(a,b)=>`${_sweaterShape('#fafafa')}<polygon points="156,208 200,236 244,208 240,200 200,222 160,200" fill="${a}"/><path d="M160 212 L200 238 L240 212" stroke="#fff" stroke-width="2" fill="none"/><polygon points="200,236 190,256 200,262 210,256" fill="${b}"/>`,
+  overalls:(a,b)=>`<path d="M146 248 Q200 256 254 248 L256 266 Q200 280 144 266 Z" fill="${a}"/><rect x="176" y="218" width="48" height="36" rx="6" fill="${a}"/><path d="M178 220 L162 200 M222 220 L238 200" stroke="${a}" stroke-width="7" stroke-linecap="round"/><circle cx="182" cy="224" r="3.5" fill="${b}"/><circle cx="218" cy="224" r="3.5" fill="${b}"/><rect x="190" y="230" width="20" height="14" rx="3" fill="none" stroke="#ffffff66" stroke-width="2"/>`,
+  tutu:(a,b)=>`<path d="M146 244 Q200 236 254 244 L270 262 Q200 276 130 262 Z" fill="${a}"/>`+Array.from({length:11},(_,i)=>`<circle cx="${134+i*13.2}" cy="${264+Math.sin(i*1.3)*2}" r="10" fill="${a}"/>`).join('')+Array.from({length:10},(_,i)=>`<circle cx="${140+i*13.2}" cy="254" r="9" fill="#fff" opacity="0.28"/>`).join('')+`<rect x="148" y="234" width="104" height="13" rx="6.5" fill="${b}"/>${_sparkle(166,268,9,'#fff')}${_sparkle(214,270,9,'#fff')}`,
+  dress:(a,b)=>`<path d="M174 206 Q200 198 226 206 L222 236 L178 236 Z" fill="${a}"/><path d="M178 234 L222 234 L270 286 Q200 298 130 286 Z" fill="${a}"/><path d="M178 234 L222 234 L246 262 Q200 270 154 262 Z" fill="#fff" opacity="0.15"/><rect x="176" y="230" width="48" height="8" rx="4" fill="${b}"/>${_sparkle(170,272,10,b)}${_sparkle(200,282,10,b)}${_sparkle(232,272,10,b)}${_sparkle(214,252,8,b)}${_sparkle(186,254,8,b)}`,
+  gown:(a,b)=>`<path d="M172 204 Q200 196 228 204 L224 236 L176 236 Z" fill="${a}"/><path d="M176 234 L224 234 L284 292 Q200 304 116 292 Z" fill="${a}"/><path d="M136 280 Q200 296 264 280 L276 290 Q200 306 124 290 Z" fill="${b}"/><path d="M156 262 Q200 274 244 262 L252 270 Q200 284 148 270 Z" fill="${b}" opacity="0.8"/><rect x="174" y="230" width="52" height="8" rx="4" fill="${b}"/>${_sparkle(176,252,10,'#fff')}${_sparkle(222,250,10,'#fff')}${_sparkle(200,272,12,'#fff')}`,
+  waistcoat:(a,b)=>`<path d="M150 214 Q168 200 188 203 L191 264 Q170 268 146 260 Z" fill="${a}"/><path d="M250 214 Q232 200 212 203 L209 264 Q230 268 254 260 Z" fill="${a}"/>`+[222,238,254].map(y=>`<circle cx="186" cy="${y}" r="3.5" fill="${b}"/><circle cx="214" cy="${y}" r="3.5" fill="${b}"/>`).join('')+`<path d="M160 236 L176 236" stroke="${b}" stroke-width="2"/>`,
+  mithril:(a)=>`${_sweaterShape(a)}`+Array.from({length:5},(_,r)=>Array.from({length:8},(_,c)=>`<circle cx="${160+c*11+(r%2)*5.5}" cy="${214+r*11}" r="4" fill="none" stroke="#90a4ae" stroke-width="1.3"/>`).join('')).join('')+`${_sparkle(178,232,12,'#fff')}${_sparkle(224,248,12,'#fff')}${_sparkle(204,220,9,'#e1f5fe')}`,
+  robe:(a,b)=>`<path d="M162 200 Q126 232 134 282 L170 282 Q164 240 180 206 Z" fill="${b}"/><path d="M238 200 Q274 232 266 282 L230 282 Q236 240 220 206 Z" fill="${b}"/><path d="M162 200 Q200 214 238 200 L232 212 Q200 224 168 212 Z" fill="${a}"/><circle cx="200" cy="216" r="6" fill="#ffc107"/>`,
+
+  // ── Лапки ──
+  booties:(a,b)=>_paws.map(([x,y,r])=>`<rect x="${x-r+1}" y="${y-13}" width="${2*r-2}" height="14" rx="5" fill="${a}"/><ellipse cx="${x}" cy="${y}" rx="${r+1.5}" ry="9" fill="${a}"/><rect x="${x-r}" y="${y-16}" width="${2*r}" height="6" rx="3" fill="${b}"/>`).join(''),
+  rainBoots:(a)=>`<rect x="172" y="252" width="25" height="30" rx="7" fill="${a}"/><rect x="203" y="252" width="25" height="30" rx="7" fill="${a}"/><ellipse cx="140" cy="276" rx="17" ry="9" fill="${a}"/><ellipse cx="260" cy="276" rx="17" ry="9" fill="${a}"/><path d="M176 258 L193 258 M207 258 L224 258" stroke="#ffffff88" stroke-width="3"/>`,
+  ballet:(a)=>_paws.map(([x,y,r])=>`<ellipse cx="${x}" cy="${y+1}" rx="${r}" ry="7" fill="${a}"/>`).join('')+`<path d="M176 272 L193 256 M176 256 L193 272 M207 272 L224 256 M207 256 L224 272" stroke="${a}" stroke-width="2.5"/>`,
+  sneakers:(a,b)=>_paws.map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r+1}" ry="8.5" fill="${a}"/><path d="M${x-r} ${y+5} Q${x} ${y+10} ${x+r} ${y+5}" stroke="${b}" stroke-width="3.5" fill="none"/><path d="M${x-4} ${y-4} L${x+4} ${y-4} M${x-4} ${y-1} L${x+4} ${y-1}" stroke="${b}" stroke-width="1.5"/>`).join(''),
+  slippers:(a)=>_paws.map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r+1}" ry="8" fill="${a}" stroke="#f9a825" stroke-width="1.5"/>`).join('')+_sparkle(146,272,9,'#fff')+_sparkle(220,274,9,'#fff'),
+  hobbitFeet:()=>_paws.map(([x,y,r])=>`<path d="M${x-r+3} ${y-4} q3 -7 6 0 M${x-3} ${y-6} q3 -8 6 0 M${x+r-9} ${y-4} q3 -7 6 0" stroke="#8d6e63" stroke-width="3" fill="none" stroke-linecap="round"/>`).join(''),
+
+  // ── Спинка и хвостик ──
+  fairyWings:(a)=>`<ellipse cx="116" cy="192" rx="46" ry="25" fill="${a}" opacity="0.6" transform="rotate(-30 116 192)" stroke="#ffffffaa" stroke-width="2"/><ellipse cx="284" cy="192" rx="46" ry="25" fill="${a}" opacity="0.6" transform="rotate(30 284 192)" stroke="#ffffffaa" stroke-width="2"/><ellipse cx="118" cy="232" rx="28" ry="15" fill="${a}" opacity="0.5" transform="rotate(-15 118 232)"/><ellipse cx="282" cy="232" rx="28" ry="15" fill="${a}" opacity="0.5" transform="rotate(15 282 232)"/>`,
+  butterfly:(a,b)=>`<path d="M170 210 Q110 140 84 170 Q70 210 160 226 Z" fill="${a}"/><path d="M230 210 Q290 140 316 170 Q330 210 240 226 Z" fill="${a}"/><path d="M164 230 Q100 236 110 270 Q140 280 170 246 Z" fill="${a}" opacity="0.85"/><path d="M236 230 Q300 236 290 270 Q260 280 230 246 Z" fill="${a}" opacity="0.85"/><circle cx="108" cy="178" r="8" fill="${b}"/><circle cx="292" cy="178" r="8" fill="${b}"/><circle cx="124" cy="258" r="6" fill="${b}"/><circle cx="276" cy="258" r="6" fill="${b}"/>`,
+  angelWings:()=>[1,-1].map(s=>[0,1,2,3].map(i=>`<ellipse cx="${200-s*(80+i*6)}" cy="${170+i*16}" rx="${48-i*6}" ry="11" fill="#fff" stroke="#e0e0e0" stroke-width="1.5" transform="rotate(${s*(-28+i*10)} ${200-s*(80+i*6)} ${170+i*16})"/>`).join('')).join(''),
+  dragonWings:(a)=>`<path d="M162 212 L84 140 L98 178 L66 172 L88 206 L58 214 L124 238 Z" fill="${a}" stroke="#00000044" stroke-width="2" stroke-linejoin="round"/><path d="M238 212 L316 140 L302 178 L334 172 L312 206 L342 214 L276 238 Z" fill="${a}" stroke="#00000044" stroke-width="2" stroke-linejoin="round"/>`,
+  cape:(a,b)=>`<path d="M160 198 Q116 240 112 292 L288 292 Q284 240 240 198 Z" fill="${a}"/><path d="M168 204 Q130 244 128 292 L148 292 Q150 246 176 210 Z" fill="${b}" opacity="0.6"/><path d="M232 204 Q270 244 272 292 L252 292 Q250 246 224 210 Z" fill="${b}" opacity="0.6"/>`,
+  rainbow:()=>['#ef5350','#ffa726','#ffee58','#66bb6a','#42a5f5','#7e57c2'].map((c,i)=>`<path d="M${50+i*12} 236 A${150-i*12} ${150-i*12} 0 0 1 ${350-i*12} 236" fill="none" stroke="${c}" stroke-width="12" opacity="0.85"/>`).join(''),
+  aura:(a)=>[110,90,70].map((r,i)=>`<ellipse cx="200" cy="200" rx="${r+20}" ry="${r}" fill="${a}" opacity="${0.12+i*0.06}"/>`).join('')+[[110,120],[300,110],[90,210],[312,214],[150,80],[256,76]].map(([x,y])=>_sparkle(x,y,16,'#fff')).join(''),
+  tailBow:(a)=>`<polygon points="268,244 254,236 255,252" fill="${a}" stroke="#00000033" stroke-width="1.5"/><polygon points="268,244 282,236 281,252" fill="${a}" stroke="#00000033" stroke-width="1.5"/><circle cx="268" cy="244" r="4.5" fill="${a}" stroke="#00000033"/>`,
+  tailStars:(a)=>_sparkle(282,236,14,a)+_sparkle(292,252,10,a)+_sparkle(276,224,9,a)+_sparkle(298,234,8,'#fff'),
 
   // ── Волшебство ──
-  { id:"wand", tab:"magic", slot:"wand", z:85, cost:20, nameRu:"Волшебная палочка", name:"Magic Wand", emoji:"🪄",
-    svg:`<line x1="222" y1="270" x2="276" y2="214" stroke="#6d4c41" stroke-width="7" stroke-linecap="round"/><line x1="222" y1="270" x2="234" y2="258" stroke="#3e2723" stroke-width="8" stroke-linecap="round"/><text x="282" y="214" font-size="22" text-anchor="middle" fill="#fff176">✦</text><text x="296" y="198" font-size="11" text-anchor="middle" fill="#fff9c4">✦</text><text x="270" y="196" font-size="9" text-anchor="middle" fill="#fff9c4">✦</text>` },
-  { id:"book", tab:"magic", slot:"book", z:60, cost:25, nameRu:"Книга заклинаний", name:"Spell Book", emoji:"📖",
-    svg:`<rect x="38" y="258" width="48" height="32" rx="3" fill="#6a1b9a"/><rect x="42" y="260" width="44" height="26" rx="2" fill="#fff8e1"/><rect x="38" y="258" width="44" height="28" rx="3" fill="#7b1fa2"/><text x="60" y="279" font-size="15" text-anchor="middle" fill="#ffd54f">★</text>` },
-  { id:"snitch", tab:"magic", slot:"snitch", z:90, cost:40, nameRu:"Золотой снитч", name:"Golden Snitch", emoji:"✨",
-    svg:`<ellipse cx="270" cy="112" rx="18" ry="7" fill="#fff" opacity="0.85" transform="rotate(-20 270 112)"/><ellipse cx="314" cy="112" rx="18" ry="7" fill="#fff" opacity="0.85" transform="rotate(20 314 112)"/><circle cx="292" cy="118" r="10" fill="#ffca28" stroke="#f9a825" stroke-width="2"/>` },
-  { id:"broom", tab:"magic", slot:"broom", z:40, cost:50, nameRu:"Метла «Нимбус»", name:"Nimbus Broom", emoji:"🧹",
-    svg:`<line x1="78" y1="228" x2="352" y2="190" stroke="#8d6e63" stroke-width="8" stroke-linecap="round"/><polygon points="84,214 42,204 30,248 76,248 90,234" fill="#d4a017"/><line x1="82" y1="216" x2="88" y2="236" stroke="#5d4037" stroke-width="4"/>` },
+  wand:(a,b)=>`<line x1="222" y1="270" x2="276" y2="214" stroke="${a}" stroke-width="7" stroke-linecap="round"/><line x1="222" y1="270" x2="234" y2="258" stroke="#3e2723" stroke-width="8" stroke-linecap="round"/>${_sparkle(282,214,22,b)}${_sparkle(296,198,11,b)}${_sparkle(270,196,9,b)}`,
+  elderWand:()=>`<line x1="222" y1="270" x2="278" y2="210" stroke="#9e9e9e" stroke-width="7" stroke-linecap="round"/>`+[[236,255],[250,240],[264,225]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5.5" fill="#8a8a8a"/>`).join('')+`${_sparkle(284,210,22,'#e1f5fe')}${_sparkle(298,194,11,'#fff')}`,
+  sting:()=>`<line x1="234" y1="258" x2="296" y2="194" stroke="#4fc3f7" stroke-width="12" opacity="0.35" stroke-linecap="round"/><line x1="234" y1="258" x2="296" y2="194" stroke="#e1f5fe" stroke-width="5" stroke-linecap="round"/><line x1="224" y1="250" x2="242" y2="266" stroke="#795548" stroke-width="5" stroke-linecap="round"/><line x1="222" y1="270" x2="233" y2="259" stroke="#5d4037" stroke-width="7" stroke-linecap="round"/>`,
+  book:(a,b)=>`<rect x="38" y="258" width="48" height="32" rx="3" fill="${a}"/><rect x="42" y="260" width="44" height="26" rx="2" fill="#fff8e1"/><rect x="38" y="258" width="44" height="28" rx="3" fill="${a}"/><text x="60" y="279" font-size="15" text-anchor="middle" fill="${b}">★</text>`,
+  snitch:()=>`<ellipse cx="270" cy="112" rx="18" ry="7" fill="#fff" opacity="0.85" transform="rotate(-20 270 112)"/><ellipse cx="314" cy="112" rx="18" ry="7" fill="#fff" opacity="0.85" transform="rotate(20 314 112)"/><circle cx="292" cy="118" r="10" fill="#ffca28" stroke="#f9a825" stroke-width="2"/>`,
+  broom:(a,b)=>`<line x1="78" y1="228" x2="352" y2="190" stroke="${a}" stroke-width="8" stroke-linecap="round"/><polygon points="84,214 42,204 30,248 76,248 90,234" fill="${b}"/><line x1="82" y1="216" x2="88" y2="236" stroke="#5d4037" stroke-width="4"/>`,
+  ring:()=>`<circle cx="120" cy="128" r="28" fill="#ffd54f" opacity="0.2"/><ellipse cx="120" cy="130" rx="15" ry="12" fill="none" stroke="#ff8f00" stroke-width="8"/><ellipse cx="120" cy="130" rx="15" ry="12" fill="none" stroke="#ffd54f" stroke-width="5"/>${_sparkle(140,112,13,'#fff59d')}${_sparkle(100,148,9,'#fff59d')}`,
+  gem:(a,b)=>`<circle cx="318" cy="158" r="24" fill="${a}" opacity="0.22"/><polygon points="318,140 332,154 318,176 304,154" fill="${a}" stroke="${b}" stroke-width="2"/><polygon points="318,140 325,154 318,176 311,154" fill="#fff" opacity="0.35"/>${_sparkle(336,142,10,'#fff')}`,
+  orb:(a)=>`<circle cx="318" cy="156" r="18" fill="${a}" opacity="0.75" stroke="#fff" stroke-width="2"/><ellipse cx="312" cy="150" rx="6" ry="4" fill="#fff" opacity="0.6"/><path d="M306 176 L330 176 L326 184 L310 184 Z" fill="#8d6e63"/>`,
+  dragonBuddy:(a)=>`<g transform="translate(300 292) scale(1.3) translate(-310 -292)"><path d="M344 280 Q366 276 368 262" stroke="${a}" stroke-width="7" fill="none" stroke-linecap="round"/><polygon points="292,236 274,222 284,248" fill="${a}" opacity="0.8"/><polygon points="328,236 346,222 336,248" fill="${a}" opacity="0.8"/><ellipse cx="310" cy="268" rx="22" ry="20" fill="${a}"/><ellipse cx="310" cy="272" rx="12" ry="13" fill="#fff59d"/><circle cx="310" cy="238" r="16" fill="${a}"/><polygon points="300,224 296,212 306,222" fill="#fff59d"/><polygon points="320,224 324,212 314,222" fill="#fff59d"/><circle cx="304" cy="236" r="3" fill="#222"/><circle cx="316" cy="236" r="3" fill="#222"/><path d="M304 245 Q310 249 316 245" stroke="#222" stroke-width="2" fill="none"/></g>`,
+  owlBuddy:(a)=>`<g transform="translate(300 292) scale(1.3) translate(-310 -292)"><ellipse cx="310" cy="266" rx="20" ry="24" fill="${a}"/><ellipse cx="310" cy="272" rx="12" ry="14" fill="#fff" opacity="0.6"/><circle cx="302" cy="254" r="7" fill="#fff"/><circle cx="318" cy="254" r="7" fill="#fff"/><circle cx="302" cy="254" r="3.5" fill="#222"/><circle cx="318" cy="254" r="3.5" fill="#222"/><polygon points="310,258 306,264 314,264" fill="#ffa000"/><polygon points="294,244 298,236 302,246" fill="${a}"/><polygon points="326,244 322,236 318,246" fill="${a}"/></g>`,
+  kittenBuddy:(a)=>`<g transform="translate(300 292) scale(1.3) translate(-310 -292)"><path d="M332 284 Q354 280 350 258" stroke="${a}" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="312" cy="270" rx="20" ry="18" fill="${a}"/><circle cx="312" cy="242" r="16" fill="${a}"/><polygon points="299,234 298,218 309,229" fill="${a}"/><polygon points="325,234 326,218 315,229" fill="${a}"/><circle cx="306" cy="241" r="3" fill="#222"/><circle cx="318" cy="241" r="3" fill="#222"/><polygon points="312,246 309,249 315,249" fill="#f48fb1"/><path d="M296 247 L286 245 M296 250 L286 252 M328 247 L338 245 M328 250 L338 252" stroke="#fff" stroke-width="1"/></g>`,
 
   // ── Комната ──
-  { id:"ball", tab:"room", slot:"ball", z:62, cost:10, nameRu:"Мячик", name:"Ball", emoji:"🎾",
-    svg:`<circle cx="118" cy="284" r="11" fill="#c6ff00" stroke="#9ccc00" stroke-width="2"/><path d="M108 280 Q118 286 128 280" stroke="#fff" stroke-width="2" fill="none"/>` },
-  { id:"bowl", tab:"room", slot:"bowl", z:62, cost:15, nameRu:"Миска с косточкой", name:"Bowl & Bone", emoji:"🦴",
-    svg:`<path d="M300 268 L360 268 L352 290 L308 290 Z" fill="#ef5350"/><ellipse cx="330" cy="268" rx="30" ry="6" fill="#c62828"/><rect x="318" y="256" width="26" height="7" rx="3.5" fill="#fff8e1"/><circle cx="318" cy="256" r="4.5" fill="#fff8e1"/><circle cx="318" cy="263" r="4.5" fill="#fff8e1"/><circle cx="344" cy="256" r="4.5" fill="#fff8e1"/><circle cx="344" cy="263" r="4.5" fill="#fff8e1"/>` },
-  { id:"bed", tab:"room", slot:"bed", z:20, cost:20, nameRu:"Мягкая лежанка", name:"Cosy Bed", emoji:"🛏️",
-    svg:`<ellipse cx="200" cy="280" rx="96" ry="20" fill="#5e35b1"/><ellipse cx="200" cy="276" rx="82" ry="14" fill="#9575cd"/>` },
-  { id:"rug", tab:"room", slot:"rug", z:15, cost:30, nameRu:"Ковёр Гриффиндора", name:"Gryffindor Rug", emoji:"🟥",
-    svg:`<ellipse cx="200" cy="278" rx="150" ry="20" fill="#b71c1c" stroke="#ffc107" stroke-width="4"/>` },
-  { id:"window", tab:"room", slot:"window", z:5, cost:35, nameRu:"Окно со звёздами", name:"Starry Window", emoji:"🌙",
-    svg:`<rect x="282" y="28" width="92" height="100" rx="8" fill="#1a237e" stroke="#8d6e63" stroke-width="7"/><circle cx="350" cy="56" r="12" fill="#fff9c4"/><circle cx="356" cy="52" r="11" fill="#1a237e"/><text x="304" y="60" font-size="10" fill="#fff">✦</text><text x="330" y="104" font-size="8" fill="#fff">✦</text><text x="296" y="112" font-size="12" fill="#fff59d">★</text><line x1="328" y1="28" x2="328" y2="128" stroke="#8d6e63" stroke-width="5"/><line x1="282" y1="78" x2="374" y2="78" stroke="#8d6e63" stroke-width="5"/>` },
-  { id:"owl", tab:"room", slot:"owl", z:6, cost:40, nameRu:"Сова Букля на полочке", name:"Hedwig on a Shelf", emoji:"🦉",
-    svg:`<rect x="22" y="72" width="80" height="7" rx="3" fill="#6d4c41"/><ellipse cx="62" cy="54" rx="15" ry="19" fill="#fafafa"/><circle cx="56" cy="48" r="5" fill="#ffca28"/><circle cx="68" cy="48" r="5" fill="#ffca28"/><circle cx="56" cy="48" r="2.2" fill="#222"/><circle cx="68" cy="48" r="2.2" fill="#222"/><polygon points="62,52 59,57 65,57" fill="#5d4037"/><path d="M52 62 l3 2 M60 64 l3 2 M68 62 l3 2" stroke="#9e9e9e" stroke-width="1.5"/>` },
-  { id:"wall", tab:"room", slot:"wall", z:1, cost:45, nameRu:"Обои Гриффиндора", name:"Gryffindor Wallpaper", emoji:"🦁",
-    svg:`<rect x="0" y="0" width="400" height="205" fill="#7b1e1e"/><g fill="#ffc107" opacity="0.18"><rect x="20" y="0" width="14" height="205"/><rect x="80" y="0" width="14" height="205"/><rect x="140" y="0" width="14" height="205"/><rect x="200" y="0" width="14" height="205"/><rect x="260" y="0" width="14" height="205"/><rect x="320" y="0" width="14" height="205"/><rect x="380" y="0" width="14" height="205"/></g>` },
-  { id:"fire", tab:"room", slot:"fire", z:5, cost:50, nameRu:"Камин", name:"Fireplace", emoji:"🔥",
-    svg:`<rect x="14" y="110" width="96" height="98" rx="4" fill="#8d6e63"/><rect x="8" y="104" width="108" height="12" rx="3" fill="#6d4c41"/><rect x="30" y="140" width="64" height="68" rx="30" fill="#2b1a12"/><path d="M44 206 Q40 180 54 168 Q52 184 62 176 Q60 160 72 152 Q72 172 82 178 Q90 190 80 206 Z" fill="#ff7043"/><path d="M54 206 Q52 190 62 184 Q64 194 70 190 Q74 198 70 206 Z" fill="#ffd54f"/>` },
-];
+  ball:()=>`<circle cx="118" cy="284" r="11" fill="#c6ff00" stroke="#9ccc00" stroke-width="2"/><path d="M108 280 Q118 286 128 280" stroke="#fff" stroke-width="2" fill="none"/>`,
+  bowl:(a)=>`<g transform="translate(34 0)"><path d="M300 268 L360 268 L352 290 L308 290 Z" fill="${a}"/><ellipse cx="330" cy="268" rx="30" ry="6" fill="#00000033"/><rect x="318" y="256" width="26" height="7" rx="3.5" fill="#fff8e1"/><circle cx="318" cy="256" r="4.5" fill="#fff8e1"/><circle cx="318" cy="263" r="4.5" fill="#fff8e1"/><circle cx="344" cy="256" r="4.5" fill="#fff8e1"/><circle cx="344" cy="263" r="4.5" fill="#fff8e1"/></g>`,
+  bed:(a,b)=>`<ellipse cx="200" cy="280" rx="96" ry="20" fill="${a}"/><ellipse cx="200" cy="276" rx="82" ry="14" fill="${b}"/>`,
+  rug:(a,b)=>`<ellipse cx="200" cy="278" rx="150" ry="20" fill="${a}" stroke="${b}" stroke-width="4"/>`,
+  window:()=>`<rect x="282" y="28" width="92" height="100" rx="8" fill="#1a237e" stroke="#8d6e63" stroke-width="7"/><circle cx="350" cy="56" r="12" fill="#fff9c4"/><circle cx="356" cy="52" r="11" fill="#1a237e"/><text x="304" y="60" font-size="10" fill="#fff">✦</text><text x="330" y="104" font-size="8" fill="#fff">✦</text><text x="296" y="112" font-size="12" fill="#fff59d">★</text><line x1="328" y1="28" x2="328" y2="128" stroke="#8d6e63" stroke-width="5"/><line x1="282" y1="78" x2="374" y2="78" stroke="#8d6e63" stroke-width="5"/>`,
+  owlShelf:()=>`<rect x="22" y="72" width="80" height="7" rx="3" fill="#6d4c41"/><ellipse cx="62" cy="54" rx="15" ry="19" fill="#fafafa"/><circle cx="56" cy="48" r="5" fill="#ffca28"/><circle cx="68" cy="48" r="5" fill="#ffca28"/><circle cx="56" cy="48" r="2.2" fill="#222"/><circle cx="68" cy="48" r="2.2" fill="#222"/><polygon points="62,52 59,57 65,57" fill="#5d4037"/><path d="M52 62 l3 2 M60 64 l3 2 M68 62 l3 2" stroke="#9e9e9e" stroke-width="1.5"/>`,
+  wallpaper:(a,b)=>`<rect x="0" y="0" width="400" height="205" fill="${a}"/><g fill="${b}" opacity="0.18">${[20,80,140,200,260,320,380].map(x=>`<rect x="${x}" y="0" width="14" height="205"/>`).join('')}</g>`,
+  heartsWall:(a,b)=>`<rect x="0" y="0" width="400" height="205" fill="${a}"/>`+Array.from({length:6},(_,r)=>Array.from({length:9},(_,c)=>_heart(20+c*46+(r%2)*23,22+r*34,9,b)).join('')).join(''),
+  starsWall:()=>`<rect x="0" y="0" width="400" height="205" fill="#14183d"/>`+[[30,30],[90,70],[150,25],[210,60],[260,20],[320,90],[380,40],[50,120],[130,150],[240,140],[360,160],[180,110]].map(([x,y],i)=>_sparkle(x,y,i%3?9:15,i%2?'#fff59d':'#fff')).join('')+`<circle cx="70" cy="40" r="0"/>`,
+  hobbitWall:()=>`<rect x="0" y="0" width="400" height="205" fill="#d7b98e"/><rect x="0" y="0" width="400" height="16" fill="#8d6e63"/>${[60,200,340].map(x=>`<path d="M${x-50} 16 Q${x} 50 ${x+50} 16" fill="none" stroke="#8d6e63" stroke-width="10"/>`).join('')}<circle cx="96" cy="128" r="46" fill="#2e7d32" stroke="#6d4c41" stroke-width="8"/><circle cx="96" cy="128" r="7" fill="#ffca28"/><circle cx="326" cy="78" r="26" fill="#bbdefb" stroke="#6d4c41" stroke-width="7"/><path d="M326 52 V104 M300 78 H352" stroke="#6d4c41" stroke-width="4"/>`,
+  tree:()=>`<rect x="346" y="196" width="14" height="16" fill="#6d4c41"/><polygon points="353,96 384,150 322,150" fill="#2e7d32"/><polygon points="353,120 392,180 314,180" fill="#388e3c"/><polygon points="353,146 398,206 308,206" fill="#43a047"/>${_star(353,96,11,5,'#ffd54f')}`+[[340,140,'#e53935'],[364,160,'#ffd54f'],[334,176,'#42a5f5'],[372,190,'#e53935'],[350,194,'#ab47bc'],[358,128,'#42a5f5']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="4.5" fill="${c}"/>`).join(''),
+  bookshelf:()=>`<rect x="300" y="104" width="94" height="104" rx="3" fill="#6d4c41"/><rect x="306" y="110" width="82" height="44" fill="#4e342e"/><rect x="306" y="160" width="82" height="42" fill="#4e342e"/>`+[['#e53935',8],['#1e88e5',7],['#43a047',9],['#fdd835',6],['#8e24aa',8],['#fb8c00',7],['#00897b',8]].map(([c,w],i)=>`<rect x="${308+i*11}" y="${i%2?118:122}" width="${w}" height="${i%2?36:32}" fill="${c}"/><rect x="${310+i*11}" y="${i%3?166:170}" width="${w}" height="${i%3?36:32}" fill="${c}" opacity="0.85"/>`).join(''),
+  plant:()=>`<path d="M336 178 L370 178 L364 208 L342 208 Z" fill="#d84315"/><path d="M353 178 Q330 140 318 150 Q330 160 350 178 M353 178 Q352 120 362 110 Q366 140 356 178 M353 178 Q378 136 392 146 Q376 160 356 178" fill="#43a047" stroke="#2e7d32" stroke-width="2"/>`,
+  lights:()=>`<path d="M0 10 Q50 34 100 12 Q150 34 200 12 Q250 34 300 12 Q350 34 400 10" fill="none" stroke="#424242" stroke-width="2"/>`+[[25,20,'#ef5350'],[50,24,'#ffee58'],[75,20,'#66bb6a'],[125,20,'#42a5f5'],[150,24,'#ef5350'],[175,20,'#ffee58'],[225,20,'#66bb6a'],[250,24,'#42a5f5'],[275,20,'#ab47bc'],[325,20,'#ef5350'],[350,24,'#ffee58'],[375,20,'#66bb6a']].map(([x,y,c])=>`<circle cx="${x}" cy="${y+4}" r="8" fill="${c}" opacity="0.35"/><circle cx="${x}" cy="${y+4}" r="4.5" fill="${c}"/>`).join(''),
+  treasure:()=>`<ellipse cx="200" cy="276" rx="140" ry="24" fill="#ffb300"/><ellipse cx="200" cy="270" rx="118" ry="16" fill="#ffca28"/>`+[[90,272],[120,266],[150,282],[250,282],[280,266],[310,272],[70,282],[330,282],[110,286],[290,286]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="8" ry="4" fill="#ffe082" stroke="#ff8f00" stroke-width="1.5"/>`).join('')+`<polygon points="98,258 106,250 114,258 106,266" fill="#e53935"/><polygon points="296,258 304,250 312,258 304,266" fill="#1e88e5"/>${_sparkle(128,258,10,'#fff')}${_sparkle(272,256,10,'#fff')}`,
+  fire:()=>`<rect x="14" y="110" width="96" height="98" rx="4" fill="#8d6e63"/><rect x="8" y="104" width="108" height="12" rx="3" fill="#6d4c41"/><rect x="30" y="140" width="64" height="68" rx="30" fill="#2b1a12"/><path d="M44 206 Q40 180 54 168 Q52 184 62 176 Q60 160 72 152 Q72 172 82 178 Q90 190 80 206 Z" fill="#ff7043"/><path d="M54 206 Q52 190 62 184 Q64 194 70 190 Q74 198 70 206 Z" fill="#ffd54f"/>`,
+};
 
 /* ============================================================
    SECTION 3: GAME ENGINE
@@ -882,6 +1471,7 @@ const KEYS = {
   cards:"mq-cards", stars:"mq-stars",
   petName:"mq-pet-name", petItems:"mq-pet-items", petEquipped:"mq-pet-equipped",
   apiKey:"mq-api-key", migrated:"mq-migrated-v2",
+  stats:"mq-stats", trophies:"mq-trophies",
   legacyWardrobe:"mq-wardrobe", legacyEquipped:"mq-equipped",
 };
 
@@ -894,6 +1484,13 @@ const KEYS = {
   if(refund>0) S.set(KEYS.stars,(S.get(KEYS.stars)||0)+refund);
   // старые карточки из удалённого мира K-Pop остаются в коллекции, но рисуются нейтрально
   S.set(KEYS.migrated,{date:new Date().toISOString(),refund});
+})();
+// v3: start statistics for trophies (stars already earned = current + spent)
+(function initStats(){
+  if(S.get(KEYS.stats)) return;
+  const owned=S.get(KEYS.petItems)||[];
+  const spent=owned.reduce((s,id)=>{const it=SHOP_ITEMS.find(i=>i.id===id);return s+(it?it.cost:0);},0);
+  S.set(KEYS.stats,{earned:(S.get(KEYS.stars)||0)+spent,rounds:0,perfect:0,correct:0,worlds:[]});
 })();
 
 // ── API key: from link (#key=...) → saved in this browser ──
@@ -923,7 +1520,11 @@ const state = {
   items: S.get(KEYS.petItems)||[],
   equipped: S.get(KEYS.petEquipped)||{},
   petName: S.get(KEYS.petName)||"",
-  shopTab:"outfit",
+  stats: S.get(KEYS.stats)||{earned:0,rounds:0,perfect:0,correct:0,worlds:[]},
+  trophies: S.get(KEYS.trophies)||{sets:[],ach:[]},
+  roundCorrect:0,
+  shopTab:"head",
+  preview:null,
   shuffledAnswers:[],
 };
 
@@ -933,6 +1534,8 @@ function saveState(){
   S.set(KEYS.petItems,state.items);
   S.set(KEYS.petEquipped,state.equipped);
   S.set(KEYS.petName,state.petName);
+  S.set(KEYS.stats,state.stats);
+  S.set(KEYS.trophies,state.trophies);
 }
 
 // ── API ───────────────────────────────────────────────────────
@@ -967,6 +1570,13 @@ Rarity: common for easy, rare for medium, legendary for hard. Exactly 4 answers,
 }
 
 // ── Pet: corgi + room scene (viewBox 400×300) ────────────────
+function itemZ(it){ return it.z ?? (CONFIG.slots[it.slot]||{}).z ?? 60; }
+function itemTab(it){ return it.tab || (CONFIG.slots[it.slot]||{}).tab || 'magic'; }
+function itemSVG(it){
+  if(it.svg) return it.svg;
+  const f=ART[it.art]; if(!f) return '';
+  try{ return f(...(it.c||[])); }catch{ return ''; }
+}
 function corgiBody(){
   const o="#e8913a", w="#fff8ef", d="#2b1a12";
   return `
@@ -1002,10 +1612,10 @@ function corgiBody(){
 function petScene(equipped, width=320, withRoom=true){
   const e=equipped||{};
   const initial=(state.petName||CONFIG.pet.defaultName).trim().charAt(0).toUpperCase()||'★';
-  const worn=SHOP_ITEMS.filter(it=>e[it.slot]===it.id && (withRoom||it.tab!=='room'));
-  const layer=it=>it.svg.replace(/\{INITIAL\}/g,initial);
-  const behind=worn.filter(i=>i.z<50).sort((a,b)=>a.z-b.z).map(layer).join('');
-  const front=worn.filter(i=>i.z>=50).sort((a,b)=>a.z-b.z).map(layer).join('');
+  const worn=SHOP_ITEMS.filter(it=>e[it.slot]===it.id && (withRoom||itemTab(it)!=='room'));
+  const layer=it=>itemSVG(it).replace(/\{INITIAL\}/g,initial);
+  const behind=worn.filter(i=>itemZ(i)<50).sort((a,b)=>itemZ(a)-itemZ(b)).map(layer).join('');
+  const front=worn.filter(i=>itemZ(i)>=50).sort((a,b)=>itemZ(a)-itemZ(b)).map(layer).join('');
   const room = withRoom ? `
     <defs><linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8e7cc3"/><stop offset="100%" stop-color="#b39ddb"/></linearGradient></defs>
     <rect x="0" y="0" width="400" height="205" fill="url(#wallG)"/>
@@ -1028,8 +1638,9 @@ function buildRound(world){
   const order=['easy','medium','hard'];
   const pools={}; order.forEach(d=>pools[d]=shuffle(world.questions.filter(q=>q.difficulty===d)));
   const picked=[];
-  order.forEach(d=>picked.push(...pools[d].splice(0,CONFIG.round[d]||0)));
-  const target=order.reduce((s,d)=>s+(CONFIG.round[d]||0),0);
+  const plan=world.round||CONFIG.round;
+  order.forEach(d=>picked.push(...pools[d].splice(0,plan[d]||0)));
+  const target=order.reduce((s,d)=>s+(plan[d]||0),0);
   const rest=shuffle(order.flatMap(d=>pools[d]));      // если какого-то уровня не хватило — добираем
   while(picked.length<target && rest.length) picked.push(rest.shift());
   return picked.sort((a,b)=>order.indexOf(a.difficulty)-order.indexOf(b.difficulty));
@@ -1120,7 +1731,7 @@ function renderWelcome(){
 
     <div id="petBtn" style="cursor:pointer;margin:0 auto 6px;max-width:300px;border:2px solid rgba(255,183,77,0.5);border-radius:20px;box-shadow:0 6px 30px rgba(255,152,0,0.25);transition:transform 0.2s">${petScene(state.equipped,300,true)}</div>
     <button id="roomBtn" style="background:linear-gradient(135deg,#ff9800,#f06292);border:none;border-radius:24px;padding:10px 22px;color:white;font-size:15px;box-shadow:0 4px 20px rgba(255,152,0,0.4);margin-bottom:20px">
-      🐶 <strong>${esc(petName())}: комната и магазин</strong> <span style="font-size:11px;opacity:0.85;font-family:'Nunito',sans-serif;font-style:italic">• Room & Shop</span>
+      🐶 <strong>Гардероб ${esc(petName())}</strong> <span style="font-size:11px;opacity:0.85;font-family:'Nunito',sans-serif;font-style:italic">• 🏆 ${state.trophies.sets.length+state.trophies.ach.length}</span>
     </button>
 
     <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:22px" id="worldBtns"></div>
@@ -1151,7 +1762,7 @@ function renderWelcome(){
 function startQuiz(worldId, customRound){
   const world=WORLDS.find(w=>w.id===worldId);
   state.worldId=worldId; state.qIndex=0; state.score=0;
-  state.lifelineUsed=false; state.earnedCards=[];
+  state.lifelineUsed=false; state.earnedCards=[]; state.roundCorrect=0;
   state.round=customRound||buildRound(world);
   state.screen='quiz';
   setBg(world.accent); makeParticles(world.accent);
@@ -1232,14 +1843,14 @@ function showFeedback(correct, q){
   let pts;
   if(correct){
     pts=CONFIG.points[q.difficulty]||5;
-    state.score+=pts;
+    state.score+=pts; state.roundCorrect++; state.stats.correct++;
     const card={id:`${state.worldId}-${q.id}-${Date.now()}`,name:q.cardName||'Карточка',emoji:q.cardEmoji||'🌟',rarity:q.cardRarity||'common',worldId:state.worldId,description:q.funFact||'',earnedAt:new Date().toISOString()};
     state.earnedCards.push(card);
     state.allCards.push(card);
   } else {
     pts=CONFIG.tryStar||0;
   }
-  state.stars+=pts;
+  state.stars+=pts; state.stats.earned+=pts;
   saveState();
 
   const right=q.answers.find(a=>a.correct);
@@ -1308,6 +1919,10 @@ function renderResults(){
   const maxPts=state.round.reduce((s,q)=>s+(CONFIG.points[q.difficulty]||5),0);
   const pct=Math.round((state.score/maxPts)*100)||0;
   const stars=pct>=80?3:pct>=50?2:1;
+  state.stats.rounds++;
+  if(state.roundCorrect===state.round.length) state.stats.perfect++;
+  if(!state.stats.worlds.includes(world.id)) state.stats.worlds.push(world.id);
+  saveState();
   const title=pct>=80?['Волшебно!','Magical!']:pct>=50?['Отлично!','Great job!']:['Ты молодец, что стараешься!','Well done for trying!'];
   setBg(world.accent);
 
@@ -1325,7 +1940,7 @@ function renderResults(){
     <div style="font-family:'Fredoka One',cursive;color:#e0c3fc;font-size:14px;margin-bottom:10px">🃏 <strong>Новые карточки</strong> • Cards Earned:</div>
     <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:20px">${state.earnedCards.map(c=>cardHTML(c)).join('')}</div>`:''}
     <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-      <button id="roomBtnR" style="background:linear-gradient(135deg,#ff9800,#f06292);border:none;border-radius:30px;padding:12px 20px;color:white;font-size:14px;box-shadow:0 4px 20px rgba(255,152,0,0.4)">🐶 <strong>За покупками!</strong> • Shop</button>
+      <button id="roomBtnR" style="background:linear-gradient(135deg,#ff9800,#f06292);border:none;border-radius:30px;padding:12px 20px;color:white;font-size:14px;box-shadow:0 4px 20px rgba(255,152,0,0.4)">🐶 <strong>Гардероб</strong> • Wardrobe</button>
       <button id="replayBtn" style="background:linear-gradient(135deg,#6a0dad,#ff2d78);border:none;border-radius:30px;padding:12px 20px;color:white;font-size:14px;box-shadow:0 4px 20px rgba(255,45,120,0.4)">🔄 <strong>Ещё раунд</strong> • Again</button>
       <button id="homeBtn2" style="background:rgba(255,255,255,0.1);border:2px solid rgba(255,255,255,0.3);border-radius:30px;padding:12px 20px;color:white;font-size:14px">🏠 <strong>Домой</strong> • Home</button>
     </div>
@@ -1340,6 +1955,7 @@ function renderResults(){
   document.getElementById('homeBtn2').addEventListener('click',renderWelcome);
   const ai=document.getElementById('aiMoreBtn');
   if(ai) ai.addEventListener('click',()=>playAiRound(world));
+  setTimeout(checkTrophies,700);
 }
 
 async function playAiRound(world){
@@ -1359,69 +1975,135 @@ async function playAiRound(world){
   }
 }
 
-// ── PET ROOM & SHOP ──────────────────────────────────────────
+// ── WARDROBE, ROOM & SHOP ────────────────────────────────────
+function ownedCount(){ return state.items.filter(id=>SHOP_ITEMS.some(i=>i.id===id)).length; }
+function styleLevel(n=ownedCount()){
+  const L=CONFIG.styleLevels; let cur=L[0], next=null;
+  for(let i=0;i<L.length;i++){ if(n>=L[i].items){cur=L[i];next=L[i+1]||null;} }
+  return {cur,next,n};
+}
+function isLocked(it){ return (it.need||0)>ownedCount(); }
+function rarityOf(it){ return CONFIG.itemRarity[it.rarity]||CONFIG.itemRarity.common; }
+
 function renderPetRoom(){
   state.screen='room';
   setBg('#ff9800'); makeParticles('#ffb74d');
 
   const tab=state.shopTab;
-  const items=SHOP_ITEMS.filter(i=>i.tab===tab).sort((a,b)=>a.cost-b.cost);
+  const items=SHOP_ITEMS.filter(i=>itemTab(i)===tab).sort((a,b)=>a.cost-b.cost);
+  const lvl=styleLevel();
+  const pv=state.preview?SHOP_ITEMS.find(i=>i.id===state.preview):null;
+  const scene=Object.assign({},state.equipped);
+  if(pv) scene[pv.slot]=pv.id;
+  const setsDone=state.trophies.sets.length, achDone=state.trophies.ach.length;
+
+  let panel;
+  if(pv){
+    const r=rarityOf(pv), locked=isLocked(pv), can=state.stars>=pv.cost;
+    const msg = locked ? `🔒 Откроется, когда будет ${pv.need} вещей (сейчас ${lvl.n}) • Unlocks at ${pv.need} items`
+              : !can ? `Не хватает ${pv.cost-state.stars} ⭐ — сыграй ещё раунд! • Need ${pv.cost-state.stars} more stars`
+              : `Нравится? Покупай! • Like it? Buy it!`;
+    panel=`<div style="background:rgba(255,255,255,0.07);border:2px solid ${r.color};border-radius:16px;padding:10px 12px;margin-bottom:10px;display:flex;align-items:center;gap:10px">
+      <div style="font-size:30px">${pv.emoji}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-family:'Fredoka One',cursive;color:white;font-size:15px">${pv.nameRu} <span style="font-size:11px;color:${r.color}">• ${r.ru}</span></div>
+        <div style="font-family:'Nunito',sans-serif;color:#ffe0b2;font-size:11px;font-style:italic">Примеряем • Trying on: ${pv.name}</div>
+        <div style="font-family:'Nunito',sans-serif;color:${locked?'#bbb':can?'#b9f6ca':'#ffcc80'};font-size:12px;margin-top:3px">${msg}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;align-items:stretch">
+        <button id="buyBtn" ${(!locked&&can)?'':'disabled'} style="background:${(!locked&&can)?'linear-gradient(135deg,#ffd700,#ff8c00)':'rgba(255,255,255,0.08)'};border:none;border-radius:20px;padding:8px 14px;color:${(!locked&&can)?'#3e2000':'#777'};font-size:14px;font-weight:bold">⭐ ${pv.cost}</button>
+        <button id="pvClose" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:4px 10px;color:#ddd;font-size:12px">Снять ✕</button>
+      </div>
+    </div>`;
+  } else {
+    const toNext=lvl.next?`до «${lvl.next.ru}» ещё ${lvl.next.items-lvl.n}`:'максимальный уровень!';
+    const pct=lvl.next?Math.round((lvl.n-lvl.cur.items)/(lvl.next.items-lvl.cur.items)*100):100;
+    panel=`<div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:9px 12px;margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <div style="font-family:'Fredoka One',cursive;color:white;font-size:14px">${lvl.cur.emoji} ${lvl.cur.ru} <span style="font-family:'Nunito',sans-serif;font-size:11px;color:#ffe0b2;font-style:italic">• ${lvl.cur.en}</span></div>
+        <div style="font-family:'Nunito',sans-serif;color:#ffe0b2;font-size:11px">👗 ${lvl.n} / ${SHOP_ITEMS.length} • ${toNext}</div>
+      </div>
+      <div style="height:7px;background:rgba(255,255,255,0.1);border-radius:4px;margin-top:6px;overflow:hidden"><div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#ffb74d,#f06292)"></div></div>
+      <div style="font-family:'Nunito',sans-serif;color:#ccc;font-size:11px;margin-top:5px">Нажми на любую вещь, чтобы примерить 👀 • Tap any item to try it on</div>
+    </div>`;
+  }
 
   document.getElementById('app').innerHTML=`
   <div class="screen" style="max-width:560px">
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
-      <button id="backBtn" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:6px 14px;color:white;font-size:13px">← Назад</button>
-      <div style="flex:1;text-align:center">
-        <div id="petTitle" style="font-family:'Fredoka One',cursive;font-size:21px;color:white;font-weight:bold;cursor:pointer">🐶 ${esc(petName())} <span style="font-size:13px;opacity:0.6">✏️</span></div>
-        <div style="font-family:'Nunito',sans-serif;font-size:11px;color:#ffe0b2;font-style:italic">${esc(petName())}'s room & shop</div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+      <button id="backBtn" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:6px 12px;color:white;font-size:13px">← Назад</button>
+      <div style="flex:1;text-align:center;min-width:0">
+        <div id="petTitle" style="font-family:'Fredoka One',cursive;font-size:20px;color:white;font-weight:bold;cursor:pointer">🐶 ${esc(petName())} <span style="font-size:12px;opacity:0.6">✏️</span></div>
       </div>
-      <div style="background:rgba(255,215,0,0.15);border:1px solid #ffd700;border-radius:20px;padding:6px 14px;display:flex;align-items:center;gap:5px">
-        <span style="font-size:16px">⭐</span>
-        <span style="font-family:'Fredoka One',cursive;color:#ffd700;font-size:16px;font-weight:bold">${state.stars}</span>
+      <button id="trophyBtn" style="background:rgba(255,215,0,0.15);border:1px solid #ffd700;border-radius:20px;padding:6px 10px;color:#ffd700;font-size:13px">🏆 ${setsDone+achDone}</button>
+      <div style="background:rgba(255,215,0,0.15);border:1px solid #ffd700;border-radius:20px;padding:6px 10px;display:flex;align-items:center;gap:4px">
+        <span style="font-size:15px">⭐</span><span style="font-family:'Fredoka One',cursive;color:#ffd700;font-size:15px;font-weight:bold">${state.stars}</span>
       </div>
     </div>
-    <div style="border:2px solid rgba(255,183,77,0.6);border-radius:20px;overflow:hidden;margin-bottom:12px;box-shadow:0 6px 30px rgba(255,152,0,0.25)">${petScene(state.equipped,560,true)}</div>
-    <div style="display:flex;gap:6px;margin-bottom:10px" id="tabs"></div>
+    <div style="position:sticky;top:0;z-index:5;background:#0a0015;padding:4px 0 2px;margin:0 -4px;border-radius:0 0 16px 16px">
+      <div style="max-width:min(100%,calc(40vh*1.333));margin:0 auto 8px;border:2px solid ${pv?rarityOf(pv).color:'rgba(255,183,77,0.6)'};border-radius:20px;overflow:hidden;box-shadow:0 6px 30px rgba(255,152,0,0.25)">${petScene(scene,560,true)}</div>
+      ${panel}
+    </div>
+    <div style="display:flex;gap:6px;margin-bottom:10px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch" id="tabs"></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px" id="shopItems"></div>
   </div>`;
 
-  document.getElementById('backBtn').addEventListener('click',renderWelcome);
+  document.getElementById('backBtn').addEventListener('click',()=>{ state.preview=null; renderWelcome(); });
   document.getElementById('petTitle').addEventListener('click',()=>askPetName(renderPetRoom));
+  document.getElementById('trophyBtn').addEventListener('click',()=>{ state.preview=null; renderTrophies(); });
+  if(pv){
+    const bb=document.getElementById('buyBtn');
+    bb.addEventListener('click',()=>buyItem(pv));
+    document.getElementById('pvClose').addEventListener('click',()=>{ state.preview=null; renderPetRoom(); });
+  }
 
   const tabs=document.getElementById('tabs');
   Object.entries(CONFIG.tabs).forEach(([t,l])=>{
+    const total=SHOP_ITEMS.filter(i=>itemTab(i)===t).length;
+    const have=SHOP_ITEMS.filter(i=>itemTab(i)===t&&state.items.includes(i.id)).length;
     const b=document.createElement('button'); const active=t===tab;
-    b.style.cssText=`flex:1;background:${active?'rgba(255,183,77,0.28)':'rgba(255,255,255,0.06)'};border:1.5px solid ${active?'#ffb74d':'rgba(255,255,255,0.12)'};border-radius:12px;padding:8px 4px;color:${active?'#ffcc80':'#bbb'};font-size:13px`;
-    b.innerHTML=`<div>${l.emoji} <strong>${l.ru}</strong></div><div style="font-size:10px;font-family:'Nunito',sans-serif;font-style:italic;opacity:0.75">${l.en}</div>`;
-    b.addEventListener('click',()=>{ state.shopTab=t; renderPetRoom(); });
+    b.style.cssText=`flex:0 0 auto;background:${active?'rgba(255,183,77,0.28)':'rgba(255,255,255,0.06)'};border:1.5px solid ${active?'#ffb74d':'rgba(255,255,255,0.12)'};border-radius:12px;padding:6px 10px;color:${active?'#ffcc80':'#bbb'};font-size:12px;white-space:nowrap`;
+    b.innerHTML=`<div>${l.emoji} <strong>${l.ru}</strong></div><div style="font-size:10px;font-family:'Nunito',sans-serif;opacity:0.75">${have}/${total}</div>`;
+    b.addEventListener('click',()=>{ state.shopTab=t; state.preview=null; renderPetRoom(); });
     tabs.appendChild(b);
+    if(active) setTimeout(()=>b.scrollIntoView({inline:'center',block:'nearest'}),0);
   });
 
   const shop=document.getElementById('shopItems');
   items.forEach(item=>{
     const owned=state.items.includes(item.id);
     const on=state.equipped[item.slot]===item.id;
+    const locked=!owned&&isLocked(item);
     const can=state.stars>=item.cost;
+    const r=rarityOf(item);
+    const isPv=state.preview===item.id;
     const card=document.createElement('button');
-    card.style.cssText=`background:${on?'rgba(255,183,77,0.22)':'rgba(255,255,255,0.05)'};border:1.5px solid ${on?'#ffb74d':owned?'rgba(255,183,77,0.45)':'rgba(255,255,255,0.1)'};border-radius:14px;padding:9px 8px;display:flex;align-items:center;gap:8px;text-align:left;color:white;opacity:${owned||can?1:0.55};cursor:${owned||can?'pointer':'not-allowed'}`;
-    const action = on?`<span style="color:#ffcc80">✓ ${item.tab==='room'?'Стоит':'Надето'}</span>`
-                 : owned?`<span style="color:#ffcc80">${item.tab==='room'?'Поставить':'Надеть'}</span>`
-                 : `<span style="color:${can?'#ffd700':'#888'}">⭐ ${item.cost}</span>`;
-    card.innerHTML=`<div style="font-size:26px;width:32px;text-align:center;flex-shrink:0">${item.emoji}</div>
+    card.style.cssText=`position:relative;background:${on?'rgba(255,183,77,0.22)':isPv?'rgba(255,255,255,0.14)':'rgba(255,255,255,0.05)'};border:2px solid ${on||isPv?'#ffb74d':r.color+(owned?'':'88')};border-radius:14px;padding:8px;display:flex;align-items:center;gap:8px;text-align:left;color:white;opacity:${owned||can?1:locked?0.5:0.75}`;
+    const action = on?`<span style="color:#ffcc80">✓ ${itemTab(item)==='room'?'Стоит':'Надето'}</span>`
+                 : owned?`<span style="color:#ffcc80">${itemTab(item)==='room'?'Поставить':'Надеть'}</span>`
+                 : locked?`<span style="color:#aaa">🔒 ${item.need} вещей</span>`
+                 : `<span style="color:${can?'#ffd700':'#999'}">⭐ ${item.cost}</span>`;
+    const dot=(item.c&&item.c[0])?`<span style="position:absolute;left:30px;top:8px;width:10px;height:10px;border-radius:50%;background:${item.c[0]};border:1.5px solid #fff"></span>`:'';
+    card.innerHTML=`${dot}<div style="font-size:26px;width:30px;text-align:center;flex-shrink:0">${item.emoji}</div>
       <div style="flex:1;min-width:0;line-height:1.2">
-        <div style="font-family:'Fredoka One',cursive;font-size:12.5px">${item.nameRu}</div>
-        <div style="font-family:'Nunito',sans-serif;color:#aaa;font-size:10px;font-style:italic">${item.name}</div>
+        <div style="font-family:'Fredoka One',cursive;font-size:12px">${item.nameRu}</div>
+        <div style="font-family:'Nunito',sans-serif;color:${r.color};font-size:9.5px">${r.ru} • ${item.name}</div>
         <div style="font-family:'Fredoka One',cursive;font-size:12px;margin-top:3px">${action}</div>
       </div>`;
     card.addEventListener('click',()=>{
-      if(on){ delete state.equipped[item.slot]; }
-      else if(owned){ state.equipped[item.slot]=item.id; }
-      else if(can){ state.stars-=item.cost; state.items.push(item.id); state.equipped[item.slot]=item.id; celebrate(item); }
-      else return;
-      saveState(); renderPetRoom();
+      if(owned){ state.preview=null; if(on) delete state.equipped[item.slot]; else state.equipped[item.slot]=item.id; saveState(); }
+      else { state.preview = isPv ? null : item.id; }
+      renderPetRoom();
     });
     shop.appendChild(card);
   });
+}
+
+function buyItem(item){
+  if(state.items.includes(item.id)||isLocked(item)||state.stars<item.cost) return;
+  state.stars-=item.cost; state.items.push(item.id); state.equipped[item.slot]=item.id; state.preview=null;
+  saveState(); celebrate(item); renderPetRoom();
+  setTimeout(checkTrophies,900);
 }
 
 function celebrate(item){
@@ -1433,6 +2115,121 @@ function celebrate(item){
   setTimeout(()=>t.remove(),1800);
 }
 
+// ── TROPHIES ─────────────────────────────────────────────────
+function achValue(a){
+  const st=state.stats;
+  switch(a.kind){
+    case 'items': return ownedCount();
+    case 'itemsAll': return ownedCount()>=SHOP_ITEMS.length?1:0;
+    case 'sets': return state.trophies.sets.length;
+    case 'rounds': return st.rounds;
+    case 'perfect': return st.perfect;
+    case 'correct': return st.correct;
+    case 'earned': return st.earned;
+    case 'worlds': return WORLDS.every(w=>st.worlds.includes(w.id))?1:0;
+  }
+  return 0;
+}
+function achTarget(a){ return (a.kind==='worlds'||a.kind==='itemsAll')?1:a.n; }
+
+function checkTrophies(){
+  const fresh=[];
+  // sets first (they count towards set achievements)
+  SETS.forEach(st=>{
+    if(state.trophies.sets.includes(st.id)) return;
+    if(st.items.every(id=>state.items.includes(id))){
+      state.trophies.sets.push(st.id); state.stars+=st.reward;
+      fresh.push({emoji:st.emoji,ru:`Коллекция «${st.nameRu}»`,en:`Collection: ${st.name}`,reward:st.reward});
+    }
+  });
+  ACHIEVEMENTS.forEach(a=>{
+    if(state.trophies.ach.includes(a.id)) return;
+    if(achValue(a)>=achTarget(a)){
+      state.trophies.ach.push(a.id); state.stars+=a.reward;
+      fresh.push({emoji:a.emoji,ru:a.ru,en:a.en,reward:a.reward});
+    }
+  });
+  if(!fresh.length) return;
+  saveState();
+  const overlay=document.createElement('div');
+  overlay.style.cssText='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:160;background:rgba(10,0,21,0.85);backdrop-filter:blur(10px);padding:16px;animation:fadeIn 0.3s ease';
+  const total=fresh.reduce((s,f)=>s+f.reward,0);
+  overlay.innerHTML=`<div style="background:linear-gradient(135deg,#3e2723,#6d4c41);border:2px solid #ffd700;border-radius:24px;padding:20px;text-align:center;max-width:380px;width:100%;max-height:85vh;overflow-y:auto;animation:popIn 0.4s cubic-bezier(0.175,0.885,0.32,1.275);box-shadow:0 0 50px rgba(255,215,0,0.4)">
+    <div style="font-size:54px;animation:bounce 0.8s 3">🏆</div>
+    <div style="font-family:'Fredoka One',cursive;color:#ffd700;font-size:24px"><strong>${fresh.length>1?'Новые трофеи!':'Новый трофей!'}</strong></div>
+    <div style="font-family:'Nunito',sans-serif;color:#ffe0b2;font-size:12px;font-style:italic;margin-bottom:12px">${fresh.length>1?'New trophies!':'New trophy!'}</div>
+    ${fresh.map(f=>`<div style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.08);border-radius:12px;padding:8px 10px;margin-bottom:6px;text-align:left">
+      <div style="font-size:28px">${f.emoji}</div>
+      <div style="flex:1"><div style="font-family:'Fredoka One',cursive;color:white;font-size:14px">${f.ru}</div><div style="font-family:'Nunito',sans-serif;color:#ffe0b2;font-size:11px;font-style:italic">${f.en}</div></div>
+      <div style="font-family:'Fredoka One',cursive;color:#ffd700;font-size:14px;white-space:nowrap">+${f.reward} ⭐</div>
+    </div>`).join('')}
+    <div style="font-family:'Fredoka One',cursive;color:#ffd700;font-size:16px;margin:10px 0 14px">Всего: +${total} ⭐</div>
+    <button id="trOk" style="background:linear-gradient(135deg,#ffd700,#ff8c00);border:none;border-radius:30px;padding:11px 30px;color:#3e2000;font-size:16px"><strong>Ура!</strong> • Yay!</button>
+  </div>`;
+  document.body.appendChild(overlay);
+  document.getElementById('trOk').addEventListener('click',()=>{
+    overlay.remove();
+    if(state.screen==='room') renderPetRoom();
+    else if(state.screen==='trophies') renderTrophies();
+    else if(state.screen==='welcome') renderWelcome();
+  });
+}
+
+function renderTrophies(){
+  state.screen='trophies';
+  setBg('#ffd700'); makeParticles('#ffd54f');
+  const lvl=styleLevel();
+  const setRow=st=>{
+    const done=state.trophies.sets.includes(st.id);
+    const have=st.items.filter(id=>state.items.includes(id)).length;
+    const icons=st.items.map(id=>{const it=SHOP_ITEMS.find(i=>i.id===id);const got=state.items.includes(id);return `<span title="${it?it.nameRu:id}" style="font-size:18px;opacity:${got?1:0.25};filter:${got?'none':'grayscale(1)'}">${it?it.emoji:'?'}</span>`;}).join('');
+    return `<div class="setRow" data-set="${st.id}" style="cursor:pointer;background:${done?'rgba(255,215,0,0.14)':'rgba(255,255,255,0.05)'};border:1.5px solid ${done?'#ffd700':'rgba(255,255,255,0.12)'};border-radius:14px;padding:9px 10px;display:flex;align-items:center;gap:10px">
+      <div style="font-size:28px;filter:${done?'none':'grayscale(0.7)'};opacity:${done?1:0.7}">${st.emoji}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-family:'Fredoka One',cursive;color:white;font-size:13px">${st.nameRu} <span style="font-family:'Nunito',sans-serif;font-size:10px;color:#ccc;font-style:italic">• ${st.name}</span></div>
+        <div style="display:flex;gap:4px;margin-top:3px;flex-wrap:wrap">${icons}</div>
+      </div>
+      <div style="text-align:right;font-family:'Fredoka One',cursive;font-size:12px;color:${done?'#ffd700':'#bbb'};white-space:nowrap">${done?'✓ Собрано':`${have}/${st.items.length}`}<br><span style="color:#ffd700">+${st.reward} ⭐</span></div>
+    </div>`;
+  };
+  const achCard=a=>{
+    const done=state.trophies.ach.includes(a.id);
+    const v=Math.min(achValue(a),achTarget(a)), t=achTarget(a);
+    return `<div style="background:${done?'rgba(255,215,0,0.14)':'rgba(255,255,255,0.05)'};border:1.5px solid ${done?'#ffd700':'rgba(255,255,255,0.1)'};border-radius:12px;padding:8px;text-align:center">
+      <div style="font-size:24px;filter:${done?'none':'grayscale(1)'};opacity:${done?1:0.45}">${a.emoji}</div>
+      <div style="font-family:'Fredoka One',cursive;color:${done?'white':'#aaa'};font-size:11px;line-height:1.2;margin-top:2px">${a.ru}</div>
+      <div style="font-family:'Nunito',sans-serif;color:${done?'#ffd700':'#888'};font-size:10px;margin-top:2px">${done?`+${a.reward} ⭐`:(t>1?`${v}/${t}`:'—')}</div>
+    </div>`;
+  };
+  document.getElementById('app').innerHTML=`
+  <div class="screen" style="max-width:560px">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+      <button id="backBtn" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:6px 14px;color:white;font-size:13px">← Гардероб</button>
+      <div style="flex:1;text-align:center">
+        <div style="font-family:'Fredoka One',cursive;font-size:22px;color:#ffd700;font-weight:bold">🏆 Трофеи</div>
+        <div style="font-family:'Nunito',sans-serif;font-size:11px;color:#ffe0b2;font-style:italic">Trophies & Collections</div>
+      </div>
+      <div style="background:rgba(255,215,0,0.15);border:1px solid #ffd700;border-radius:20px;padding:6px 12px;font-family:'Fredoka One',cursive;color:#ffd700">⭐ ${state.stars}</div>
+    </div>
+    <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:10px 12px;margin-bottom:14px;display:flex;align-items:center;gap:12px">
+      <div style="width:110px;flex-shrink:0">${petScene(state.equipped,110,false)}</div>
+      <div style="flex:1">
+        <div style="font-family:'Fredoka One',cursive;color:white;font-size:16px">${lvl.cur.emoji} ${esc(petName())} — ${lvl.cur.ru}</div>
+        <div style="font-family:'Nunito',sans-serif;color:#ffe0b2;font-size:12px;margin-top:3px">👗 Вещей: ${lvl.n} / ${SHOP_ITEMS.length}<br>🏅 Коллекций: ${state.trophies.sets.length} / ${SETS.length}<br>🏆 Достижений: ${state.trophies.ach.length} / ${ACHIEVEMENTS.length}</div>
+      </div>
+    </div>
+    <div style="font-family:'Fredoka One',cursive;color:#ffd700;font-size:15px;margin-bottom:8px">🏅 Коллекции нарядов <span style="font-family:'Nunito',sans-serif;font-size:11px;color:#ffe0b2">• собери все вещи — получи звёзды</span></div>
+    <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:16px">${SETS.slice().sort((a,b)=>(state.trophies.sets.includes(b.id)-state.trophies.sets.includes(a.id))||a.reward-b.reward).map(setRow).join('')}</div>
+    <div style="font-family:'Fredoka One',cursive;color:#ffd700;font-size:15px;margin-bottom:8px">🏆 Достижения</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px">${ACHIEVEMENTS.map(achCard).join('')}</div>
+  </div>`;
+  document.getElementById('backBtn').addEventListener('click',renderPetRoom);
+  document.querySelectorAll('.setRow').forEach(row=>row.addEventListener('click',()=>{
+    const st=SETS.find(s=>s.id===row.dataset.set);
+    const first=st.items.map(id=>SHOP_ITEMS.find(i=>i.id===id)).find(it=>it&&!state.items.includes(it.id));
+    if(first){ state.shopTab=itemTab(first); state.preview=first.id; renderPetRoom(); }
+  }));
+}
 
 // ── ADMIN PANEL ───────────────────────────────────────────────
 function initAdmin(){
@@ -1590,7 +2387,7 @@ function initAdmin(){
     if(confirm('Сбросить все звёзды?')){ state.stars=0; S.set(KEYS.stars,0); alert('✅ Звёзды сброшены'); }
   });
   document.getElementById('resetWardrobeBtn').addEventListener('click',()=>{
-    if(confirm('Сбросить все вещи собачки?')){ state.items=[]; state.equipped={}; saveState(); alert('✅ Вещи собачки сброшены'); }
+    if(confirm('Сбросить все вещи собачки?')){ state.items=[]; state.equipped={}; state.trophies={sets:[],ach:[]}; saveState(); alert('✅ Вещи и трофеи сброшены'); }
   });
 }
 
